@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import { CATEGORIES, CONCEPTS, type Category } from '../data/concepts';
 import { filterConcepts, formatId, pickVariant, STATUSES, type Status, variantPath } from '../lib/variants';
 import { IMPLEMENTED_IDS } from '../variants/registry';
@@ -8,7 +8,9 @@ import './Gallery.css';
 
 export function Gallery() {
   const [params, setParams] = useSearchParams();
-  const { search, category, status } = readGalleryFilters(params);
+  const { search: urlSearch, category, status } = readGalleryFilters(params);
+  const [search, setSearch] = useState(urlSearch);
+  const navigationType = useNavigationType();
   const complete = IMPLEMENTED_IDS.size === CONCEPTS.length;
   const navigate = useNavigate();
 
@@ -16,10 +18,24 @@ export function Gallery() {
     document.title = 'Ashar Farooq — Website Lab';
   }, []);
 
+  useEffect(() => {
+    if (navigationType === 'POP') setSearch(urlSearch);
+  }, [navigationType, urlSearch]);
+
   const matches = filterConcepts(category, status, search, IMPLEMENTED_IDS);
 
   function setFilter(key: 'q' | 'category' | 'status', value: string) {
     setParams(updateGalleryFilter(params, key, value), { replace: true });
+  }
+
+  function changeSearch(value: string) {
+    setSearch(value);
+    setFilter('q', value);
+  }
+
+  function clearFilters() {
+    setSearch('');
+    setParams({}, { replace: true });
   }
 
   function chooseStatus(next: Status) {
@@ -63,7 +79,7 @@ export function Gallery() {
           <h2 id="catalog-heading">Browse the lab</h2>
           <label className="lab-search">
             <span className="sr-only">Search concepts</span>
-            <input type="search" placeholder="Search concepts…" value={search} onChange={(event) => setFilter('q', event.target.value)} />
+            <input type="search" placeholder="Search concepts…" value={search} onChange={(event) => changeSearch(event.target.value)} />
           </label>
           <div className="lab-filters" role="group" aria-label="Build status">
             {STATUSES.map((value) => <button type="button" key={value} aria-pressed={status === value} onClick={() => chooseStatus(value)}>{value}</button>)}
@@ -99,7 +115,7 @@ export function Gallery() {
         ) : (
           <div className="lab-empty">
             <p>No concepts match these filters.</p>
-            <button className="lab-primary" type="button" onClick={() => setParams({}, { replace: true })}>Clear filters</button>
+            <button className="lab-primary" type="button" onClick={clearFilters}>Clear filters</button>
           </div>
         )}
       </section>
