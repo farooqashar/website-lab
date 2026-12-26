@@ -82,6 +82,7 @@ function Content({ id, open, query, setQuery }: { id: AppId; open: (id: AppId) =
 export default function GlassDesktop() {
   const [active, setActive] = useState<AppId | null>('overview');
   const [openApps, setOpenApps] = useState<AppId[]>(['overview']);
+  const [minimized, setMinimized] = useState<AppId[]>([]);
   const [wide, setWide] = useState(false);
   const [query, setQuery] = useState('');
   const [time, setTime] = useState(() => new Date());
@@ -94,12 +95,18 @@ export default function GlassDesktop() {
   function open(id: AppId) {
     setActive(id);
     setOpenApps((previous) => [...previous.filter((app) => app !== id), id]);
+    setMinimized((previous) => previous.filter((app) => app !== id));
+  }
+
+  function minimize(id: AppId) {
+    setMinimized((previous) => [...previous, id]);
+    setActive(null);
   }
 
   function close(id: AppId) {
     const remaining = openApps.filter((app) => app !== id);
     setOpenApps(remaining);
-    setActive(remaining.at(-1) ?? null);
+    setActive(remaining.filter((app) => !minimized.includes(app)).at(-1) ?? null);
     if (id === 'projects') setQuery('');
   }
 
@@ -115,7 +122,7 @@ export default function GlassDesktop() {
         <header className="v014-titlebar">
           <div className="v014-lights">
             <button type="button" aria-label={`Close ${selected.title}`} title="Close" onClick={() => close(selected.id)}>×</button>
-            <button type="button" aria-label={`Minimize ${selected.title}`} title="Minimize" onClick={() => setActive(null)}>−</button>
+            <button type="button" aria-label={`Minimize ${selected.title}`} title="Minimize" onClick={() => minimize(selected.id)}>−</button>
             <button type="button" aria-label={wide ? 'Restore window size' : 'Expand window'} title={wide ? 'Restore' : 'Expand'} aria-pressed={wide} onClick={() => setWide(!wide)}>⤢</button>
           </div>
           <strong>{selected.title}</strong><span>ASHAR</span>
@@ -130,7 +137,7 @@ export default function GlassDesktop() {
       </section> : <p className="v014-empty">Choose an app from the dock.</p>}
     </div>
     <nav className="v014-dock" aria-label="Desktop dock">{apps.map((app) => (
-      <button type="button" key={app.id} aria-label={app.title} aria-pressed={active === app.id} data-running={openApps.includes(app.id)} onClick={() => active === app.id ? setActive(null) : open(app.id)}>
+      <button type="button" key={app.id} aria-label={app.title} aria-pressed={active === app.id} data-running={openApps.includes(app.id)} onClick={() => active === app.id ? minimize(app.id) : open(app.id)}>
         <span className="v014-tooltip" aria-hidden="true">{app.title}</span><Icon app={app} />
       </button>
     ))}</nav>
