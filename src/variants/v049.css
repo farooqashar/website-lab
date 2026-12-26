@@ -39,7 +39,7 @@
 .v049-root .v049-tag { color: #684732; letter-spacing: .01em; }
 .v049-root .v049-grid strong { font: 700 clamp(.9rem, 2vw, 1.25rem)/1.08 Georgia, serif; overflow-wrap: anywhere; }
 .v049-root .v049-grid small { color: var(--red); }
-.v049-root .v049-inspect { min-height: 4.5rem; background: var(--paper); padding: .55rem .7rem; font-size: .92rem; }
+.v049-root .v049-inspect { min-height: 4.5rem; margin-top: .4rem; background: var(--paper); padding: .55rem .7rem; border-left: 3px solid var(--red); font-size: .92rem; }
 .v049-root .v049-inspect p:first-child { color: var(--red); font-weight: 750; }
 .v049-root .v049-folder { background: #f1ddab; border: 1px solid #a17b4f; border-radius: .32rem; padding: .9rem; box-shadow: .3rem .38rem #201711; }
 .v049-root .v049-folder > p { color: var(--red); }
@@ -50,6 +50,9 @@
 .v049-root .v049-folder li p { font-size: .88rem; }
 @media (max-width: 800px) { .v049-root .v049-layout { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
+  .v049-root .v049-inspect { position: sticky; z-index: 2; top: .4rem; min-height: 6.75rem; box-shadow: 0 2px 5px #4f271f48; line-height: 1.35; }
+  .v049-root .v049-grid button { min-height: 4.5rem; gap: .15rem; }
+  .v049-root .v049-board-label button { min-height: 44px; }
   .v049-root .v049-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v049-root .v049-threads[data-columns="4"] { display: none; }
   .v049-root .v049-threads[data-columns="2"] { display: block; }

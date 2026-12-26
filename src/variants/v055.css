@@ -1,6 +1,6 @@
 .v055 {
-  --v055-gold: #c9a96e;
-  --v055-muted: #b8b0a3;
+  --v055-gold: #dfbf81;
+  --v055-muted: #c6bdaf;
   --v055-line: #4d4333;
   min-height: 100dvh;
   padding: 0 clamp(1.25rem, 6vw, 5rem) 8rem;
@@ -38,7 +38,7 @@
 }
 .v055 .v055-label {
   color: var(--v055-gold);
-  font: 650 .7rem/1.55 system-ui, sans-serif;
+  font: 650 .8125rem/1.55 system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: .15em;
 }
@@ -74,6 +74,9 @@
 .v055 .v055-end { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; }
 .v055 .v055-end h2 { margin-top: .3em; }
 @media (max-width: 47rem) {
+  .v055 .v055-hero { padding-block: 2.5rem 2rem; }
+  .v055 .v055-location { margin-top: 1rem; }
+  .v055 .v055-section-header { display: grid; gap: .4rem; margin-bottom: 1.1rem; }
   .v055 .v055-works, .v055 .v055-credits { grid-template-columns: minmax(0, 1fr); }
   .v055 .v055-plate { aspect-ratio: 2.25; }
 }

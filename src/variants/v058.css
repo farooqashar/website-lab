@@ -11,8 +11,8 @@
 .v058 .v058-masthead { border-bottom: 1px solid; padding: 1rem 0; }
 .v058 .v058-masthead, .v058 .v058-toolbar, .v058 thead { font: 750 .78rem/1.45 ui-monospace, monospace; }
 .v058 nav, .v058 .v058-filters { display: flex; flex-wrap: wrap; gap: .4rem .85rem; }
-.v058 h1 { margin: .35em 0 .2em; font-size: clamp(2.8rem, 8vw, 7.75rem); font-weight: 850; letter-spacing: -.085em; line-height: .95; }
-.v058 h1 span { color: var(--v058-blue); white-space: nowrap; }
+.v058 h1 { margin: .35em 0 .2em; font-size: clamp(2.35rem, 8vw, 7.75rem); font-weight: 850; letter-spacing: -.085em; line-height: .95; overflow-wrap: anywhere; }
+.v058 h1 span { display: inline-block; max-width: 100%; color: var(--v058-blue); }
 .v058 a { color: var(--v058-blue); text-decoration: underline; text-underline-offset: .19em; }
 .v058 .v058-toolbar { padding-block: 1.2rem .7rem; }
 .v058 button { cursor: pointer; }
@@ -32,3 +32,7 @@
 .v058 tbody th { width: 53%; min-width: 13rem; font-size: clamp(1rem, 2vw, 1.65rem); font-weight: 800; }
 .v058 .v058-note { display: block; margin-top: .22rem; font-size: .9rem; font-weight: 400; }
 .v058 tbody tr:nth-child(even) { background: #f7f8fe; }
+.v058 .v058-scroll-tip { display: none; }
+@media (max-width: 42rem) {
+  .v058 .v058-scroll-tip { display: flex; align-items: center; gap: .5rem; padding: .45rem .65rem; background: #dae2ff; color: var(--v058-blue); font: 750 .8125rem/1.4 ui-monospace, monospace; }
+}

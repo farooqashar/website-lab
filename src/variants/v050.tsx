@@ -94,6 +94,13 @@ export default function VinylRecordJukebox() {
         <div className="v050-machine">
           <div className="v050-marquee"><span aria-hidden="true">✦</span><div><p>{profile.name} presents</p><h1>Side A / Side B</h1></div><span aria-hidden="true">✦</span></div>
           <div className="v050-console">
+            <section className="v050-selector" aria-labelledby="v050-selector-title">
+              <h2 id="v050-selector-title">Make a selection</h2>
+              <div className="v050-grid">
+                {tracks.map(({ title }, index) => <button key={title} type="button" onClick={() => enqueue(index)} aria-label={`Queue ${slot(index)}: ${title}`}><b>{slot(index)}</b><span>{title}</span></button>)}
+              </div>
+              <p className="v050-status" role="status">{message}</p>
+            </section>
             <section className="v050-deck" aria-label="Turntable and liner notes">
               <div className="v050-turntable" data-playing={player.playing} aria-hidden="true">
                 <div className="v050-vinyl"><span>{player.record ? slot(player.record.index) : 'AF'}</span></div>
@@ -112,26 +119,19 @@ export default function VinylRecordJukebox() {
                 {track?.href && <GoalLink variantId={variantId} goal="project" label={track.title} href={track.href} target="_blank" rel="noreferrer">Open project ↗</GoalLink>}
               </div>
             </section>
-            <section className="v050-selector" aria-labelledby="v050-selector-title">
-              <h2 id="v050-selector-title">Make a selection</h2>
-              <div className="v050-grid">
-                {tracks.map(({ title }, index) => <button key={title} type="button" onClick={() => enqueue(index)} aria-label={`Queue ${slot(index)}: ${title}`}><b>{slot(index)}</b><span>{title}</span></button>)}
-              </div>
-              <p className="v050-status" role="status">{message}</p>
-              <div className="v050-queue">
-                <h2>Up next <span>{player.queue.length}</span></h2>
-                {player.queue.length ? <ol>{player.queue.map((entry, index) => {
-                  const title = tracks[entry.index].title;
-                  return <li key={entry.key}>
-                    <span><b>{slot(entry.index)}</b> {title}</span>
-                    <div>
-                      <button type="button" disabled={index === 0} aria-label={`Move ${title}, item ${index + 1}, up`} onClick={() => move(entry.key, -1)}>↑</button>
-                      <button type="button" disabled={index === player.queue.length - 1} aria-label={`Move ${title}, item ${index + 1}, down`} onClick={() => move(entry.key, 1)}>↓</button>
-                      <button type="button" aria-label={`Remove ${title}, item ${index + 1}`} onClick={() => remove(entry)}>×</button>
-                    </div>
-                  </li>;
-                })}</ol> : <p>Queue is empty. Pick any record above.</p>}
-              </div>
+            <section className="v050-queue" aria-labelledby="v050-queue-title">
+              <h2 id="v050-queue-title">Up next <span>{player.queue.length}</span></h2>
+              {player.queue.length ? <ol>{player.queue.map((entry, index) => {
+                const title = tracks[entry.index].title;
+                return <li key={entry.key}>
+                  <span><b>{slot(entry.index)}</b> {title}</span>
+                  <div>
+                    <button type="button" disabled={index === 0} aria-label={`Move ${title}, item ${index + 1}, up`} onClick={() => move(entry.key, -1)}>↑</button>
+                    <button type="button" disabled={index === player.queue.length - 1} aria-label={`Move ${title}, item ${index + 1}, down`} onClick={() => move(entry.key, 1)}>↓</button>
+                    <button type="button" aria-label={`Remove ${title}, item ${index + 1}`} onClick={() => remove(entry)}>×</button>
+                  </div>
+                </li>;
+              })}</ol> : <p>Queue is empty. Pick any record above.</p>}
             </section>
           </div>
         </div>

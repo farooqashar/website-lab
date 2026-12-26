@@ -69,7 +69,10 @@ export default function RPGCharacterSheet() {
                     </button>
                   ))}
                 </div>
-                <p className="v041-roll" role="status">{roll ? `${roll.attribute.name}: ${roll.die} + ${roll.attribute.bonus} = ${total}. ${total >= 15 ? 'Check passed!' : 'Check missed. Roll again?'}` : '✧ Awaiting your first roll'}</p>
+                <p className="v041-roll" role="status" data-result={roll ? total >= 15 ? 'pass' : 'miss' : undefined}>
+                  <span className="v041-die" aria-hidden="true" />
+                  {roll ? <span><strong>{roll.attribute.name}: {roll.die} + {roll.attribute.bonus} = {total}.</strong> {total >= 15 ? 'Check passed!' : 'Check missed. Roll again?'}</span> : 'Awaiting your first roll'}
+                </p>
               </>
             )}
             {folio === 'Equipment' && (

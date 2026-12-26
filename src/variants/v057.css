@@ -18,7 +18,7 @@
 .v057 .v057-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 38%; }
 .v057 .v057-photo figcaption { position: absolute; inset: auto .6rem .6rem; padding: .35rem .5rem; background: #fff; border-radius: .6rem; font-size: .75rem; text-align: center; }
 .v057 .v057-photo span { color: #7355b1; }
-.v057 .v057-label { color: #525261; font: 750 .68rem/1.45 system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+.v057 .v057-label { color: #525261; font: 750 .8125rem/1.45 system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; }
 .v057 .v057-label span { display: inline-block; width: .55rem; height: .55rem; margin-right: .25rem; background: var(--v057-accent, #7355b1); border-radius: 50%; }
 .v057 h1, .v057 h2 { margin: .28em 0 .22em; font-weight: 800; letter-spacing: -.07em; line-height: 1; }
 .v057 h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
@@ -33,4 +33,13 @@
 @media (max-width: 52rem) {
   .v057 .v057-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v057 .v057-photo { grid-row: span 2; min-height: 13rem; }
+}
+@media (max-width: 34rem) {
+  .v057 .v057-header { padding-block: .85rem; }
+  .v057 .v057-grid { grid-auto-flow: row; gap: .6rem; }
+  .v057 .v057-photo { grid-column: 1; min-height: 0; }
+  .v057 .v057-photo figcaption { inset-inline: .4rem; }
+  .v057 .v057-stat { grid-column: 2; padding: .6rem .72rem; font-size: .875rem; line-height: 1.35; }
+  .v057 .v057-stat h2 { margin-block: .1em; font-size: 2.25rem; }
+  .v057 .v057-feature { grid-row: 4; }
 }

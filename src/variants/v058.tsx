@@ -65,7 +65,8 @@ export default function GiantIndexTable() {
           </div>
           <p role="status">{rows.length} {rows.length === 1 ? 'entry' : 'entries'}</p>
         </div>
-        <div className="v058-scroll" tabIndex={0} role="region" aria-label="Scrollable inventory table">
+        <p className="v058-scroll-tip" id="v058-scroll-tip"><span aria-hidden="true">↔</span> Scroll sideways for Kind and Tags</p>
+        <div className="v058-scroll" tabIndex={0} role="region" aria-label="Scrollable inventory table" aria-describedby="v058-scroll-tip">
           <table aria-label="Projects, experience, education and current work">
             <thead>
               <tr>{columns.map(([column, label]) => (

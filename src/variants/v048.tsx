@@ -8,10 +8,10 @@ type Round = { guesses: string[]; hinted: boolean; revealed: boolean };
 
 const variantId = 48;
 const puzzles = [
-  { answer: 'AGENT', clue: 'An AI system Ashar builds at SantAI that can use tools and carry out tasks.', project: recentProjects[3] },
-  { answer: 'REACT', clue: 'JavaScript UI library used in the Ashar Things timeline.', project: recentProjects[6] },
-  { answer: 'LINUX', clue: 'Open-source operating system behind some of the servers Ashar manages.', project: recentProjects[5] },
-  { answer: 'CLOUD', clue: 'AWS and Cloudflare are providers in this category of infrastructure.', project: recentProjects[0] },
+  { answer: 'AGENT', topic: 'AI', clue: 'An AI system Ashar builds at SantAI that can use tools and carry out tasks.', project: recentProjects[3] },
+  { answer: 'REACT', topic: 'UI', clue: 'JavaScript UI library used in the Ashar Things timeline.', project: recentProjects[6] },
+  { answer: 'LINUX', topic: 'Servers', clue: 'Open-source operating system behind some of the servers Ashar manages.', project: recentProjects[5] },
+  { answer: 'CLOUD', topic: 'Infra', clue: 'AWS and Cloudflare are providers in this category of infrastructure.', project: recentProjects[0] },
 ] as const;
 const limit = 6;
 const emptyRound: Round = { guesses: [], hinted: false, revealed: false };
@@ -98,11 +98,14 @@ export default function CrosswordWordlePage() {
         <div className="v048-layout">
           <section className="v048-clues" aria-labelledby="v048-clues-title">
             <h2 id="v048-clues-title">Across the desk</h2>
-            <ol>{puzzles.map(({ clue, answer }, index) => (
-              <li key={answer}><button type="button" aria-pressed={active === index} onClick={() => switchClue(index)}><span>0{index + 1}.</span> {clue} <small>(5)</small></button></li>
+            <ol>{puzzles.map(({ topic, clue, answer }, index) => (
+              <li key={answer}><button type="button" aria-pressed={active === index} onClick={() => switchClue(index)}>
+                <span className="v048-clue-number">0{index + 1}.</span> <span className="v048-clue-topic">{topic}</span><span className="v048-clue-full">{clue} <small>(5)</small></span>
+              </button></li>
             ))}</ol>
+            <p className="v048-active-clue" aria-live="polite">{puzzle.clue} <small>(5)</small></p>
             <p className="v048-related">Further reading · <GoalLink variantId={variantId} goal="project" label={puzzle.project.title} href={puzzle.project.href} target="_blank" rel="noreferrer">{puzzle.project.title} ↗</GoalLink></p>
-            <p className="v048-guide"><strong>How to play:</strong> Choose a clue and submit any five letters. Green is an exact match, ochre is a letter in the wrong spot, and gray is unmatched.</p>
+            <details className="v048-guide"><summary>How to play</summary><p>Choose a clue and submit any five letters. Green is an exact match, ochre is a letter in the wrong spot, and gray is unmatched.</p></details>
           </section>
           <section className="v048-game" aria-labelledby="v048-game-title">
             <h2 id="v048-game-title">Five-letter grid <span>0{active + 1}</span></h2>

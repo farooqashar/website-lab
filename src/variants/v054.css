@@ -38,3 +38,12 @@
 .v054 summary { cursor: pointer; font: 700 .85rem/1.5 system-ui, sans-serif; color: #813245; }
 .v054 details li + li { margin-top: .55rem; }
 .v054 footer p + p { margin-top: .65rem; }
+@media (max-width: 42rem) {
+  .v054 { padding-top: 1.5rem; }
+  .v054 header { padding-bottom: 1rem; }
+  .v054 nav { margin-top: .75rem; }
+  .v054 section { padding-block: 1rem; }
+  .v054 blockquote { margin-block: .7rem; padding: .25rem 0 .25rem .75rem; color: #594047; font-size: 1rem; font-style: normal; line-height: 1.55; }
+  .v054 details { margin-top: .65rem; }
+  .v054 summary { padding-block: .5rem; }
+}

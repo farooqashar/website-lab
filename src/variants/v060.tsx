@@ -80,10 +80,13 @@ export default function SplitScreenNarrative() {
   useEffect(() => {
     if (!narrative.current) return;
     const sections = [...narrative.current.querySelectorAll<HTMLElement>('[data-v060-chapter]')];
+    const firstChapter = sections[0];
+    if (!firstChapter) return;
     let frame: number | undefined;
     function updateChapter() {
       frame = undefined;
-      const readingLine = window.innerHeight * 0.25;
+      const anchorOffset = Number.parseFloat(getComputedStyle(firstChapter).scrollMarginTop);
+      const readingLine = Math.max(window.innerHeight * 0.25, anchorOffset + 1);
       let index = sections.length - 1;
       while (index > 0 && sections[index].getBoundingClientRect().top > readingLine) index -= 1;
       setActive(index);
@@ -126,12 +129,12 @@ export default function SplitScreenNarrative() {
             <GoalLink variantId={variantId} goal="resume" label="Résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
             <GoalLink variantId={variantId} goal="contact" label={email.label} href={email.href}>Email ↗</GoalLink>
           </nav>
-          <nav aria-label="Story chapters">
-            {chapters.map(({ id, title }, index) => (
-              <a key={id} href={`#v060-${id}`} aria-current={active === index ? 'location' : undefined} onClick={() => setActive(index)}>{title}</a>
-            ))}
-          </nav>
         </header>
+        <nav className="v060-chapters" aria-label="Story chapters">
+          {chapters.map(({ id, title }, index) => (
+            <a key={id} href={`#v060-${id}`} aria-current={active === index ? 'location' : undefined} onClick={() => setActive(index)}>{title}</a>
+          ))}
+        </nav>
 
         {chapters.map((chapter, index) => (
           <section key={chapter.id} className="v060-chapter" id={`v060-${chapter.id}`} data-v060-chapter tabIndex={-1}>

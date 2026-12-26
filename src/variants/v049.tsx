@@ -97,6 +97,10 @@ export default function EscapeRoomClueBoard() {
         <div className="v049-layout">
           <section className="v049-board" aria-label="Evidence wall">
             <div className="v049-board-label"><span>Evidence wall / 08 exhibits</span><button type="button" onClick={reset}>Reset case</button></div>
+            <div className="v049-inspect" role="status" aria-atomic="true">
+              <p>{message}</p>
+              {inspectedCard && <p><strong>{inspectedCard.label}:</strong> {inspectedCard.detail}</p>}
+            </div>
             <div className="v049-grid">
               <Threads unlocked={unlocked} columns={4} /><Threads unlocked={unlocked} columns={2} />
               {evidence.map(({ label, kind }, index) => {
@@ -106,10 +110,6 @@ export default function EscapeRoomClueBoard() {
                   <small>{filed ? 'Linked ✓' : selected === index ? 'Pinned' : 'Inspect'}</small>
                 </button>;
               })}
-            </div>
-            <div className="v049-inspect">
-              <p role="status">{message}</p>
-              {inspectedCard && <p><strong>{inspectedCard.label}:</strong> {inspectedCard.detail}</p>}
             </div>
           </section>
           <aside className="v049-folder" aria-labelledby="v049-dossier">

@@ -27,11 +27,27 @@
 .v046-root .v046-lanes strong { font-size: .85rem; }
 .v046-root .v046-lanes small { font: .64rem/1.4 ui-monospace, monospace; }
 .v046-root .v046-flippers { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; margin: .7rem 0 .4rem; }
-.v046-root .v046-flippers button { border-radius: 100vw; border: 1px solid #c894c8; padding: .4rem .6rem; font-size: .78rem; font-weight: 800; }
+.v046-root .v046-flippers button { min-height: 44px; border-radius: 100vw; border: 1px solid #c894c8; padding: .4rem .6rem; font-size: .82rem; font-weight: 800; }
 .v046-root .v046-flippers button:hover { color: var(--mint); border-color: var(--mint); }
-.v046-root .v046-instructions { color: #dec8ea; font-size: .79rem; }
-.v046-root .v046-status { margin-top: .5rem; }
+.v046-root .v046-flippers button:active { background: var(--mint); color: #10281f; transform: translateY(2px); }
+.v046-root .v046-instructions { margin-top: .5rem; color: #dec8ea; font-size: .9rem; }
+.v046-root .v046-status { margin-top: .5rem; padding: .45rem .65rem; border: 1px solid #98618c; border-radius: .3rem; background: #21112e; font-size: .85rem; letter-spacing: .025em; }
+.v046-root .v046-status[data-lit="true"] { border-color: #68ffcf80; }
+.v046-root .v046-status strong { color: var(--mint); }
 .v046-root .v046-panel { margin-top: .65rem; padding: .75rem 1rem; border: 1px solid #b276a9; border-radius: .4rem; background: #170f24; }
 .v046-root .v046-panel[data-lit="true"] { border-color: var(--mint); box-shadow: inset 0 0 1rem #68ffcf22; }
 .v046-root h2 { font-size: 1.45rem; line-height: 1.14; font-weight: 850; margin-bottom: .25rem; }
 .v046-root .v046-panel ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .35rem 1rem; }
+@media (max-width: 710px) {
+  .v046-root .v046-lanes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .v046-root .v046-lanes button { grid-column: span 2; }
+  .v046-root .v046-lanes button:nth-child(n + 4) { grid-column: span 3; }
+  .v046-root .v046-lanes kbd { display: none; }
+  .v046-root .v046-flippers button { padding-inline: .45rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v046-root .v046-score-hit { animation: v046-score-hit 280ms ease-out; }
+}
+@keyframes v046-score-hit {
+  from { transform: scale(1.08); color: #fff2e3; text-shadow: 0 0 1.2rem #ff5284; }
+}

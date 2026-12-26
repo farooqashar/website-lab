@@ -38,7 +38,7 @@ export default function BlackAndAcidYellow() {
           <h2>Experience</h2>
           <ul>
             {experience.slice(0, 3).map(({ company, title, dates }) => (
-              <li key={company}><strong>{company}</strong><span>{title} · {dates}</span></li>
+              <li key={company}><strong>{company}</strong><span>{title}<span className="v056-dates">{dates}</span></span></li>
             ))}
           </ul>
         </section>
