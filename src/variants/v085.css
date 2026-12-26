@@ -118,7 +118,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .v85-band { overflow-x: auto; }
   .v85-track { animation: none; }
+  .v85-track-half[aria-hidden='true'] { display: none; }
 }
 
 .v85-track-half {
