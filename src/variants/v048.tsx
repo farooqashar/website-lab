@@ -16,7 +16,7 @@ const puzzles = [
 const limit = 6;
 const emptyRound: Round = { guesses: [], hinted: false, revealed: false };
 const email = profile.contactLinks[0];
-const descriptions: Record<Mark, string> = { exact: 'correct place', present: 'wrong place', absent: 'not in word' };
+const descriptions: Record<Mark, string> = { exact: 'correct place', present: 'wrong place', absent: 'no match' };
 
 function scoreGuess(guess: string, answer: string): Mark[] {
   const marks: Mark[] = Array.from(guess, (_, index) => guess[index] === answer[index] ? 'exact' : 'absent');
@@ -102,7 +102,7 @@ export default function CrosswordWordlePage() {
               <li key={answer}><button type="button" aria-pressed={active === index} onClick={() => switchClue(index)}><span>0{index + 1}.</span> {clue} <small>(5)</small></button></li>
             ))}</ol>
             <p className="v048-related">Further reading · <GoalLink variantId={variantId} goal="project" label={puzzle.project.title} href={puzzle.project.href} target="_blank" rel="noreferrer">{puzzle.project.title} ↗</GoalLink></p>
-            <p className="v048-guide"><strong>How to play:</strong> Choose a clue and submit any five letters. Green is an exact match, ochre is a letter in the wrong spot, and gray is absent.</p>
+            <p className="v048-guide"><strong>How to play:</strong> Choose a clue and submit any five letters. Green is an exact match, ochre is a letter in the wrong spot, and gray is unmatched.</p>
           </section>
           <section className="v048-game" aria-labelledby="v048-game-title">
             <h2 id="v048-game-title">Five-letter grid <span>0{active + 1}</span></h2>
