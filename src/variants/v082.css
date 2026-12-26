@@ -154,6 +154,8 @@
 
 .v82-sub { font-size: 1.02rem; font-weight: 700; color: var(--v82-cyan); margin-bottom: 0.75rem; }
 .v82-bio { font-size: 0.92rem; line-height: 1.6; color: var(--v82-muted); max-width: 60ch; }
+.v82-bio summary { color: var(--v82-ink); font-weight: 700; cursor: pointer; }
+.v82-bio p { margin-top: 0.35rem; }
 
 .v82-hero-actions {
   display: flex;
@@ -203,7 +205,7 @@
 }
 
 .v82-telemetry strong { display: block; font-size: 1.15rem; color: var(--v82-amber); }
-.v82-telemetry span { font: 700 0.62rem/1 ui-monospace, monospace; color: var(--v82-cyan); letter-spacing: 0.08em; }
+.v82-telemetry span { display: block; font: 700 0.78rem/1.25 ui-monospace, monospace; color: #b8fbff; letter-spacing: 0.04em; }
 
 .v82-tabs {
   display: flex;
@@ -323,5 +325,11 @@
 .v82-contact-row a:hover { background: var(--v82-cyan); color: #090218; }
 
 @media (max-width: 760px) {
-  .v82-hero-card { grid-template-columns: 1fr; }
+  .v82-shell { gap: 0.85rem; }
+  .v82-topbar { margin-bottom: 0.75rem; }
+  .v82-hero-card { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; padding: 1rem; }
+  .v82-hero-actions { gap: 0.5rem; margin-top: 0.8rem; }
+  .v82-hero-visual img { aspect-ratio: 2.2; max-height: 12rem; }
+  .v82-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v82-tabs button { min-height: 2.75rem; padding: 0.45rem; line-height: 1.3; }
 }

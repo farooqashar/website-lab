@@ -15,9 +15,26 @@
 .v094-root .v094-cta a:first-child { margin-right: auto; }
 .v094-root .v094-feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; padding: clamp(1rem, 4vw, 3rem) 0; border-bottom: 1px solid var(--line); }
 .v094-root .v094-art { width: 100%; aspect-ratio: 1.15; object-fit: contain; background: #e9d9cc; border: 1px solid var(--line); border-radius: .4rem; }
-.v094-root .v094-poster { position: relative; display: grid; place-items: center; overflow: hidden; color: #fff5e6; background: repeating-linear-gradient(135deg, #ffffff0e 0px 1px, transparent 1px 14px), radial-gradient(ellipse at 50% 40%, #ffffff33, transparent 70%), var(--item-color); }
-.v094-root .v094-poster span { display: grid; place-items: center; width: 51%; aspect-ratio: 1; border: 1px solid #fff5e677; border-radius: 50%; font: italic clamp(4rem, 12vw, 10rem)/1 Georgia, serif; box-shadow: 0 0 0 .65rem #fff5e61c, 0 .6rem 2.7rem #0004; }
-.v094-root .v094-poster small { position: absolute; bottom: 5%; font: .7rem/1.2 ui-monospace, monospace; letter-spacing: .09em; }
+.v094-root .v094-poster { display: grid; grid-template-rows: auto minmax(3rem, 1fr) auto; gap: .55rem; padding: clamp(.8rem, 2.5vw, 1.8rem); background: #30241f; color: #fff5e6; }
+.v094-root .v094-cover-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .75rem; color: #f4d9c4; font: 700 .78rem/1.4 ui-monospace, monospace; text-transform: uppercase; }
+.v094-root .v094-cover-mark { position: relative; overflow: hidden; display: grid; place-content: center; gap: .5rem; border: 1px solid #fff5e655; border-radius: .3rem; background: repeating-linear-gradient(0deg, #ffffff18 0px 1px, transparent 1px 1rem), var(--item-color); }
+.v094-root .v094-cover-mark i { display: block; width: clamp(4rem, 14vw, 12rem); height: .42rem; border-radius: 1rem; background: #fff5e6; box-shadow: 0 .15rem .4rem #0005; }
+.v094-root .v094-cover-mark i:nth-child(2) { opacity: .7; }
+.v094-root .v094-cover-mark i:nth-child(3) { opacity: .45; }
+.v094-root .v094-cover-mark[data-motif=rail] i { position: relative; width: clamp(8rem, 26vw, 24rem); }
+.v094-root .v094-cover-mark[data-motif=rail] i::after { content: ''; position: absolute; left: 25%; top: 50%; translate: 0 -50%; width: .85rem; aspect-ratio: 1; border: 2px solid var(--item-color); border-radius: 50%; background: #fff5e6; }
+.v094-root .v094-cover-mark[data-motif=rail] i:nth-child(2)::after { left: 55%; }
+.v094-root .v094-cover-mark[data-motif=rail] i:nth-child(3)::after { left: 78%; }
+.v094-root .v094-cover-mark[data-motif=shelf] { grid-auto-flow: column; align-content: end; align-items: end; padding-bottom: .75rem; }
+.v094-root .v094-cover-mark[data-motif=shelf] i { width: clamp(1.2rem, 4vw, 3rem); height: clamp(2.4rem, 9vw, 8rem); border-radius: .15rem; border-bottom: .4rem double var(--item-color); }
+.v094-root .v094-cover-mark[data-motif=shelf] i:nth-child(2) { height: clamp(2rem, 7vw, 6rem); }
+.v094-root .v094-cover-mark[data-motif=shelf] i:nth-child(3) { rotate: 11deg; }
+.v094-root .v094-cover-mark[data-motif=radar] { place-items: center; }
+.v094-root .v094-cover-mark[data-motif=radar] i { grid-area: 1 / 1; width: clamp(2.5rem, 10vw, 6rem); height: auto; aspect-ratio: 1; border: 1px solid #fff5e6; border-radius: 50%; background: transparent; }
+.v094-root .v094-cover-mark[data-motif=radar] i:nth-child(2) { scale: .7; }
+.v094-root .v094-cover-mark[data-motif=radar] i:nth-child(3) { scale: .35; background: #fff5e6; }
+.v094-root .v094-cover-caption strong { display: block; font: italic clamp(1.25rem, 2.5vw, 2.25rem)/1.1 Georgia, serif; }
+.v094-root .v094-cover-caption span { display: block; margin-top: .35rem; color: #f4d9c4; font: .78rem/1.35 ui-monospace, monospace; }
 .v094-root .v094-label { font: 650 .71rem/1.5 ui-monospace, monospace; letter-spacing: .07em; text-transform: uppercase; color: #633e30; }
 .v094-root .v094-details h2 { font-size: clamp(2.7rem, 6vw, 5.8rem); margin: .55rem 0 .9rem; scroll-margin: 4rem; }
 .v094-root .v094-details dl { margin: 1rem 0; font-size: .85rem; }
@@ -25,7 +42,8 @@
 .v094-root .v094-details dt, .v094-root .v094-compare h3 { font-weight: 750; }
 .v094-root .v094-buy, .v094-root .v094-catalog-top, .v094-root .v094-catalog-top > div, .v094-root .v094-drawer-top { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
 .v094-root .v094-related { margin-top: 1.35rem; }
-.v094-root .v094-related button { margin: .3rem .65rem .15rem 0; cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: .18em; font-size: .83rem; text-align: left; }
+.v094-root .v094-related button { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; margin: .3rem .4rem 0 0; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: .3rem; cursor: pointer; color: var(--accent); font-size: .83rem; text-align: left; }
+.v094-root .v094-related button:hover { background: #f1ded2; border-color: var(--accent); }
 .v094-root .v094-catalog { padding: 1.7rem 0; scroll-margin: 3.5rem; }
 .v094-root .v094-catalog-top, .v094-root .v094-drawer-top { justify-content: space-between; gap: 1rem; margin: .4rem 0 .9rem; }
 .v094-root .v094-catalog h2, .v094-root .v094-drawer h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
@@ -33,6 +51,7 @@
 .v094-root .v094-pick { display: block; text-align: left; width: 100%; height: 100%; padding: .85rem; border: 1px solid var(--line); background: #fff8ef; color: inherit; font-weight: 700; cursor: pointer; }
 .v094-root .v094-pick:hover, .v094-root .v094-pick[aria-current] { border-color: var(--accent); background: #f1ded2; }
 .v094-root .v094-pick small { display: block; color: #633e30; margin-top: .25rem; }
+.v094-root .v094-pick small.v094-pick-tags { font-weight: 500; }
 .v094-root .v094-drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 47rem); max-width: none; height: 100%; max-height: none; color: var(--ink); background: #fff8ef; border: 0; border-left: 1px solid var(--line); overflow: auto; padding: clamp(1.2rem, 4vw, 2.4rem); }
 .v094-root .v094-drawer::backdrop { background: #32201799; }
 .v094-root .v094-compare li { border: 1px solid var(--line); padding: .85rem; }
@@ -40,4 +59,5 @@
 @media (max-width: 700px) {
   .v094-root .v094-feature { grid-template-columns: 1fr; }
   .v094-root .v094-art { aspect-ratio: 1.5; }
+  .v094-root .v094-poster { min-height: 12rem; }
 }

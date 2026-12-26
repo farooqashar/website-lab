@@ -62,7 +62,10 @@ export default function RisographColorLayers() {
             <div className="v84-title-wrap">
               <h1 data-text={profile.name}>{profile.name}</h1>
               <p className="v84-sub">{profile.subtitle}</p>
-              <p className="v84-bio">{profile.about}</p>
+              <details className="v84-bio">
+                <summary>About Ashar</summary>
+                <p>{profile.about}</p>
+              </details>
               <div className="v84-actions">
                 <GoalLink
                   variantId={variantId}

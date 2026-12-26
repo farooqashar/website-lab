@@ -37,10 +37,19 @@ const collections = [
 const email = profile.contactLinks[0];
 const meeting = profile.contactLinks[6];
 
+function clearLabBar(target: HTMLElement) {
+  const bar = document.querySelector('.lab-bar')?.getBoundingClientRect();
+  const bounds = target.getBoundingClientRect();
+  if (!bar || bounds.right <= bar.left || bounds.left >= bar.right || bounds.top >= window.innerHeight) return;
+  const overlap = bounds.bottom - bar.top + 12;
+  if (overlap > 0) window.scrollBy({ top: overlap, behavior: 'instant' });
+}
+
 export default function InteractiveFitQuiz() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
   const previousStep = useRef(step);
   const complete = step === questions.length;
   const question = questions[step];
@@ -50,7 +59,9 @@ export default function InteractiveFitQuiz() {
 
   useEffect(() => {
     if (previousStep.current !== step) {
-      heading.current?.focus();
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView({ block: 'nearest' });
+      if (controls.current) clearLabBar(controls.current);
       previousStep.current = step;
     }
   }, [step]);
@@ -61,6 +72,7 @@ export default function InteractiveFitQuiz() {
       next[step] = index;
       return next;
     });
+    if (controls.current) clearLabBar(controls.current);
   }
 
   function restart() {
@@ -97,7 +109,7 @@ export default function InteractiveFitQuiz() {
                 <span><strong>{title}</strong><small>{note}</small></span>
               </label>)}
             </div>
-            <div className="v100-controls">
+            <div className="v100-controls" ref={controls} onFocus={(event) => clearLabBar(event.target)}>
               <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>← Back</button>
               <button className="v100-primary" type="button" disabled={answers[step] === undefined} onClick={() => setStep(step + 1)}>{step === questions.length - 1 ? 'Show my matches' : 'Continue'} →</button>
             </div>

@@ -468,6 +468,8 @@
 .v81-footer-links .v81-resume-inline { background: var(--v81-red); border-color: var(--v81-red); color: #fff; }
 
 @media (max-width: 820px) {
+  .v81-title-block::after { width: 5.5rem; height: 5.5rem; }
+  .v81-title-block .v81-kicker { padding-inline-end: 3.5rem; }
   .v81-title-grid,
   .v81-stage,
   .v81-exp-item {

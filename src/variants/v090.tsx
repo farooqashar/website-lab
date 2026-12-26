@@ -34,7 +34,6 @@ export default function BotanicalSketchbook() {
               <p className="v90-latin">Genus: Software Engineer · Species: AI Systems &amp; Infrastructure</p>
               <h1>{profile.name}</h1>
               <p className="v90-subtitle">{profile.subtitle}</p>
-              <p className="v90-intro">{profile.about}</p>
               <div className="v90-links-row">
                 <GoalLink
                   variantId={variantId}
@@ -98,6 +97,7 @@ export default function BotanicalSketchbook() {
               </svg>
               <figcaption>Fig. 1 — Growth diagram: roots to flowering branches</figcaption>
             </figure>
+            <p className="v90-intro">{profile.about}</p>
           </div>
 
           <nav className="v90-plate-tabs" aria-label="Sketchbook plates">

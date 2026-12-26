@@ -22,12 +22,13 @@
 .v092-root .v092-projects { display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; gap: .6rem; }
 .v092-root .v092-projects a { padding: .7rem 1rem; border: 1px solid #5a506b; border-radius: .65rem; background: #ffffff0a; }
 .v092-root .v092-projects b { display: block; font-size: 2rem; }
-.v092-root .v092-console { display: flex; justify-content: space-between; align-items: center; gap: .25rem; margin-top: 1rem; }
+.v092-root .v092-console { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .25rem; margin-top: 1rem; }
 .v092-root .v092-console button { cursor: pointer; color: inherit; }
-.v092-root .v092-step { padding: .55rem .7rem; border: 1px solid #433c52; border-radius: 1.5rem; background: #181421; white-space: nowrap; font-size: .8rem; }
+.v092-root .v092-step { min-height: 2.75rem; padding: .55rem .7rem; border: 1px solid #433c52; border-radius: 1.5rem; background: #181421; white-space: nowrap; font-size: .8rem; }
+.v092-root .v092-count { text-align: center; color: #c0b8f3; font: 700 .76rem/1.4 ui-monospace, monospace; }
 .v092-root .v092-step:hover, .v092-root .v092-projects a:hover { background: #362d46; }
-.v092-root .v092-dots { display: flex; flex-wrap: wrap; justify-content: center; }
-.v092-root .v092-dots button { min-width: 1.75rem; height: 2.2rem; display: grid; place-items: center; background: transparent; border: 0; }
+.v092-root .v092-dots { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; }
+.v092-root .v092-dots button { min-width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: transparent; border: 0; }
 .v092-root .v092-dots span { width: .45rem; height: .45rem; border-radius: 50%; background: #7d748e; }
 .v092-root .v092-dots button[aria-current] span { background: #e0d9ff; box-shadow: 0 0 0 3px #a092e05c; }
 @keyframes v092-reveal {
@@ -35,8 +36,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 460px) {
-  .v092-root .v092-step span { display: none; }
-  .v092-root .v092-step { min-width: 2.5rem; }
+  .v092-root .v092-screen section { min-height: clamp(22rem, 54svh, 29rem); gap: .8rem; }
+  .v092-root .v092-console { margin-top: .65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .v092-root .v092-screen section { animation: none; }

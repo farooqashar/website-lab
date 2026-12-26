@@ -46,7 +46,10 @@ export default function VaporwaveSynthwaveGrid() {
               <p className="v82-eyebrow">OUTRUN PORTFOLIO TRANSMISSION</p>
               <h1>{profile.name}</h1>
               <p className="v82-sub">{profile.subtitle}</p>
-              <p className="v82-bio">{profile.about}</p>
+              <details className="v82-bio">
+                <summary>About Ashar</summary>
+                <p>{profile.about}</p>
+              </details>
               <div className="v82-hero-actions">
                 <GoalLink
                   variantId={variantId}

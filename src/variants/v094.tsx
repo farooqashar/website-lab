@@ -13,17 +13,31 @@ const inventory: Item[] = [
 ];
 const filters = ['All', 'Recent', 'Archive'] as const;
 
-function ProductArt({ project }: { project: Item['project'] }) {
+const covers: Record<string, { label: string; motif: string }> = {
+  'lirr-live': { label: 'Rail departures & tracks', motif: 'rail' },
+  'reading-shelf': { label: 'A shelf of recent reads', motif: 'shelf' },
+  'tried-stack-tools': { label: 'Tools & personal radar', motif: 'radar' },
+};
+
+function ProductArt({ item }: { item: Item }) {
+  const { project } = item;
   const [failed, setFailed] = useState(false);
   if ('imageUrl' in project && !failed) {
     return <img className="v094-art" src={project.imageUrl} alt={project.imageAlt} onError={() => setFailed(true)} />;
   }
 
   const color = 'color' in project ? project.color : '#633f39';
-  const glyph = 'glyph' in project ? project.glyph : project.title.charAt(0);
-  return <div className="v094-art v094-poster" style={{ '--item-color': color } as CSSProperties} aria-hidden="true">
-    <span>{glyph}</span><small>FAROOQ STUDIO / FIELD GOODS</small>
-  </div>;
+  const cover = covers[item.id];
+  return (
+    <div className="v094-art v094-poster" style={{ '--item-color': color } as CSSProperties}>
+      <div className="v094-cover-top"><span>Field Goods / {item.category}</span><span>{project.linkLabel}</span></div>
+      <div className="v094-cover-mark" data-motif={cover?.motif} aria-hidden="true"><i /><i /><i /></div>
+      <div className="v094-cover-caption">
+        <strong>{cover?.label ?? project.title}</strong>
+        <span>{project.tags.slice(0, 3).join(' / ')}</span>
+      </div>
+    </div>
+  );
 }
 
 export default function ProjectStorefront() {
@@ -60,7 +74,7 @@ export default function ProjectStorefront() {
         <GoalLink variantId={94} goal="contact" label="Email Ashar" href={profile.contactLinks[0].href}>Contact ↗</GoalLink>
       </nav>
       <section className="v094-feature" aria-labelledby="v094-feature-heading">
-        <ProductArt key={selected.id} project={project} />
+        <ProductArt key={selected.id} item={selected} />
         <div className="v094-details">
           <p className="v094-label">The {selected.category === 'Recent' ? 'new' : 'archive'} collection / featured item</p>
           <h2 id="v094-feature-heading" ref={featured} tabIndex={-1}>{project.title}</h2>
@@ -75,7 +89,7 @@ export default function ProjectStorefront() {
           </div>
           <div className="v094-related">
             <p className="v094-label">Also in this collection</p>
-            {related.map((item) => <button key={item.id} type="button" onClick={() => inspect(item)}>{item.project.title} ›</button>)}
+            {related.map((item) => <button key={item.id} type="button" onClick={() => inspect(item)}>{item.project.title} <span aria-hidden="true">›</span></button>)}
           </div>
         </div>
       </section>
@@ -91,7 +105,8 @@ export default function ProjectStorefront() {
         <ul className="v094-grid">
           {visible.map((item) => <li key={item.id}>
             <button className="v094-pick" type="button" onClick={() => inspect(item)} aria-current={item.id === selected.id ? 'true' : undefined}>
-              <span>{item.project.title}</span><small>{item.category} · Inspect ↗</small>
+              <span>{item.project.title}</span><small>{item.category} · {item.project.linkLabel} · Inspect ↗</small>
+              <small className="v094-pick-tags">{item.project.tags.slice(0, 3).join(' / ')}</small>
             </button>
           </li>)}
         </ul>
@@ -106,7 +121,7 @@ export default function ProjectStorefront() {
             {shortlist.map(({ id, project: item }) => <li key={id}>
               <h3><GoalLink variantId={94} goal="project" label={item.title} href={item.href}>{item.title} ↗</GoalLink></h3>
               <p>{item.description}</p>
-              <p className="v094-label">{item.tags.join(' / ')}</p>
+              <p className="v094-label">{item.linkLabel} · {item.tags.join(' / ')}</p>
               <button className="v094-outline" type="button" aria-label={`Remove ${item.title}`} onClick={() => toggle(id)}>Remove</button>
             </li>)}
           </ul>

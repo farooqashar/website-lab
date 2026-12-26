@@ -55,7 +55,10 @@ export default function CyberpunkNeonHud() {
               <p className="v89-label">SUBJECT IDENTIFIER</p>
               <h1>{profile.name}</h1>
               <p className="v89-sub">{profile.subtitle}</p>
-              <p className="v89-bio">{profile.about}</p>
+              <details className="v89-bio">
+                <summary>Read operator bio</summary>
+                <p>{profile.about}</p>
+              </details>
               <div className="v89-cta-row">
                 <GoalLink
                   variantId={variantId}

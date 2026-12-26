@@ -37,12 +37,19 @@
 .v093-root .v093-meter::-webkit-progress-value { background: var(--orange); }
 .v093-root .v093-meter::-moz-progress-bar { background: var(--orange); }
 .v093-root .v093-controls, .v093-root .v093-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
-.v093-root .v093-controls { padding: .65rem 0; }
+.v093-root .v093-controls { padding: .65rem 0; gap: .5rem; }
+.v093-root .v093-picker { margin-left: auto; }
 .v093-root button { color: inherit; font: 700 .8rem/1.3 ui-monospace, monospace; border: 1px solid #855e4b; background: #fffaf1; padding: .45rem .55rem; cursor: pointer; }
 .v093-root button:hover { background: #ffe2cd; }
 .v093-root button:is([aria-current], [aria-pressed=true]) { color: white; background: #41251a; }
 .v093-root .v093-hint { text-transform: none; }
 @media (max-width: 660px) {
   .v093-root :is(.v093-stats, .v093-projects) { grid-template-columns: 1fr; }
-  .v093-root .v093-picker { order: 1; flex-basis: 100%; }
+  .v093-root .v093-slide { min-height: clamp(18rem, 49svh, 29rem); }
+  .v093-root .v093-content { padding: 1rem; }
+  .v093-root .v093-slide[data-slide="0"] h2 { font-size: clamp(3.6rem, 11vw, 5.5rem); }
+  .v093-root .v093-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v093-root .v093-picker { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-left: 0; }
+  .v093-root .v093-controls button { min-height: 2.75rem; }
+  .v093-root .v093-picker button { padding-inline: .2rem; }
 }

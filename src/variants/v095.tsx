@@ -101,12 +101,6 @@ export default function ProfileApiDocs() {
             {endpoint.options.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
           <p className="v095-note">Change the parameter to update the sample request and response.</p>
-          <h2>Browse the response</h2>
-          {endpoint.name === 'Profile' && <p>{profile.name} · {profile.headline}{option === 'education' && <><br />{education[0].degree}</>}</p>}
-          {endpoint.name === 'Experience' && <ul>{(option === 'current' ? experience.slice(0, 1) : experience).map(({ company, title, dates }) => <li key={`${company}-${title}`}><strong>{company}</strong><br />{title} · {dates}</li>)}</ul>}
-          {endpoint.name === 'Projects' && <ul>{(option === 'archive' ? earlierProjects : recentProjects).slice(0, 3).map((project) => <li key={project.title}><GoalLink variantId={95} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink></li>)}</ul>}
-          {endpoint.name === 'Skills' && <ul>{(option === 'all' ? skills : skills.filter(({ group }) => group === option)).map(({ group, tags }) => <li key={group}><strong>{group}</strong><br />{tags.join(' · ')}</li>)}</ul>}
-          {endpoint.name === 'Contact' && <p><GoalLink variantId={95} goal="contact" label={link.label} href={link.href}>{link.label} ↗</GoalLink></p>}
           <p className="v095-notice"><strong>Local demo</strong> · JSON is generated from the portfolio. The example host is not a live API.</p>
         </section>
         <aside className="v095-examples" aria-label="Request and response examples">
@@ -123,6 +117,14 @@ export default function ProfileApiDocs() {
             <pre tabIndex={0} aria-label="JSON response"><code>{response}</code></pre>
           </section>
         </aside>
+        <section className="v095-reference v095-browse" aria-labelledby="v095-browse">
+          <h2 id="v095-browse">Browse the response</h2>
+          {endpoint.name === 'Profile' && <p>{profile.name} · {profile.headline}{option === 'education' && <><br />{education[0].degree}</>}</p>}
+          {endpoint.name === 'Experience' && <ul>{(option === 'current' ? experience.slice(0, 1) : experience).map(({ company, title, dates }) => <li key={`${company}-${title}`}><strong>{company}</strong><br />{title} · {dates}</li>)}</ul>}
+          {endpoint.name === 'Projects' && <ul>{(option === 'archive' ? earlierProjects : recentProjects).slice(0, 3).map((project) => <li key={project.title}><GoalLink variantId={95} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink></li>)}</ul>}
+          {endpoint.name === 'Skills' && <ul>{(option === 'all' ? skills : skills.filter(({ group }) => group === option)).map(({ group, tags }) => <li key={group}><strong>{group}</strong><br />{tags.join(' · ')}</li>)}</ul>}
+          {endpoint.name === 'Contact' && <p><GoalLink variantId={95} goal="contact" label={link.label} href={link.href}>{link.label} ↗</GoalLink></p>}
+        </section>
       </div>
     </main>
   );

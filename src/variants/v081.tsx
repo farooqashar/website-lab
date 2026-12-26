@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import {
   coursework,
@@ -32,6 +32,27 @@ const SHAPES: readonly {
 
 export default function BauhausGeometricPoster() {
   const [active, setActive] = useState<DomainKey>('projects');
+
+  function navigateTabs(event: KeyboardEvent<HTMLElement>) {
+    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const index = tabs.findIndex((tab) => tab === event.target);
+    if (index < 0) return;
+
+    let next: number;
+    switch (event.key) {
+      case 'ArrowUp':
+      case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+      case 'ArrowDown':
+      case 'ArrowRight': next = (index + 1) % tabs.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = tabs.length - 1; break;
+      default: return;
+    }
+
+    event.preventDefault();
+    setActive(SHAPES[next].key);
+    tabs[next].focus();
+  }
 
   return (
     <main className="v81-bauhaus">
@@ -93,7 +114,7 @@ export default function BauhausGeometricPoster() {
         </header>
 
         <section className="v81-stage" aria-label="Geometric domain selector">
-          <div className="v81-poster-canvas" role="tablist" aria-label="Portfolio domains">
+          <div className="v81-poster-canvas" role="tablist" aria-label="Portfolio domains" onKeyDown={navigateTabs}>
             {SHAPES.map((item) => {
               const selected = active === item.key;
               return (
@@ -102,6 +123,9 @@ export default function BauhausGeometricPoster() {
                   type="button"
                   role="tab"
                   aria-selected={selected}
+                  id={`v081-tab-${item.key}`}
+                  aria-controls="v081-panel"
+                  tabIndex={selected ? 0 : -1}
                   className={`v81-shape-btn v81-shape-${item.shape}${selected ? ' is-active' : ''}`}
                   onClick={() => setActive(item.key)}
                 >
@@ -114,7 +138,7 @@ export default function BauhausGeometricPoster() {
             })}
           </div>
 
-          <div className="v81-dossier" role="tabpanel">
+          <div className="v81-dossier" id="v081-panel" role="tabpanel" aria-labelledby={`v081-tab-${active}`} tabIndex={0}>
             {active === 'projects' && (
               <div className="v81-panel">
                 <div className="v81-panel-head">

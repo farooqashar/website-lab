@@ -22,6 +22,8 @@ export default function PodcastShowNotes() {
   const [position, setPosition] = useState(0);
   const [playing, setPlaying] = useState(false);
   const notes = useRef<Array<HTMLElement | null>>([]);
+  const player = useRef<HTMLDivElement>(null);
+  const playback = useRef<HTMLButtonElement>(null);
   const current = chapters.reduce((active, { time }, index) => time <= position ? index : active, 0);
 
   useEffect(() => {
@@ -44,6 +46,11 @@ export default function PodcastShowNotes() {
     setPlaying(!playing || position === duration);
   }
 
+  function returnToPlayer() {
+    playback.current?.focus({ preventScroll: true });
+    player.current?.scrollIntoView({ block: 'start' });
+  }
+
   return (
     <main className="v098-root">
       <header className="v098-header">
@@ -63,8 +70,8 @@ export default function PodcastShowNotes() {
           <p className="v098-label">EPISODE #098 &nbsp; · &nbsp; {timecode(duration)} &nbsp; · &nbsp; SHOW NOTES</p>
           <h1>Building AI Agents <em>&amp; Shipping Fast</em></h1>
           <p className="v098-guest">with {profile.name}</p>
-          <div className="v098-player">
-            <button type="button" aria-label={playing && position < duration ? 'Pause simulation' : 'Play simulation'} onClick={togglePlayback}>{playing && position < duration ? 'Ⅱ' : '▶'}</button>
+          <div className="v098-player" ref={player}>
+            <button ref={playback} type="button" aria-label={playing && position < duration ? 'Pause simulation' : 'Play simulation'} onClick={togglePlayback}>{playing && position < duration ? 'Ⅱ' : '▶'}</button>
             <div className="v098-wave">
               <svg viewBox="0 0 440 58" preserveAspectRatio="none" aria-hidden="true" data-playing={playing && position < duration}>
                 {waveform.map((height, index) => <rect key={index} x={index * 5 + 1} y={(58 - height) / 2} width="3" height={height} rx="1.5" data-played={(index / waveform.length) * duration <= position} />)}
@@ -74,8 +81,8 @@ export default function PodcastShowNotes() {
                 setPosition(time);
                 if (time === duration) setPlaying(false);
               }} />
+              <span className="v098-clock">{timecode(position)}</span>
             </div>
-            <span className="v098-clock">{timecode(position)}</span>
           </div>
           <p className="v098-current"><span>{chapters[current].title}</span> · Simulated timeline, no audio</p>
         </div>
@@ -97,6 +104,7 @@ export default function PodcastShowNotes() {
               {index === 3 && <ul>{recentProjects.slice(0, 4).map((project) => <li key={project.id}><GoalLink variantId={98} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink></li>)}</ul>}
               {index === 4 && <ul>{[...earlierProjects.slice(0, 2), recentProjects[8]].map((project) => <li key={project.href}><GoalLink variantId={98} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink></li>)}</ul>}
               {index === 5 && <ul>{[profile.contactLinks[0], profile.contactLinks[6]].map(({ label, href }) => <li key={label}><GoalLink variantId={98} goal="contact" label={label} href={href}>{label} ↗</GoalLink></li>)}</ul>}
+              <button className="v098-return" type="button" onClick={returnToPlayer}>↑ Back to player</button>
             </section>
           ))}
         </div>

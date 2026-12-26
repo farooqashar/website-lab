@@ -62,6 +62,14 @@ export default function DemoDayDeck() {
         </nav>
       </header>
       <h1 className="v093-sr">{profile.name} — Demo Day deck</h1>
+      <nav className="v093-controls" aria-label="Slide controls">
+        <button type="button" onClick={() => select(shift(slide, -1))}>← Prev</button>
+        <button type="button" onClick={() => select(shift(slide, 1))}>Next →</button>
+        <button type="button" aria-pressed={playing} onClick={() => { setPlaying(!playing); setRemaining(duration); }}>{playing ? 'Ⅱ Pause' : '▶ Autoplay'}</button>
+        <div className="v093-picker" aria-label="Pick a slide" role="group">
+          {slides.map((title, index) => <button key={title} type="button" title={title} aria-label={`Slide ${index + 1}: ${title}`} aria-current={index === slide ? 'step' : undefined} onClick={() => select(index)}>0{index + 1}</button>)}
+        </div>
+      </nav>
       <section className="v093-slide" data-slide={slide} aria-label={slides[slide]} aria-live={playing ? 'off' : 'polite'} onFocus={() => setPlaying(false)}>
         <div className="v093-index"><span>0{slide + 1} / 0{slides.length}</span><span>{slides[slide]}</span></div>
         <div className="v093-content">
@@ -103,14 +111,6 @@ export default function DemoDayDeck() {
         <div className="v093-mark" aria-hidden="true">▧</div>
       </section>
       <progress className="v093-meter" max={duration} value={playing ? remaining : 0} aria-label="Time left on slide" />
-      <nav className="v093-controls" aria-label="Slide controls">
-        <button type="button" onClick={() => select(shift(slide, -1))}>← Prev</button>
-        <div className="v093-picker" aria-label="Pick a slide" role="group">
-          {slides.map((title, index) => <button key={title} type="button" title={title} aria-label={`Slide ${index + 1}: ${title}`} aria-current={index === slide ? 'step' : undefined} onClick={() => select(index)}>0{index + 1}</button>)}
-        </div>
-        <button type="button" onClick={() => select(shift(slide, 1))}>Next →</button>
-        <button type="button" aria-pressed={playing} onClick={() => { setPlaying(!playing); setRemaining(duration); }}>{playing ? 'Ⅱ Pause' : '▶ Autoplay'}</button>
-      </nav>
       <p className="v093-hint">← / → to navigate when not on a control · Autoplay: 12 seconds per slide</p>
     </main>
   );

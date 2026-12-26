@@ -23,6 +23,8 @@
 .v099-root .v099-release ol > li { padding: 1rem; }
 .v099-root .v099-release ol > li + li { border-top: 1px solid var(--line); }
 .v099-root .v099-meta { color: var(--muted); display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .55rem; }
+.v099-root .v099-meta time { display: inline-flex; align-items: center; gap: .55rem; color: #e3eeeb; font-size: .82rem; }
+.v099-root .v099-meta time::after { content: ''; width: 1px; height: 1em; background: #587275; }
 .v099-root .v099-meta [data-badge] { padding: .14rem .3rem; border-radius: .2rem; background: #264458; color: #c4eaff; }
 .v099-root .v099-meta [data-badge=SHIPPED] { background: #215347; color: #c4ffe5; }
 .v099-root .v099-meta [data-badge=UPGRADED] { background: #483c29; color: #ffe2a5; }
@@ -31,7 +33,8 @@
 .v099-root .v099-release a { font-size: .86rem; }
 .v099-root .v099-projects { display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
 @media (max-width: 610px) {
-  .v099-root .v099-release { grid-template-columns: 1fr; }
+  .v099-root .v099-toolbar button { min-height: 2.75rem; }
+  .v099-root .v099-release { grid-template-columns: 1fr; gap: .55rem; margin-top: 1.8rem; }
   .v099-root .v099-release h2 { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
   .v099-root .v099-release h2 span { margin-top: 0; }
 }

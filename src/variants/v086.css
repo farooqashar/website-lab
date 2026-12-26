@@ -132,6 +132,8 @@
   outline: 3px solid #fff;
 }
 
+.v86-obj:focus-visible { outline: 3px dashed var(--v86-ink); outline-offset: 4px; }
+
 .v86-obj-laptop { background: #303a4b; color: #f6f9ff; }
 .v86-obj-folder { background: #f2c96b; }
 .v86-obj-diploma { background: #d1533b; color: #fff; }
@@ -139,8 +141,8 @@
 .v86-obj-note { background: #fff08a; }
 .v86-obj-phone { background: #e8e2d6; }
 
-.v86-cube-top { font: 900 0.7rem/1.1 ui-monospace, monospace; letter-spacing: 0.05em; }
-.v86-cube-sub { font-size: 0.68rem; font-weight: 700; opacity: 0.9; }
+.v86-cube-top { font: 900 0.82rem/1.2 ui-monospace, monospace; letter-spacing: 0.025em; }
+.v86-cube-sub { font-size: 0.8rem; font-weight: 700; }
 
 .v86-inventory-strip {
   display: grid;
@@ -249,14 +251,23 @@
 @media (max-width: 920px) {
   .v86-workspace { grid-template-columns: 1fr; }
   .v86-desk-plane { transform: rotateX(28deg) rotateZ(-14deg) scale(0.92); }
+  .v86-inventory-strip { display: none; }
 }
 
 @media (max-width: 560px) {
+  .v86-frame,
+  .v86-workspace { gap: 1rem; }
+  .v86-header,
+  .v86-scene-wrap { gap: 0.65rem; padding: 0.85rem; }
+  .v86-desk-surface { padding: 1rem 0.8rem 1.15rem; }
   .v86-desk-plane {
-    grid-template-columns: repeat(2, minmax(6.5rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    padding: 0.75rem;
     transform: none;
     box-shadow: -6px 7px 0 var(--v86-wood-edge);
   }
-  .v86-inventory-strip { grid-template-columns: repeat(2, 1fr); }
+  .v86-obj { text-align: center; }
+  .v86-obj.is-active { transform: translate(2px, -3px); box-shadow: -5px 6px 0 var(--v86-teal); }
   .v86-bio-head { grid-template-columns: 1fr; }
 }

@@ -15,10 +15,13 @@
 .v095-root [data-method] { font-weight: 800; color: #156052; }
 .v095-root [data-method="POST"] { color: #5938a2; }
 .v095-root .v095-reference { background: #ffffffbd; border: 1px solid var(--line); border-radius: .75rem; padding: clamp(.95rem, 2vw, 1.6rem); }
+.v095-root .v095-browse { grid-column: 2; }
+.v095-root .v095-examples { grid-column: 3; grid-row: 1 / span 2; }
 .v095-root h1 { font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1; letter-spacing: -.07em; font-weight: 790; margin-bottom: .8rem; }
 .v095-root .v095-lede, .v095-root .v095-note { color: var(--muted); }
 .v095-root .v095-route { margin: 1rem 0; padding: .65rem; background: #f3f1fd; border: 1px solid var(--line); border-radius: .4rem; font: .82rem/1.5 ui-monospace, monospace; }
 .v095-root .v095-reference h2 { border-top: 1px solid var(--line); padding-top: .9rem; margin: 1rem 0 .65rem; font-weight: 750; font-size: 1.1rem; }
+.v095-root .v095-browse h2 { border: 0; padding-top: 0; margin-top: 0; }
 .v095-root .v095-field { display: block; font-size: .83rem; color: var(--muted); margin-bottom: .35rem; }
 .v095-root .v095-field code { color: var(--accent); font-weight: 750; }
 .v095-root .v095-reference select { max-width: 100%; font: inherit; color: var(--ink); background: #f9f8ff; border: 1px solid #989fcc; padding: .35rem .55rem; border-radius: .3rem; }
@@ -39,10 +42,16 @@
 .v095-root .v095-copy-status { min-height: 1.65rem; padding: 0 .8rem .4rem; color: #c6bcff; font-size: .76rem; }
 @media (max-width: 960px) {
   .v095-root .v095-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .v095-root .v095-browse { grid-column: 1; }
+  .v095-root .v095-examples { grid-column: 2; grid-row: 2 / span 2; }
   .v095-root .v095-rail { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; position: static; }
   .v095-root .v095-rail > p { margin: 0; }
   .v095-root .v095-rail button { width: auto; }
 }
 @media (max-width: 620px) {
-  .v095-root .v095-layout { grid-template-columns: minmax(0, 1fr); }
+  .v095-root .v095-layout { grid-template-columns: minmax(0, 1fr); gap: .65rem; padding-top: .85rem; }
+  .v095-root .v095-examples { grid-column: auto; grid-row: auto; }
+  .v095-root .v095-route { margin: .65rem 0; }
+  .v095-root .v095-reference h2:not(#v095-browse) { margin-top: .65rem; padding-top: .65rem; }
+  .v095-root .v095-examples button, .v095-root .v095-reference select { min-height: 2.75rem; }
 }
