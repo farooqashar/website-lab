@@ -20,6 +20,7 @@ export default function SwipeDeck() {
   const [decisions, setDecisions] = useState<Record<number, 'Saved' | 'Passed'>>({});
   const [offset, setOffset] = useState(0);
   const gesture = useRef<{ pointer: number; x: number; y: number } | null>(null);
+  const passButton = useRef<HTMLButtonElement>(null);
   const card = cards[index];
   const saved = Object.values(decisions).filter((decision) => decision === 'Saved').length;
   const last = index === cards.length - 1;
@@ -51,6 +52,7 @@ export default function SwipeDeck() {
     setOffset(0);
     setDecisions({});
     setIndex(0);
+    passButton.current?.focus();
   }
 
   function start(event: PointerEvent<HTMLElement>) {
@@ -96,7 +98,7 @@ export default function SwipeDeck() {
           </div>
           <nav className="actions" aria-label="Deck controls">
             <button type="button" aria-disabled={index === 0} onClick={() => move(-1)}>← Prev</button>
-            <button type="button" className="pass" onClick={() => decide('Passed')}>× Pass</button>
+            <button ref={passButton} type="button" className="pass" onClick={() => decide('Passed')}>× Pass</button>
             <button type="button" className="save" onClick={() => decide('Saved')}>♥ Save</button>
             <button type="button" aria-disabled={last} onClick={() => move(1)}>Next →</button>
           </nav>
