@@ -80,10 +80,13 @@ export default function SplitScreenNarrative() {
   useEffect(() => {
     if (!narrative.current) return;
     const sections = [...narrative.current.querySelectorAll<HTMLElement>('[data-v060-chapter]')];
+    const firstChapter = sections[0];
+    if (!firstChapter) return;
     let frame: number | undefined;
     function updateChapter() {
       frame = undefined;
-      const readingLine = window.innerHeight * 0.25;
+      const anchorOffset = Number.parseFloat(getComputedStyle(firstChapter).scrollMarginTop);
+      const readingLine = Math.max(window.innerHeight * 0.25, anchorOffset + 1);
       let index = sections.length - 1;
       while (index > 0 && sections[index].getBoundingClientRect().top > readingLine) index -= 1;
       setActive(index);
