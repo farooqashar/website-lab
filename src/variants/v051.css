@@ -44,6 +44,16 @@
 .v051 button:focus-visible { outline-color: var(--poster-ink); }
 .v051 .v051-work { justify-content: flex-start; padding-top: 1.2rem; }
 .v051 .v051-work h2 { margin-right: auto; font-size: 1.1rem; font-weight: 800; }
+@media (max-width: 40rem) {
+  .v051 .v051-frame { min-height: 0; padding: 1.5rem 0 1rem; }
+  .v051 .v051-type h2 { margin-bottom: 1rem; }
+  .v051 .v051-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7fr) minmax(0, 1fr); align-items: stretch; gap: .15rem; padding-block: .25rem; }
+  .v051 .v051-controls > div { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .1rem; }
+  .v051 .v051-controls button { min-height: 44px; padding: 0; }
+  .v051 .v051-controls > button { background: #18191314; font-size: 1rem; }
+  .v051 .v051-controls > button:hover { background: var(--poster-ink); }
+  .v051 .v051-controls > button span { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .v051 .v051-type { animation: v051-set-type 240ms ease-out both; }
 }

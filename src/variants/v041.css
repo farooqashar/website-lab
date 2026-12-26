@@ -46,14 +46,31 @@
 .v041-root .v041-stats strong { font-size: 1.65rem; }
 .v041-root .v041-stats b { overflow-wrap: anywhere; }
 .v041-root .v041-sigil { font-size: 1.55rem; color: var(--wine); }
-.v041-root .v041-roll { border-block: 1px solid var(--rule); padding: .65rem 0; color: var(--wine); font-style: italic; }
+.v041-root .v041-stats button:active { transform: translateY(2px); }
+.v041-root .v041-roll {
+  display: flex; align-items: center; gap: .65rem; padding: .55rem .75rem; border: 1px solid var(--rule);
+  border-radius: .25rem; background: #fff0cd; color: var(--wine); box-shadow: inset 0 0 0 3px #a583562c;
+}
+.v041-root .v041-roll[data-result="pass"] { background: #ece9ca; color: #324724; border-color: #708053; }
+.v041-root .v041-roll[data-result="miss"] { background: #f6d7bf; }
+.v041-root .v041-die { display: grid; flex: 0 0 2rem; min-height: 2rem; place-items: center; background: currentColor; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.v041-root .v041-die::before { content: "✦"; color: #fff0cd; }
 .v041-root .v041-slots { margin-top: 1rem; }
 .v041-root h3 { font-weight: 700; font-size: 1.3rem; }
 .v041-root .v041-tags { list-style: inside '✧  '; }
 .v041-root .v041-quests { padding-left: 1rem; border-left: 1px solid var(--rule); }
 .v041-root .v041-quests li { margin-bottom: .9rem; }
 @media (max-width: 640px) {
-  .v041-root .v041-dossier { grid-template-columns: 1fr; }
-  .v041-root .v041-character figure { width: 7.5rem; float: right; margin: 0 0 .8rem .9rem; }
-  .v041-root .v041-character { display: flow-root; }
+  .v041-root .v041-heading { padding-bottom: .7rem; }
+  .v041-root .v041-dossier { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
+  .v041-root .v041-character { display: grid; grid-template-columns: minmax(0, 1fr) 3.3rem; gap: .2rem .55rem; padding: .65rem; }
+  .v041-root .v041-character figure { grid-area: 1 / 2 / span 2; width: 100%; margin: 0; }
+  .v041-root .v041-character figcaption { width: 1.65rem; height: 1.65rem; right: -.15rem; bottom: -.15rem; border-width: 2px; font-size: .65rem; }
+  .v041-root .v041-character h2 { margin: 0; }
+  .v041-root .v041-character dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .6rem; margin-top: .35rem; font-size: .88rem; line-height: 1.3; }
+  .v041-root .v041-character dd { margin: 0; }
+  .v041-root .v041-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; margin-bottom: .8rem; }
+  .v041-root .v041-index button, .v041-root .v041-slots button { min-height: 44px; padding: .28rem .18rem; font-size: .87rem; }
+  .v041-root .v041-index span { display: block; line-height: 1; }
+  .v041-root .v041-stats { margin: .7rem 0; }
 }

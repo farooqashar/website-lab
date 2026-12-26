@@ -57,7 +57,7 @@ export default function PinballScoreboard() {
             <p>Starring {profile.name}</p><h1>Full Tilt<span>!</span></h1><p>Five lanes. One portfolio.</p>
           </div>
           <div className="v046-display">
-            <div><span>Player 01 / Score</span><strong>{String(game.score).padStart(7, '0')}</strong></div>
+            <div><span>Player 01 / Score</span><strong key={game.score} className={active ? 'v046-score-hit' : undefined}>{String(game.score).padStart(7, '0')}</strong></div>
             <div><span>Combo</span><strong>×{game.multiplier}</strong></div>
           </div>
           <div className="v046-lanes" role="group" aria-label="Scoring lanes">
@@ -72,8 +72,8 @@ export default function PinballScoreboard() {
             <button type="button" onClick={() => setGame(initial)}>Reset</button>
             <button type="button" aria-keyshortcuts="ArrowRight" onClick={() => hit('right')}>Right flipper →</button>
           </div>
-          <p className="v046-instructions">Focus a cabinet control, then use ← / → or 1–5. Alternate lanes to build a combo.</p>
-          <p className="v046-status" role="status">{active ? `${active.name} hit · +${game.lastPoints} · Score ${game.score} · ×${game.multiplier}` : 'Ready for the first hit.'}</p>
+          <p className="v046-status" role="status" data-lit={Boolean(active)}>{active ? <><strong>{active.name} hit · +{game.lastPoints}</strong> · Score {game.score} · ×{game.multiplier}</> : 'Ready for the first hit.'}</p>
+          <p className="v046-instructions">Hit a lane or flipper to play. On a focused control, use ← / → or 1–5. Alternate lanes to build a combo.</p>
           <section className="v046-panel" data-lit={Boolean(active)} aria-labelledby="v046-panel-title">
             <h2 id="v046-panel-title">{active?.name ?? 'Attract mode'}</h2>
             {!active && <p>{profile.subtitle}. Hit a lane above to see more.</p>}

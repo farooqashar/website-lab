@@ -11,6 +11,7 @@
 .v052 h2 { margin-block: .83em; font-size: 1.5em; font-weight: bold; }
 .v052 h3 { margin-block: 1em; font-size: 1.17em; font-weight: bold; }
 .v052 p, .v052 dl, .v052 ol, .v052 ul { margin-block: 1em; }
+.v052 p, .v052 dd, .v052 li { max-inline-size: 72ch; }
 .v052 ol { list-style: decimal; }
 .v052 ul { list-style: disc; }
 .v052 ol, .v052 ul, .v052 dd { padding-inline-start: 2.5rem; }
@@ -21,3 +22,8 @@
 .v052 summary { cursor: pointer; }
 .v052 table { border-collapse: separate; border-spacing: 2px; border: 1px outset gray; }
 .v052 td, .v052 th { border: 1px inset gray; padding: 2px 4px; text-align: start; }
+@media (max-width: 42rem) {
+  .v052 { line-height: 1.55; }
+  .v052 nav { gap: .4rem 1.25rem; }
+  .v052 nav a { padding-block: .25rem; }
+}

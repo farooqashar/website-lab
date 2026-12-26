@@ -126,12 +126,12 @@ export default function SplitScreenNarrative() {
             <GoalLink variantId={variantId} goal="resume" label="Résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
             <GoalLink variantId={variantId} goal="contact" label={email.label} href={email.href}>Email ↗</GoalLink>
           </nav>
-          <nav aria-label="Story chapters">
-            {chapters.map(({ id, title }, index) => (
-              <a key={id} href={`#v060-${id}`} aria-current={active === index ? 'location' : undefined} onClick={() => setActive(index)}>{title}</a>
-            ))}
-          </nav>
         </header>
+        <nav className="v060-chapters" aria-label="Story chapters">
+          {chapters.map(({ id, title }, index) => (
+            <a key={id} href={`#v060-${id}`} aria-current={active === index ? 'location' : undefined} onClick={() => setActive(index)}>{title}</a>
+          ))}
+        </nav>
 
         {chapters.map((chapter, index) => (
           <section key={chapter.id} className="v060-chapter" id={`v060-${chapter.id}`} data-v060-chapter tabIndex={-1}>

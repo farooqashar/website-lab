@@ -62,9 +62,22 @@
 .v042-root .v042-back { display: grid; gap: .85rem; padding: 1rem 0; }
 .v042-root .v042-stats { display: flex; flex-wrap: wrap; gap: .35rem; }
 .v042-root .v042-stats small { padding: .15rem .45rem; border: 1px solid #ad9acb; border-radius: .4rem; }
-.v042-root .v042-flip { margin-top: auto; padding-top: .5rem; }
-.v042-root .v042-visit { display: block; color: #241a37; border-radius: .45rem; padding: .35rem .6rem .15rem; font-weight: 850; }
-.v042-root .v042-visit:hover { color: #241a37; }
+.v042-root .v042-flip { align-self: start; align-items: center; margin-top: auto; padding: .3rem .65rem; border: 1px solid #a88dcd; border-radius: 99px; background: #35254e; }
+.v042-root .v042-flip span { font-size: 1rem; line-height: 1; }
+.v042-root .v042-face:hover .v042-flip, .v042-root .v042-face:focus-visible .v042-flip { background: #e5cefc; color: #241a37; }
+.v042-root .v042-visit { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .45rem; color: #241a37; background: #f5ebff; border: 1px solid #553e7b; border-radius: .65rem; padding: .35rem .6rem; font-weight: 850; text-decoration: none; }
+.v042-root .v042-visit:hover { color: #241a37; background: #c5ffeb; text-decoration: underline; }
+.v042-root .v042-visit:focus-visible { outline-color: #241a37; }
 @media (max-width: 690px) {
-  .v042-root .v042-table { grid-template-columns: 1fr; padding-right: .5rem; align-items: start; }
+  .v042-root .v042-header { padding-block: .8rem; }
+  .v042-root .v042-table { grid-template-columns: minmax(0, 1fr); padding: 1.25rem .5rem 2rem 0; gap: .9rem; align-items: start; }
+  .v042-root h1 { font-size: clamp(2.7rem, 12vw, 4.75rem); line-height: .9; }
+  .v042-root h1 br { display: none; }
+  .v042-root .v042-controls, .v042-root .v042-actions { margin-top: .5rem; }
+  .v042-root .v042-controls button, .v042-root .v042-actions button { min-height: 44px; }
+  .v042-root .v042-count, .v042-root .v042-catalog { margin-top: .5rem; }
+  .v042-root .v042-face { min-height: 0; padding: .65rem; }
+  .v042-root .v042-art { min-height: clamp(4.5rem, 14vh, 8rem); }
+  .v042-root .v042-art span { font-size: 3.5rem; }
+  .v042-root .v042-flip { margin-top: .1rem; }
 }

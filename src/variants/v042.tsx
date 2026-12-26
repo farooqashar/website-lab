@@ -62,7 +62,7 @@ export default function TradingCardDeck() {
         <div className="v042-table">
           <section className="v042-intro">
             <p className="v042-kicker">First edition / {cards.length} cards</p>
-            <h1>Career<br /><em>Deck.</em></h1>
+            <h1>Career<br /> <em>Deck.</em></h1>
             <p>A playable portfolio of projects and milestones by {profile.name}. Draw a card, then flip it to read the backstory.</p>
             <div className="v042-controls" role="group" aria-label="Filter deck">
               {filters.map((kind) => (
@@ -101,7 +101,7 @@ export default function TradingCardDeck() {
                     <strong className="v042-name">{card.title}</strong>
                   </>
                 )}
-                <span className="v042-flip">↻ {flipped ? 'Show front' : 'Flip for stats'}</span>
+                <span className="v042-flip"><span aria-hidden="true">↻</span> {flipped ? 'Show front' : 'Flip for stats'}</span>
               </button>
               {card.href && <GoalLink className="v042-visit" variantId={variantId} goal="project" label={card.title} href={card.href} target="_blank" rel="noreferrer">Open project ↗</GoalLink>}
             </article>

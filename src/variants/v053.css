@@ -10,7 +10,7 @@
 .v053 .v053-sheet { max-width: 75rem; margin-inline: auto; }
 .v053 .v053-top, .v053 .v053-label, .v053 figcaption {
   color: #575e4c;
-  font: 700 .71rem/1.6 system-ui, sans-serif;
+  font: 700 .8125rem/1.5 system-ui, sans-serif;
   letter-spacing: .15em;
   text-transform: uppercase;
 }
@@ -79,6 +79,10 @@
 }
 @media (max-width: 45rem) {
   .v053 .v053-opening, .v053 .v053-notes { grid-template-columns: minmax(0, 1fr); }
-  .v053 figure { width: min(70%, 16rem); margin-left: auto; }
+  .v053 .v053-top { padding-block: .9rem; }
+  .v053 .v053-opening { gap: 1.15rem; padding-block: 1.25rem 2.1rem; }
+  .v053 figure { width: min(70%, 12rem); margin-left: auto; }
+  .v053 img { aspect-ratio: 1; padding: .35rem; }
+  .v053 .v053-intro { padding-inline-start: 1.75rem; line-height: 1.55; }
   .v053 .v053-notes section + section { margin-top: 0; }
 }

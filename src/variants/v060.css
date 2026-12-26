@@ -11,12 +11,13 @@
 }
 .v060 .v060-narrative { padding: 0 clamp(1.4rem, 7vw, 7rem) 8rem; }
 .v060 header, .v060 .v060-chapter { max-width: 43rem; margin-inline: auto; }
-.v060 header { padding: clamp(2.5rem, 9vw, 7rem) 0 clamp(2rem, 5vw, 4.5rem); }
+.v060 header { padding-top: clamp(2.5rem, 9vw, 7rem); }
 .v060 .v060-kicker { color: #625541; font: 750 .72rem/1.55 system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
 .v060 h1, .v060 h2, .v060 h3 { line-height: 1; letter-spacing: -.06em; }
 .v060 h1 { margin: .2em 0 .25em; font-size: clamp(3.15rem, 8vw, 8rem); text-wrap: balance; }
 .v060 nav { display: flex; flex-wrap: wrap; gap: .4rem .85rem; margin-top: 1.1rem; font: 700 .83rem/1.35 system-ui, sans-serif; }
 .v060 nav:not(.v060-goals) a { padding: .35rem .5rem; border: 1px solid #9b8a6e; text-decoration: none; }
+.v060 .v060-chapters { max-width: 43rem; margin-inline: auto; margin-bottom: clamp(2rem, 5vw, 4.5rem); }
 .v060 nav [aria-current="location"] { background: var(--v060-slate); border-color: var(--v060-slate); color: #fff; }
 .v060 nav [aria-current="location"]:focus-visible { outline-color: var(--v060-slate); }
 .v060 a { text-decoration: underline; text-underline-offset: .18em; }
@@ -34,7 +35,10 @@
 .v060 .v060-mobile-reference { display: none; }
 @media (max-width: 48rem) {
   .v060 { grid-template-columns: minmax(0, 1fr); }
-  .v060 .v060-chapter { min-height: 0; scroll-margin-top: .5rem; }
+  .v060 .v060-chapters { position: sticky; z-index: 2; top: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .25rem; padding-block: .4rem; margin-bottom: 1rem; background: var(--v060-paper); box-shadow: 0 1px #a99b86; }
+  .v060 .v060-chapters a { display: grid; grid-column: span 2; min-height: 44px; place-items: center; padding-inline: .15rem; text-align: center; overflow-wrap: anywhere; }
+  .v060 .v060-chapters a:nth-last-child(-n + 2) { grid-column: span 3; }
+  .v060 .v060-chapter { min-height: 0; scroll-margin-top: 7rem; }
   .v060 .v060-reference { display: none; }
   .v060 .v060-mobile-reference { display: block; margin-top: 1.35rem; padding: .85rem 1rem .45rem; }
 }

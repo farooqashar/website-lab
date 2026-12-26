@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
 import './v045.css';
@@ -29,6 +29,7 @@ export default function GachaCapsuleMachine() {
   const [pending, setPending] = useState<Capsule | null>(null);
   const [revealed, setRevealed] = useState<Capsule | null>(null);
   const [collection, setCollection] = useState<Capsule[]>([]);
+  const reveal = useRef<HTMLDivElement>(null);
   const remaining = capsules.filter((capsule) => !collection.includes(capsule));
 
   useEffect(() => {
@@ -41,6 +42,12 @@ export default function GachaCapsuleMachine() {
     }, delay);
     return () => window.clearTimeout(timer);
   }, [pending]);
+
+  useEffect(() => {
+    if ((pending || revealed) && window.matchMedia('(max-width: 710px)').matches) {
+      reveal.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [pending, revealed]);
 
   function dispense() {
     if (pending || !remaining.length) return;
@@ -66,22 +73,8 @@ export default function GachaCapsuleMachine() {
         <div className="v045-arcade">
           <section className="v045-intro">
             <p className="v045-kicker">Series 045 <span>Free play</span></p>
-            <h1>Pocket<br /><em>Surprises!</em></h1>
+            <h1>Pocket<br /> <em>Surprises!</em></h1>
             <p>Turn the crank for a little piece of {profile.name}’s story. Every capsule holds a real project, job, or milestone.</p>
-            <div className="v045-reveal" aria-live="polite" aria-atomic="true">
-              {pending ? (
-                <p>Clink, clink… a capsule is on its way.</p>
-              ) : revealed ? (
-                <>
-                  <p className="v045-rarity" data-rarity={revealed.rarity}>{revealed.rarity} ✦ {revealed.kind}</p>
-                  <h2>{revealed.title}</h2>
-                  <p>{revealed.detail}</p>
-                  {revealed.href && <GoalLink variantId={variantId} goal="project" label={revealed.title} href={revealed.href} target="_blank" rel="noreferrer">Open project ↗</GoalLink>}
-                </>
-              ) : (
-                <p>Your first surprise is waiting in the machine.</p>
-              )}
-            </div>
           </section>
 
           <section className="v045-machine" aria-label="Capsule machine" data-dispensing={Boolean(pending)}>
@@ -102,6 +95,20 @@ export default function GachaCapsuleMachine() {
               {pending || revealed ? <span className="v045-ball" data-rarity={(pending ?? revealed)?.rarity} /> : <span>↓</span>}
             </div>
           </section>
+          <div className="v045-reveal" ref={reveal} aria-live="polite" aria-atomic="true">
+            {pending ? (
+              <p>Clink, clink… a capsule is on its way.</p>
+            ) : revealed ? (
+              <>
+                <p className="v045-rarity" data-rarity={revealed.rarity}>{revealed.rarity} ✦ {revealed.kind}</p>
+                <h2>{revealed.title}</h2>
+                <p>{revealed.detail}</p>
+                {revealed.href && <GoalLink variantId={variantId} goal="project" label={revealed.title} href={revealed.href} target="_blank" rel="noreferrer">Open project ↗</GoalLink>}
+              </>
+            ) : (
+              <p>Your first surprise is waiting in the machine.</p>
+            )}
+          </div>
         </div>
 
         <section className="v045-shelf" aria-labelledby="v045-collection">

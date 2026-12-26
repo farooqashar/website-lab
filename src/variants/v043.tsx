@@ -116,7 +116,10 @@ export default function TextAdventureQuest() {
         </div>
         <div className="v043-spread">
           <section className="v043-story" aria-labelledby="v043-room">
-            <p className="v043-label">Chapter {String(chapters.indexOf(roomId) + 1).padStart(2, '0')} of 06</p>
+            <div className="v043-progress">
+              <p className="v043-label">Chapter {String(chapters.indexOf(roomId) + 1).padStart(2, '0')} of 06</p>
+              <p className="v043-counter"><span aria-hidden="true">✦</span> {inventory.length}/{chapters.length} artifacts</p>
+            </div>
             <h2 id="v043-room" ref={heading} tabIndex={-1}>{room.title}</h2>
             <p className="v043-scene">{room.scene}</p>
             {room.project && <GoalLink className="v043-project" variantId={variantId} goal="project" label={room.project.title} href={room.project.href} target="_blank" rel="noreferrer">{room.project.title} ↗</GoalLink>}
@@ -144,7 +147,6 @@ export default function TextAdventureQuest() {
           </section>
           <aside className="v043-inventory">
             <h2>Inventory</h2>
-            <p className="v043-label">{inventory.length} / {chapters.length} artifacts</p>
             {inventory.length
               ? <ul>{inventory.map((id) => <li key={id}>{rooms[id].artifact}</li>)}</ul>
               : <p>Empty pockets. Take an artifact from any chapter to keep it here.</p>}

@@ -20,9 +20,12 @@
 .v048-root button:disabled, .v048-root button[aria-disabled="true"] { opacity: .58; cursor: not-allowed; }
 .v048-root .v048-clues button { padding: .58rem .4rem; display: block; width: 100%; text-align: left; }
 .v048-root .v048-clues button[aria-pressed="true"], .v048-root .v048-clues button:hover { background: #e0edd6; }
-.v048-root .v048-clues button span { font: 800 .8rem/1.4 ui-monospace, monospace; color: var(--green); }
+.v048-root .v048-clue-number { font: 800 .8rem/1.4 ui-monospace, monospace; color: var(--green); }
+.v048-root .v048-clue-topic, .v048-root .v048-active-clue { display: none; }
 .v048-root .v048-related, .v048-root .v048-guide { margin-top: .85rem; }
 .v048-root .v048-guide { font-size: .91rem; }
+.v048-root .v048-guide summary { cursor: pointer; color: var(--green); font-weight: 700; }
+.v048-root .v048-guide p { margin-top: .3rem; }
 .v048-root .v048-grid { display: grid; gap: .26rem; width: min(100%, 16rem); }
 .v048-root .v048-grid li { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .26rem; }
 .v048-root .v048-grid span { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid #8b9382; background: #f9f5e8; font: 900 clamp(1.05rem, 4vw, 1.65rem)/1 system-ui, sans-serif; }
@@ -41,6 +44,18 @@
 .v048-root .v048-actions button { border-bottom: 1px dashed currentColor; }
 .v048-root .v048-hint { margin-top: .3rem; }
 @media (max-width: 620px) {
-  .v048-root .v048-layout { grid-template-columns: 1fr; }
-  .v048-root .v048-clues { border-right: 0; border-bottom: 1px solid #a2a68f; padding: 0 0 .75rem; }
+  .v048-root .v048-layout { grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: .75rem; }
+  .v048-root .v048-clues { border-right: 0; border-bottom: 1px solid #a2a68f; padding: 0 0 .6rem; }
+  .v048-root .v048-clues ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; }
+  .v048-root .v048-clues li { border: 1px solid #b7baa6; }
+  .v048-root .v048-clues button { min-height: 44px; padding: .25rem .1rem; text-align: center; font-size: .85rem; }
+  .v048-root .v048-clue-number { display: block; }
+  .v048-root .v048-clue-full { display: none; }
+  .v048-root .v048-clue-topic, .v048-root .v048-active-clue { display: block; }
+  .v048-root .v048-active-clue { margin-top: .45rem; line-height: 1.35; }
+  .v048-root .v048-related, .v048-root .v048-guide { margin-top: .35rem; font-size: .875rem; }
+  .v048-root .v048-game { display: grid; justify-items: start; }
+  .v048-root .v048-game form { grid-row: 2; margin: 0 0 .65rem; }
+  .v048-root form :is(input, button) { min-height: 44px; }
+  .v048-root .v048-actions button { min-height: 44px; }
 }

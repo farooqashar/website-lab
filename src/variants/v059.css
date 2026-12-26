@@ -26,6 +26,8 @@
 .v059 li a { font-weight: bold; }
 .v059 footer nav { margin-top: .55rem; }
 @media (max-width: 42rem) {
-  .v059 .v059-opening { grid-template-columns: minmax(0, 1fr); }
-  .v059 figure { max-width: 17rem; justify-self: start; }
+  .v059 header { padding-block: 1rem; }
+  .v059 .v059-opening { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.8rem; }
+  .v059 figure { max-width: 14rem; justify-self: start; }
+  .v059 img { aspect-ratio: 1; }
 }

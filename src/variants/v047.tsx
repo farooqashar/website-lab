@@ -118,6 +118,12 @@ export default function ChessMatchNotation() {
               <button type="button" disabled={ply === last} onClick={() => jump(ply + 1)}>Next →</button>
             </div>
           </section>
+          <div className="v047-note" aria-live={playing ? 'off' : 'polite'}>
+            <p>{move ? `Ply ${ply} / ${last} · ${move.san}` : 'Before the first move'}</p>
+            <h2>{move?.title ?? profile.name}</h2>
+            <p>{move?.note ?? 'Press Next, autoplay the opening, or jump straight to any move in the scorebook.'}</p>
+            {move?.project && <GoalLink variantId={variantId} goal="project" label={move.project.title} href={move.project.href} target="_blank" rel="noreferrer">Open project ↗</GoalLink>}
+          </div>
           <aside className="v047-scorebook" aria-labelledby="v047-scorebook-title">
             <h2 id="v047-scorebook-title">Scorebook</h2>
             <div className="v047-moves" role="group" aria-label="Jump to a move">
@@ -127,12 +133,6 @@ export default function ChessMatchNotation() {
                   {Math.floor(index / 2) + 1}{index % 2 ? '…' : '.'} {san}
                 </button>
               ))}
-            </div>
-            <div className="v047-note" aria-live={playing ? 'off' : 'polite'}>
-              <p>{move ? `Ply ${ply} / ${last} · ${move.san}` : 'Before the first move'}</p>
-              <h3>{move?.title ?? profile.name}</h3>
-              <p>{move?.note ?? 'Press Next, autoplay the opening, or jump straight to any notation above.'}</p>
-              {move?.project && <GoalLink variantId={variantId} goal="project" label={move.project.title} href={move.project.href} target="_blank" rel="noreferrer">Open project ↗</GoalLink>}
             </div>
           </aside>
         </div>
