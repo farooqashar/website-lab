@@ -120,7 +120,8 @@ export default function TravelAtlas() {
           </div>
           <div className="v32-field-guide">
             <p>↔ Swipe the chart to pan</p>
-            <label>Find a pin <select value={selected} onChange={(event) => choose(Number(event.target.value))}>
+            <label>Find a pin <select value={visible.some((item) => item.index === selected) ? selected : ''} onChange={(event) => choose(Number(event.target.value))}>
+              <option value="" disabled>Selected pin is off this map</option>
               {places.map((item, index) => <option key={item.key} value={index}>{index + 1} · {item.name}</option>)}
             </select></label>
           </div>
