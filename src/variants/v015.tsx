@@ -75,6 +75,7 @@ export default function HyprlandWorkspace() {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.isComposing) return;
       const target = event.target;
       if (!(target instanceof HTMLElement) || target.isContentEditable || target.closest('input, textarea, select, [role="textbox"]')) return;
+      if (target !== document.body && !target.closest('.v015-root')) return;
       if (/^[1-5]$/.test(event.key)) {
         event.preventDefault();
         setWorkspace(Number(event.key) - 1);
