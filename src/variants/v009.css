@@ -1,0 +1,80 @@
+.v009-field {
+  --ink: #292e1b;
+  --olive: #414a2c;
+  --paper: #f4e8c9;
+  --line: #85805a;
+  --cloth: repeating-linear-gradient(0deg, #151b102f 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, #f4e8c91c 0 1px, transparent 1px 4px);
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3rem) clamp(.85rem, 5vw, 4rem) 8rem;
+  background: var(--cloth), #313923;
+  color: var(--ink);
+  font: 1rem/1.5 Georgia, serif;
+}
+.v009-field .canvas { max-width: 73rem; margin-inline: auto; }
+.v009-field .cover {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(9rem, 1fr);
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.3rem, 5vw, 4.15rem);
+  border: 3px double #bcc18c;
+  border-radius: .7rem .7rem 0 0;
+  background: var(--cloth), var(--olive);
+  color: var(--paper);
+}
+.v009-field .label { font: 750 .74rem/1.45 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .09em; }
+.v009-field h1 { margin: .65rem 0 .8rem; font-size: clamp(2.3rem, 7.35vw, 7rem); line-height: .94; letter-spacing: -.06em; }
+.v009-field h1 em { color: #e2c87f; font-weight: 400; }
+.v009-field .byline { font-weight: 700; }
+.v009-field .essentials,
+.v009-field .contact nav { display: flex; gap: .35rem .75rem; flex-wrap: wrap; }
+.v009-field .essentials { margin-top: .8rem; }
+.v009-field a { text-decoration: underline; text-underline-offset: .16em; }
+.v009-field a:hover { text-decoration-thickness: 2px; }
+.v009-field .seal { max-width: 16rem; text-align: center; justify-self: center; color: #e6d4a0; }
+.v009-field .seal svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.v009-field .seal .route { stroke-width: 2; stroke-dasharray: 4 5; }
+.v009-field .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: .3rem; margin-top: .55rem; }
+.v009-field .tabs a {
+  display: grid;
+  align-content: start;
+  gap: .03rem;
+  padding: .6rem .85rem;
+  border-radius: .7rem .7rem 0 0;
+  background: #d9d9a4;
+  color: var(--ink);
+  text-decoration: none;
+}
+.v009-field .tabs a:nth-child(even) { background: #c7ce95; }
+.v009-field .tabs a:hover { background: var(--paper); }
+.v009-field .tabs a:focus-visible { outline-color: var(--paper); }
+.v009-field .pages { padding: clamp(1rem, 4vw, 3rem); background: var(--paper); box-shadow: 0 .35rem 0 -.12rem #c6b78f, 0 .65rem 0 -.23rem #ac9b72; }
+.v009-field .chapter { scroll-margin: .75rem; border-bottom: 2px solid var(--line); padding-block: 1.15rem 1.6rem; }
+.v009-field .chapter:target { outline: 2px dashed var(--line); outline-offset: .45rem; }
+.v009-field .chapter:first-child { padding-top: .25rem; }
+.v009-field .chapter header { margin-bottom: .9rem; }
+.v009-field h2 { margin: .25rem 0 .25rem; font-size: clamp(1.5rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -.04em; }
+.v009-field h3,
+.v009-field .observations dt { font-size: 1.2rem; line-height: 1.15; font-weight: 750; margin-bottom: .2rem; }
+.v009-field .cards,
+.v009-field .observations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .95rem; }
+.v009-field .specimen { padding: .85rem; border: 1px solid var(--line); outline: 1px dashed var(--line); outline-offset: -5px; background: #faf0d7; }
+.v009-field .ident { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; margin-bottom: .25rem; }
+.v009-field .glyph { display: grid; width: 2.1rem; aspect-ratio: 1; place-items: center; border: 1px solid; border-radius: 20% 52% 38% 45%; font: 750 1.05rem/1 ui-monospace, monospace; transform: rotate(-8deg); }
+.v009-field .specimen dl { margin-block: .55rem; }
+.v009-field .specimen dl div { display: grid; grid-template-columns: 5.7rem minmax(0, 1fr); gap: .35rem; border-top: 1px dotted var(--line); padding-block: .17rem; }
+.v009-field .specimen dt { font-weight: 700; }
+.v009-field .observations > * { padding: .55rem 0; border-top: 1px dotted var(--line); }
+.v009-field .subhead { padding-top: .9rem; }
+.v009-field .waypoint { padding: .6rem 0; border-top: 1px dotted var(--line); }
+.v009-field .waypoint summary { cursor: pointer; font-weight: 700; }
+.v009-field .waypoint ul { list-style: disc; padding-inline-start: 1.2rem; margin-top: .3rem; }
+.v009-field .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .75rem 1rem; padding: 1rem; margin-top: 1.1rem; border: 3px double var(--line); background: #eae3b7; }
+.v009-field .contact-text { max-width: 47ch; }
+@media (max-width: 38rem) {
+  .v009-field .cover,
+  .v009-field .cards,
+  .v009-field .observations { grid-template-columns: 1fr; }
+  .v009-field .seal { display: none; }
+  .v009-field .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

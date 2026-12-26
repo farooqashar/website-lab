@@ -1,0 +1,68 @@
+.v008-monograph {
+  --ink: #152b45;
+  --blue: #18458c;
+  --guide: #7e97b9;
+  --paper: #f6f7f2;
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 5vw, 5rem) 8rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.v008-monograph .volume { max-width: 84rem; margin-inline: auto; }
+.v008-monograph .register,
+.v008-monograph .register nav,
+.v008-monograph .studio nav { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
+.v008-monograph .register { padding-block: .6rem; border-block: 1px solid; }
+.v008-monograph .register,
+.v008-monograph .code,
+.v008-monograph .rail,
+.v008-monograph .controls,
+.v008-monograph .specs { font: 650 .76rem/1.45 ui-monospace, monospace; letter-spacing: .06em; }
+.v008-monograph .register,
+.v008-monograph .code,
+.v008-monograph .rail,
+.v008-monograph legend,
+.v008-monograph dt { text-transform: uppercase; }
+.v008-monograph a { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
+.v008-monograph a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+.v008-monograph .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; padding-block: clamp(2rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 3rem); }
+.v008-monograph h1 { font-size: clamp(3rem, 10vw, 9rem); line-height: .83; letter-spacing: -.09em; font-weight: 760; }
+.v008-monograph h1 span { color: var(--blue); }
+.v008-monograph .intro p { max-width: 27ch; }
+.v008-monograph .controls { display: flex; flex-wrap: wrap; gap: .8rem 1.25rem; justify-content: space-between; margin-bottom: .9rem; }
+.v008-monograph fieldset { display: flex; gap: .25rem; flex-wrap: wrap; }
+.v008-monograph legend { margin-bottom: .35rem; }
+.v008-monograph label { position: relative; }
+.v008-monograph input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.v008-monograph label span { display: block; border: 1px solid var(--guide); padding: .38rem .55rem; cursor: pointer; }
+.v008-monograph input:checked + span,
+.v008-monograph label:hover span { color: white; background: var(--blue); border-color: var(--blue); }
+.v008-monograph input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.v008-monograph .plate { border: 1px solid var(--ink); background: #fdfefa; }
+.v008-monograph .rail { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1.4rem; padding: .5rem clamp(.75rem, 2vw, 1.5rem); border-bottom: 1px solid; }
+.v008-monograph .sheet {
+  background: repeating-linear-gradient(90deg, transparent 0 11px, #758eae30 11px 12px) top left / 100% .5rem no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 11px, #758eae30 11px 12px) top left / .5rem 100% no-repeat,
+    linear-gradient(#758eae25 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #758eae25 1px, transparent 1px) 0 0 / 24px 24px, #edf3f9;
+  padding: clamp(.45rem, 1.5vw, 1.15rem);
+}
+.v008-monograph .drawing { display: block; width: 100%; max-height: 34rem; }
+.v008-monograph .guide,
+.v008-monograph .construction { fill: none; vector-effect: non-scaling-stroke; }
+.v008-monograph .guide { stroke: #627ea0; stroke-width: 1px; }
+.v008-monograph .construction { stroke: var(--blue); stroke-width: 1.5px; }
+.v008-monograph .dimensions { fill: var(--ink); font: 700 13px ui-monospace, monospace; }
+.v008-monograph figcaption { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); border-top: 1px solid; }
+.v008-monograph .caption,
+.v008-monograph .specs { padding: clamp(.8rem, 2.5vw, 1.75rem); }
+.v008-monograph h2 { margin-block: .24rem .4rem; font-size: clamp(1.4rem, 3.5vw, 2.7rem); font-weight: 730; letter-spacing: -.05em; line-height: 1.05; }
+.v008-monograph .caption p + p { margin-top: .5rem; }
+.v008-monograph .specs { border-inline-start: 1px solid; }
+.v008-monograph .specs div { display: grid; grid-template-columns: minmax(5.5rem, .5fr) 1fr; gap: .25rem .5rem; padding-block: .43rem; border-bottom: 1px solid var(--guide); }
+.v008-monograph .studio { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .8rem 2rem; margin-top: 2rem; padding-block: 1rem; border-block: 1px solid; }
+@media (max-width: 49rem) {
+  .v008-monograph figcaption { grid-template-columns: 1fr; }
+  .v008-monograph .specs { border-inline-start: 0; border-top: 1px solid; }
+}

@@ -1,0 +1,65 @@
+.v010-classifieds {
+  --paper: #f6efdc;
+  --ink: #2c261d;
+  --muted: #5b4c3d;
+  --red: #82382c;
+  --line: #9f8b70;
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2.25rem) clamp(.9rem, 4vw, 3.5rem) 8rem;
+  color: var(--ink);
+  background: repeating-linear-gradient(0deg, #634d3510 0 1px, transparent 1px 5px), var(--paper);
+  font: 1rem/1.4 Georgia, "Times New Roman", serif;
+}
+.v010-classifieds .newspaper { max-width: 82rem; margin-inline: auto; }
+.v010-classifieds .masthead { border-top: 4px double; border-bottom: 4px double; }
+.v010-classifieds .edition { color: var(--muted); font: 750 .72rem/1.4 ui-monospace, monospace; letter-spacing: .07em; text-transform: uppercase; }
+.v010-classifieds .masthead > .edition,
+.v010-classifieds .subline,
+.v010-classifieds .subline nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
+.v010-classifieds .masthead > .edition,
+.v010-classifieds .subline { padding-block: .5rem; }
+.v010-classifieds h1 { font-size: clamp(2.5rem, 10.7vw, 10rem); font-weight: 900; line-height: .93; letter-spacing: -.09em; text-align: center; padding-block: .16em .18em; }
+.v010-classifieds .subline { border-top: 1px solid; font-size: .89rem; }
+.v010-classifieds a { color: var(--red); text-decoration: underline; text-underline-offset: .15em; font-weight: 700; }
+.v010-classifieds a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+.v010-classifieds .controls { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: end; gap: .35rem 1rem; padding-block: .65rem 1rem; }
+.v010-classifieds fieldset { display: flex; flex-wrap: wrap; gap: .3rem; }
+.v010-classifieds legend { margin-bottom: .3rem; font-weight: 700; }
+.v010-classifieds label { position: relative; }
+.v010-classifieds input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.v010-classifieds label span { display: block; border: 1px solid var(--line); padding: .26rem .5rem; font-size: .85rem; cursor: pointer; }
+.v010-classifieds input:checked + span,
+.v010-classifieds label:hover span { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.v010-classifieds input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.v010-classifieds .classified-page { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: .85rem; }
+.v010-classifieds .classified-page[data-filtered="true"] { grid-template-columns: minmax(0, 1fr); }
+.v010-classifieds .classified-page[data-filtered="true"] .listings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.v010-classifieds .department h2 { min-height: 3rem; display: flex; align-items: center; justify-content: center; margin-bottom: .4rem; padding: .35rem .45rem; background: var(--ink); color: var(--paper); font: 800 .78rem/1.2 Arial, sans-serif; letter-spacing: .06em; text-align: center; }
+.v010-classifieds .advert { padding: .6rem .65rem; margin-bottom: .35rem; border: 1px solid var(--line); background: #faf3e2; font-size: .91rem; }
+.v010-classifieds .advert:first-child { border: 3px double var(--ink); }
+.v010-classifieds .advert h3 { margin: .22rem 0 .25rem; font-size: 1.13rem; font-weight: 750; line-height: 1.08; }
+.v010-classifieds .advert .response { margin-top: .35rem; }
+.v010-classifieds .notice { margin-top: 1.5rem; border: 2px solid; background: #ede0c2; }
+.v010-classifieds .notice-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .4rem 1rem; padding: .75rem clamp(.65rem, 2.5vw, 1.5rem); }
+.v010-classifieds .notice h2 { font-size: clamp(1.65rem, 4vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.v010-classifieds .tearoffs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.v010-classifieds .tearoff { display: grid; min-width: 0; align-content: center; gap: .35rem; min-height: 5.75rem; padding: .8rem .3rem; border-top: 2px dashed var(--line); border-right: 1px dashed var(--line); background: #fbf2da; color: var(--ink); text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.v010-classifieds .tearoff:last-child { border-right: 0; }
+.v010-classifieds .tearoff span { font: 750 .67rem/1.25 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+.v010-classifieds .tearoff:hover strong { text-decoration: underline; }
+.v010-classifieds .tearoff[data-clipped="true"] {
+  background: repeating-linear-gradient(135deg, #d9c8a5 0 2px, #e4d6b7 2px 6px);
+  clip-path: polygon(0 0, 100% 0, 100% 91%, 88% 85%, 75% 93%, 63% 83%, 51% 92%, 38% 84%, 23% 93%, 13% 85%, 0 93%);
+  color: var(--red);
+}
+.v010-classifieds .tearoff:focus-visible { outline-offset: -4px; }
+@media (max-width: 60rem) {
+  .v010-classifieds .classified-page,
+  .v010-classifieds .classified-page[data-filtered="true"] .listings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v010-classifieds .tearoffs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+  .v010-classifieds .classified-page,
+  .v010-classifieds .classified-page[data-filtered="true"] .listings { grid-template-columns: minmax(0, 1fr); }
+  .v010-classifieds .tearoffs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

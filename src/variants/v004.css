@@ -1,0 +1,81 @@
+.v004-latex {
+  --paper: #fffefa;
+  --ink: #211f1e;
+  --link: #15466a;
+  min-height: 100vh;
+  padding: clamp(.8rem, 3vw, 2.5rem) clamp(.6rem, 4vw, 2.5rem) 8rem;
+  background: #eae8e2;
+  color: var(--ink);
+  font: 1rem/1.45 "Latin Modern Roman", "Computer Modern Serif", Georgia, serif;
+}
+.v004-latex .print-frame { max-width: 71rem; margin-inline: auto; }
+.v004-latex .reading-mode { width: 1rem; height: 1rem; margin-inline: .25rem .55rem; accent-color: var(--link); vertical-align: -.12em; }
+.v004-latex .layout-control { cursor: pointer; color: #514c45; font: 600 .82rem/1.4 system-ui, sans-serif; }
+.v004-latex .paper {
+  margin-top: .7rem;
+  padding: clamp(1.15rem, 5.5vw, 4.5rem);
+  border: 1px solid #cdc9c0;
+  background: var(--paper);
+  box-shadow: 0 .6rem 1.9rem #28211713;
+}
+.v004-latex .paper-header { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.25rem); }
+.v004-latex .running-head,
+.v004-latex .paper-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  padding-block: .45rem;
+  border-block: 1px solid;
+  font-size: .8rem;
+  font-variant: small-caps;
+  letter-spacing: .075em;
+}
+.v004-latex h1 { margin: clamp(1.35rem, 4vw, 2.8rem) auto 1rem; font-size: clamp(1.8rem, 4.6vw, 3.45rem); line-height: 1.07; letter-spacing: -.045em; }
+.v004-latex .author { font-size: 1.2rem; font-weight: 700; }
+.v004-latex .paper-header a { font-size: .92rem; overflow-wrap: anywhere; }
+.v004-latex .paper-body { columns: 2; column-gap: clamp(1.6rem, 4.25vw, 3.4rem); column-rule: 1px solid #dedbd3; }
+.v004-latex .reading-mode:checked ~ .paper .paper-body { columns: 1; max-width: 45rem; margin-inline: auto; }
+.v004-latex .paper-body section { margin-bottom: 1.4rem; }
+.v004-latex h2 { margin-bottom: .38rem; font-size: 1.19rem; font-weight: 700; line-height: 1.25; font-variant: small-caps; break-after: avoid-column; }
+.v004-latex h3 { font-size: 1rem; font-weight: 700; }
+.v004-latex p { orphans: 3; widows: 3; }
+.v004-latex .abstract { border-block: 1px solid; padding: .7rem 0; font-size: .96rem; break-inside: avoid; }
+.v004-latex .abstract p + p { margin-top: .6rem; }
+.v004-latex .method { break-inside: avoid; margin-top: .75rem; }
+.v004-latex .metadata { font-size: .86rem; font-style: italic; }
+.v004-latex .equation { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin: .85rem 0; border-block: 1px solid #d7d3c9; padding: .6rem 0; font-style: italic; break-inside: avoid; }
+.v004-latex .equation dl { flex: 1; text-align: center; }
+.v004-latex .equation dt,
+.v004-latex .equation dd { display: inline; }
+.v004-latex .equation dd::before { content: " "; white-space: pre; }
+.v004-latex .equation > span { font-size: .85rem; font-style: normal; }
+.v004-latex table { width: 100%; margin-top: .6rem; border-block: 2px solid; font-size: .88rem; overflow-wrap: anywhere; break-inside: avoid; }
+.v004-latex caption { padding-bottom: .3rem; text-align: left; }
+.v004-latex th,
+.v004-latex td { text-align: left; vertical-align: top; padding: .48rem .35rem; border-bottom: 1px solid #d7d3c9; }
+.v004-latex thead th { border-bottom-color: var(--ink); }
+.v004-latex tbody th { width: 32%; }
+.v004-latex .timeline div { display: grid; grid-template-columns: minmax(6rem, auto) 1fr; gap: .5rem; padding-block: .35rem; border-bottom: 1px solid #d7d3c9; break-inside: avoid; }
+.v004-latex .timeline dt { font-variant-numeric: tabular-nums; }
+.v004-latex .bibliography li { display: grid; grid-template-columns: 2ch 1fr; gap: .65rem; margin-bottom: .4rem; break-inside: avoid; }
+.v004-latex .bibliography li:target { background: #f5edd4; }
+.v004-latex a { color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+.v004-latex a:hover { color: var(--ink); }
+.v004-latex .paper-footer { margin-top: 1.3rem; border-bottom: 0; }
+
+@media (max-width: 47rem) {
+  .v004-latex .reading-mode,
+  .v004-latex .layout-control { display: none; }
+  .v004-latex .paper { margin-top: 0; }
+  .v004-latex .paper-body { columns: 1; }
+}
+
+@media print {
+  .v004-latex { background: white; padding: 0; }
+  .v004-latex .paper { border: 0; box-shadow: none; margin: 0; padding: 0; }
+  .v004-latex .reading-mode,
+  .v004-latex .layout-control { display: none; }
+  .v004-latex .paper-body,
+  .v004-latex .reading-mode:checked ~ .paper .paper-body { columns: 2; max-width: none; }
+}
