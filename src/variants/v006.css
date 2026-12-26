@@ -54,7 +54,7 @@
 .v006-zine input { accent-color: var(--orange); }
 .v006-zine .flipper { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; font-size: .85rem; font-weight: 800; }
 .v006-zine .flipper button { cursor: pointer; color: var(--ink); }
-.v006-zine .flipper button:disabled { opacity: .55; cursor: default; }
+.v006-zine .flipper button[aria-disabled="true"] { opacity: .55; cursor: default; }
 .v006-zine .spread { padding: clamp(1.2rem, 4vw, 3rem) clamp(1.1rem, 5vw, 3rem) clamp(2rem, 6vw, 4.5rem); margin-bottom: 1.25rem; clip-path: var(--tear); }
 .v006-zine .spread header { display: flex; flex-wrap: wrap; gap: .75rem 1.3rem; align-items: center; justify-content: space-between; padding-bottom: .7rem; border-bottom: 3px solid; }
 .v006-zine h2 { font-size: clamp(1.65rem, 4.2vw, 3.8rem); font-weight: 900; line-height: .98; letter-spacing: -.07em; text-transform: uppercase; }

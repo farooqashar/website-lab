@@ -38,9 +38,9 @@ export default function PunkZine() {
           </fieldset>
           {single && (
             <div className="flipper">
-              <button type="button" onClick={() => setPage(page - 1)} disabled={page === 0}>← Prev</button>
+              <button type="button" onClick={() => setPage((current) => current > 0 ? current - 1 : current)} aria-disabled={page === 0}>← Prev</button>
               <output aria-live="polite">Spread {page + 1} / {spreads.length}</output>
-              <button type="button" onClick={() => setPage(page + 1)} disabled={page === spreads.length - 1}>Next →</button>
+              <button type="button" onClick={() => setPage((current) => current < spreads.length - 1 ? current + 1 : current)} aria-disabled={page === spreads.length - 1}>Next →</button>
             </div>
           )}
         </section>
