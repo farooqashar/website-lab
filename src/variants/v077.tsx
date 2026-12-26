@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { earlierProjects, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
 import './v077.css';
@@ -19,7 +19,12 @@ export default function Filmography() {
   const [film, setFilm] = useState<Film>();
   const dialog = useRef<HTMLDialogElement>(null);
   const filmsHeading = useRef<HTMLHeadingElement>(null);
+  const firstExtraPoster = useRef<HTMLButtonElement>(null);
   const visible = films.filter((item) => (era === 'All' || item.era === era) && (!tag || item.tags.some((value) => value === tag)));
+
+  useLayoutEffect(() => {
+    if (expanded) firstExtraPoster.current?.focus();
+  }, [expanded]);
 
   function openNotes(item: Film) {
     setFilm(item);
@@ -41,7 +46,7 @@ export default function Filmography() {
           {!visible.length && <p className="empty">No projects in this cut. Try another era or tag.</p>}
           <div className="posters" id="v077-posters" data-expanded={expanded}>{visible.map((item, index) => (
             <article key={item.title} data-extra={index >= previewSize}>
-              <button className="poster" type="button" aria-label={`Production notes: ${item.title}`} onClick={() => openNotes(item)} style={{ backgroundColor: item.color }}>
+              <button ref={index === previewSize ? firstExtraPoster : undefined} className="poster" type="button" aria-label={`Production notes: ${item.title}`} onClick={() => openNotes(item)} style={{ backgroundColor: item.color }}>
                 {item.imageUrl ? <img loading="lazy" src={item.imageUrl} alt={item.imageAlt} /> : <span className="glyph" aria-hidden="true">{item.glyph}</span>}
                 <span className="poster-copy"><small>{item.era} / {String(index + 1).padStart(2, '0')}</small><strong>{item.title}</strong><span>{item.tags.slice(0, 2).join(' · ')}</span></span>
               </button>
