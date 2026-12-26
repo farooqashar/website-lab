@@ -1,0 +1,103 @@
+.v005-jacket {
+  --ink: #30211c;
+  --paper: #f3e6c9;
+  --cloth: #612c35;
+  --foil: #f1d18e;
+  --linen: repeating-linear-gradient(0deg, #14080a22 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, #f9cdda16 0 1px, transparent 1px 4px);
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3rem) clamp(.85rem, 4vw, 3rem) 8rem;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 25%, #51443b, #221a18 80%);
+  font: 1rem/1.58 Georgia, serif;
+}
+.v005-jacket .binding { width: min(100%, 78rem); margin-inline: auto; }
+.v005-jacket .imprint,
+.v005-jacket .ribbon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1.2rem; color: var(--foil); }
+.v005-jacket .imprint { padding-block: .6rem; border-block: 1px solid #b49968; }
+.v005-jacket .imprint,
+.v005-jacket .folio,
+.v005-jacket .leaves legend { font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.v005-jacket .ribbon { justify-content: flex-end; margin: .6rem 0 1rem; font-size: .87rem; }
+.v005-jacket a { text-decoration: underline; text-underline-offset: .16em; }
+.v005-jacket a:hover { text-decoration-thickness: 2px; }
+.v005-jacket .leaves { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .75rem; color: var(--paper); }
+.v005-jacket .leaves legend { margin-bottom: .45rem; }
+.v005-jacket .leaves label { position: relative; }
+.v005-jacket .leaves input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.v005-jacket .leaves label span { display: block; padding: .38rem .68rem; border: 1px solid #b49968; cursor: pointer; }
+.v005-jacket .leaves input:checked + span,
+.v005-jacket .leaves label:hover span { color: var(--ink); background: var(--foil); }
+.v005-jacket .leaves input:focus-visible + span { outline: 2px solid var(--foil); outline-offset: 3px; }
+.v005-jacket .leaf { display: none; }
+.v005-jacket .binding:has([value="jacket"]:checked) .jacket { display: grid; }
+.v005-jacket .binding:has([value="contents"]:checked) .contents,
+.v005-jacket .binding:has([value="author"]:checked) .author-page,
+.v005-jacket .binding:has([value="colophon"]:checked) .colophon { display: block; }
+.v005-jacket .jacket {
+  grid-template-columns: minmax(0, 1fr) minmax(2.9rem, .28fr) minmax(0, 2.2fr) minmax(0, 1fr);
+  box-shadow: 0 1rem 2.8rem #160d0b88;
+}
+.v005-jacket .flap { padding: clamp(1rem, 2.7vw, 2rem); background: linear-gradient(90deg, #633d221f, transparent 18%, transparent 90%, #633d222e), var(--paper); }
+.v005-jacket .flap h2 { margin-block: 1rem .45rem; }
+.v005-jacket .flap p + p { margin-top: .8rem; }
+.v005-jacket .spine {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  align-items: center;
+  padding: .7rem;
+  writing-mode: vertical-rl;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: var(--linen), linear-gradient(90deg, #3c1420, #6b3644 52%, #431c27);
+  color: var(--foil);
+}
+.v005-jacket .cover {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  position: relative;
+  min-height: clamp(29rem, 46vw, 40rem);
+  padding: clamp(1rem, 3.25vw, 2.6rem);
+  background: var(--linen), linear-gradient(125deg, #4c202b, var(--cloth) 45%, #55242f);
+  color: var(--foil);
+  text-align: center;
+}
+.v005-jacket .cover::before { position: absolute; inset: .63rem; border: 3px double #d8aa6eaa; content: ""; pointer-events: none; }
+.v005-jacket .cover h1 { margin-block: .55rem; font-size: clamp(2.75rem, 7vw, 7.3rem); line-height: .88; letter-spacing: -.055em; text-shadow: 0 1px #fff4ca, 0 3px 2px #2d111a; }
+.v005-jacket .illustration { width: min(100%, 18rem); margin-top: .6rem; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.v005-jacket .author { font-size: clamp(1.15rem, 3vw, 1.6rem); font-style: italic; }
+.v005-jacket .open-book { margin-top: .9rem; cursor: pointer; background: var(--foil); color: var(--ink); padding: .38rem .75rem; font-weight: 700; }
+.v005-jacket .open-book:hover { background: #ffe7ad; }
+.v005-jacket .paper { padding: clamp(1.2rem, 5vw, 4rem); background: var(--paper); border: 1px solid #bea883; box-shadow: 0 .5rem 0 -.2rem #c5ae88, 0 1.2rem 2rem #160d0b88; }
+.v005-jacket .paper header { padding-bottom: .8rem; margin-bottom: 1.2rem; border-bottom: 3px double #8b5c48; }
+.v005-jacket .paper h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1; }
+.v005-jacket h2 { font-size: 1.35rem; line-height: 1.15; font-weight: 700; }
+.v005-jacket .columns,
+.v005-jacket .author-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.5rem clamp(1.25rem, 5vw, 5rem); }
+.v005-jacket .author-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin-bottom: 1.5rem; }
+.v005-jacket .author-layout h2 { margin-top: 1rem; }
+.v005-jacket .author-layout img { width: 100%; height: auto; filter: sepia(.38); }
+.v005-jacket figcaption { font-size: .85rem; font-style: italic; margin-top: .35rem; }
+.v005-jacket .entries li,
+.v005-jacket .chapter { padding-block: .5rem; border-bottom: 1px solid #bba985; }
+.v005-jacket .entries li div { display: flex; align-items: baseline; justify-content: space-between; gap: .65rem; font-weight: 700; }
+.v005-jacket .entries li p { font-size: .95rem; }
+.v005-jacket .chapter summary { cursor: pointer; font-weight: 700; }
+.v005-jacket .chapter ul { list-style: disc; padding-inline-start: 1.4rem; margin-top: .4rem; }
+.v005-jacket .colophon > p + p { margin-top: .6rem; }
+.v005-jacket .colophon .entries { max-width: 25rem; margin-top: 1rem; }
+
+@media (max-width: 48rem) {
+  .v005-jacket .jacket { grid-template-columns: 2rem repeat(2, minmax(0, 1fr)); }
+  .v005-jacket .spine { grid-column: 1; grid-row: 1; padding: .45rem; }
+  .v005-jacket .cover { grid-column: 2 / -1; grid-row: 1; min-height: 0; padding: 2rem 1rem; }
+  .v005-jacket .flap { grid-row: 2; grid-column: span 1; }
+  .v005-jacket .flap:first-child { grid-column: 1 / 3; }
+  .v005-jacket .flap:last-child { border-inline-start: 1px solid #bba985; }
+}
+@media (max-width: 36rem) {
+  .v005-jacket .columns,
+  .v005-jacket .author-layout { grid-template-columns: minmax(0, 1fr); }
+  .v005-jacket .author-layout figure { max-width: 13rem; }
+}
