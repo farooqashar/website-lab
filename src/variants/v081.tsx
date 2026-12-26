@@ -40,7 +40,9 @@ export default function BauhausGeometricPoster() {
 
     let next: number;
     switch (event.key) {
+      case 'ArrowUp':
       case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+      case 'ArrowDown':
       case 'ArrowRight': next = (index + 1) % tabs.length; break;
       case 'Home': next = 0; break;
       case 'End': next = tabs.length - 1; break;
