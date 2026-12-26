@@ -28,7 +28,7 @@ npm run preview
 2. Push to `main` or run **Deploy website lab to GitHub Pages** from the Actions tab.
 3. When the workflow is green, open [farooqashar.github.io/website-lab/](https://farooqashar.github.io/website-lab/). Share an individual version using its path, e.g. `/website-lab/v/11`.
 
-The workflow builds with `VITE_BASE=/website-lab/`. Vite creates a copy of the entry page as `dist/404.html`, allowing the app router to render directly opened version URLs on GitHub Pages. GitHub Pages may still return HTTP 404 for these direct URLs even though they render. For another static host, upload `dist/` and configure an SPA fallback to `index.html` if your host supports it. Use `VITE_BASE=/` (the default) for a domain root.
+The workflow builds with `VITE_BASE=/website-lab/`. Vite copies the same app entry to `dist/v/<id>/index.html` for each version, so direct links work on a static host without rewrite rules. The host may add a trailing slash. Unknown routes use `dist/404.html` on GitHub Pages. For another static host, upload `dist/` and use `VITE_BASE=/` (the default) for a domain root.
 
 ## Build variants in parallel
 
