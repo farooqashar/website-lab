@@ -1,0 +1,38 @@
+.swipe80 { min-height: 100dvh; padding-bottom: 6rem; background: radial-gradient(ellipse at 70% 5%, #ffc2af, transparent 60%), linear-gradient(145deg, #fff2f5, #ffe4dc); color: #2e1825; font-family: system-ui, sans-serif; overflow-x: clip; }
+.swipe80 .head { display: flex; justify-content: space-between; align-items: center; gap: .45rem; padding: .6rem clamp(.7rem, 4vw, 2rem); background: #fff7f7b0; border-bottom: 1px solid #efd5d7; }
+.swipe80 .head strong { font-size: clamp(1.17rem, 4vw, 1.55rem); letter-spacing: -.05em; }
+.swipe80 .head strong span { color: #bd1b50; }
+.swipe80 .head > span { color: #704656; font-size: .76rem; }
+.swipe80 .wrap { max-width: 33rem; margin: auto; padding: .72rem clamp(.8rem, 5vw, 2rem); }
+.swipe80 .quick, .swipe80 .caption nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .22rem .65rem; font-size: .79rem; }
+.swipe80 .quick { justify-content: center; padding: .5rem .55rem; border: 1px solid #e9c5cb; border-radius: 1.15rem; background: #fff6f7; }
+.swipe80 a { color: #9b1445; text-decoration: underline; text-underline-offset: .1em; }
+.swipe80 .deck { margin: .7rem auto 0; max-width: 26rem; }
+.swipe80 .progress { display: flex; gap: .2rem; margin-bottom: .3rem; }
+.swipe80 .progress span { flex: 1; height: .22rem; border-radius: 1rem; background: #a6406540; }
+.swipe80 .progress span[data-current="true"] { background: #ae1950; }
+.swipe80 .deck-meta { display: flex; justify-content: space-between; color: #78394f; margin-bottom: .4rem; font: 720 .67rem ui-monospace, monospace; }
+.swipe80 .stack { position: relative; isolation: isolate; padding-bottom: .62rem; }
+.swipe80 .stack::before, .swipe80 .stack::after { content: ""; position: absolute; z-index: -1; inset: .7rem .55rem .3rem; border: 1px solid #e9b4c1; border-radius: 1.15rem; background: #ffedf0; }
+.swipe80 .stack::after { inset: 1rem 1rem 0; z-index: -2; background: #ffdee4; }
+.swipe80 .card { overflow: hidden; border-radius: 1.15rem; background: #fff; border: 1px solid #e9b4c1; box-shadow: 0 7px 24px #aa39662e; touch-action: pan-y; user-select: none; transition: transform .16s ease-out; }
+.swipe80 .card[data-dragging="true"] { transition: none; }
+.swipe80 .photo { position: relative; min-height: clamp(12rem, 40vh, 20rem); background: #a96976; cursor: grab; }
+.swipe80 .card[data-dragging="true"] .photo { cursor: grabbing; }
+.swipe80 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; pointer-events: none; }
+.swipe80 .photo > span { position: absolute; left: .55rem; bottom: .52rem; padding: .23rem .55rem; background: #301827e8; color: white; border-radius: 2rem; font-size: .73rem; font-weight: 750; }
+.swipe80 .photo b { position: absolute; top: .9rem; right: .8rem; padding: .3rem .65rem; border: 2px solid currentColor; border-radius: .4rem; color: #a71346; background: #fff4f5; transform: rotate(-9deg); }
+.swipe80 .photo b[data-save="true"] { color: #067240; background: #ecfff4; }
+.swipe80 .caption { padding: .6rem .83rem .8rem; }
+.swipe80 .caption h1 { font-size: clamp(1.3rem, 5.5vw, 1.85rem); font-weight: 850; line-height: 1.12; letter-spacing: -.05em; }
+.swipe80 .caption p { margin: .25rem 0; font-size: .85rem; }
+.swipe80 .caption nav { margin-top: .4rem; }
+.swipe80 .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; margin-top: .55rem; }
+.swipe80 .actions button { min-height: 2.45rem; padding: .22rem; border: 1px solid #e9b4c1; border-radius: 1.4rem; background: #fff6f7; font-size: clamp(.72rem, 2.7vw, .84rem); font-weight: 750; cursor: pointer; }
+.swipe80 .actions button:not([aria-disabled="true"]):hover { border-color: #ac4770; }
+.swipe80 .actions button[aria-disabled="true"] { color: #805369; cursor: default; }
+.swipe80 .actions .pass { color: #9b1445; }
+.swipe80 .actions .save { background: #9b1445; border-color: #9b1445; color: white; }
+.swipe80 .hint { text-align: center; margin-top: .45rem; color: #704656; font-size: .72rem; }
+.swipe80 .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { .swipe80 .card { transition: none; } }

@@ -1,0 +1,62 @@
+.slack72 { min-height: 100dvh; background: #24122a; color: #241c25; padding: clamp(0rem, 3vw, 2rem) clamp(0rem, 3vw, 2rem) 6rem; font-family: system-ui, sans-serif; }
+.slack72 .frame { max-width: 84rem; margin: auto; overflow: hidden; border-radius: .8rem; border: 1px solid #6b486c; background: #331638; }
+.slack72 .titlebar { display: flex; align-items: center; gap: .55rem; padding: .65rem 1.05rem; background: #421a48; color: #fff; font-size: .85rem; font-weight: 750; }
+.slack72 .titlebar > span { color: #ff9ed3; font-size: 1.25rem; }
+.slack72 .titlebar small { margin-left: auto; color: #ebcbea; font-size: .64rem; letter-spacing: .12em; }
+.slack72 .workspace { display: grid; grid-template-columns: 4.3rem 12rem minmax(0, 1fr); min-height: min(43rem, 85dvh); }
+.slack72 .rail { display: flex; align-items: center; flex-direction: column; gap: 1rem; padding: .95rem .45rem; background: #331638; color: #eddaeb; }
+.slack72 .workspace-icon { display: grid; place-items: center; width: 2.35rem; aspect-ratio: 1; border-radius: .6rem; background: #f2bcdf; color: #401744; font-weight: 850; }
+.slack72 .rail img { width: 2rem; aspect-ratio: 1; object-fit: cover; margin-top: auto; border-radius: .5rem; }
+.slack72 .sidebar { background: #4b1d50; color: #f8eaf8; padding: 1rem .55rem; }
+.slack72 .workspace-name { padding: 0 .45rem .9rem; font-size: 1.13rem; font-weight: 800; }
+.slack72 .sidebar p { margin: .65rem .45rem .3rem; color: #e8c6e7; font-size: .64rem; font-weight: 700; letter-spacing: .1em; }
+.slack72 button { cursor: pointer; }
+.slack72 .sidebar button { display: block; width: 100%; padding: .38rem .45rem; text-align: left; white-space: nowrap; border-radius: .4rem; font-size: .87rem; }
+.slack72 .sidebar button span { color: #f2cbea; }
+.slack72 .sidebar button:hover { background: #653369; }
+.slack72 .sidebar button[aria-pressed="true"] { color: white; background: #794480; font-weight: 750; }
+.slack72 .content { display: grid; grid-template-columns: minmax(0, 1fr); background: white; }
+.slack72 .content.with-thread { grid-template-columns: minmax(0, 1fr) minmax(14rem, 33%); }
+.slack72 .channel { display: flex; min-width: 0; flex-direction: column; }
+.slack72 .channel-header { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .7rem 1rem; border-bottom: 1px solid #ede6ed; }
+.slack72 .channel-header h1, .slack72 .channel-header h2 { font-size: 1.16rem; font-weight: 820; }
+.slack72 .member { display: flex; align-items: center; gap: .35rem; color: #5d4b5d; font-size: .82rem; }
+.slack72 .member img { width: 1.25rem; aspect-ratio: 1; object-fit: cover; border-radius: .25rem; }
+.slack72 .links { display: flex; flex-wrap: wrap; gap: .25rem .8rem; padding: .5rem 1rem; border-bottom: 1px solid #ede6ed; font-size: .79rem; }
+.slack72 a { color: #085874; text-decoration: underline; text-underline-offset: .14em; }
+.slack72 .feed { padding: .85rem 0 1rem; }
+.slack72 .day { display: flex; align-items: center; gap: .5rem; color: #5d4b5d; margin-bottom: .45rem; font-size: .75rem; font-weight: 700; }
+.slack72 .day::before, .slack72 .day::after { content: ""; height: 1px; background: #ede6ed; flex: 1; }
+.slack72 .day span { border: 1px solid #e7dfe7; border-radius: 2rem; padding: .27rem .7rem; }
+.slack72 .message { display: grid; grid-template-columns: 2.35rem minmax(0, 1fr); gap: .6rem; padding: .67rem 1rem; font-size: .88rem; }
+.slack72 .message:hover { background: #faf7fa; }
+.slack72 .message img, .slack72 .thread-avatar img { width: 2.35rem; aspect-ratio: 1; border-radius: .38rem; object-fit: cover; }
+.slack72 .byline small { margin-left: .25rem; color: #6c5c6b; font-size: .72rem; }
+.slack72 .message h2, .slack72 .thread h3 { font-weight: 750; overflow-wrap: anywhere; }
+.slack72 .copy ul, .slack72 .thread ul { list-style: disc; padding-left: 1rem; margin-top: .25rem; }
+.slack72 .message-actions { display: flex; align-items: center; gap: .55rem; margin-top: .35rem; }
+.slack72 .reaction { min-width: 2.5rem; padding: .14rem .4rem; border: 1px solid #e7dfe7; border-radius: 2rem; background: #f6f1f6; font-size: .76rem; }
+.slack72 .reaction[aria-pressed="true"] { border-color: #9acade; background: #e1f2fa; color: #085874; }
+.slack72 .reply { color: #085874; font-size: .78rem; font-weight: 720; }
+.slack72 .reply:hover { text-decoration: underline; }
+.slack72 .read-only { display: flex; align-items: center; gap: .6rem; margin: auto .85rem .85rem; padding: .65rem .75rem; border: 1px solid #e7dfe7; border-radius: .5rem; color: #5d4b5d; font-size: .77rem; font-weight: 700; }
+.slack72 .read-only span { margin-left: auto; font-weight: 400; }
+.slack72 .thread { min-width: 0; border-left: 1px solid #ede6ed; background: #fdfafd; }
+.slack72 .thread .channel-header button { padding: 0 .4rem; font-size: 1.3rem; }
+.slack72 .thread .channel-header small { color: #6c5c6b; font-size: .7rem; }
+.slack72 .thread-body { padding: .85rem 1rem 1.2rem; font-size: .85rem; }
+.slack72 .thread-replies { margin: .85rem 0; padding-bottom: .3rem; border-bottom: 1px solid #e7dfe7; color: #6c5c6b; font-size: .73rem; }
+.slack72 .thread-avatar { display: flex; align-items: center; gap: .4rem; margin-bottom: .35rem; }
+.slack72 .thread-avatar img { width: 1.7rem; }
+@media (max-width: 850px) {
+  .slack72 .workspace { grid-template-columns: 3.5rem 9rem minmax(0, 1fr); }
+  .slack72 .content.with-thread { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .slack72 .thread { grid-row: 1; border: 0; border-bottom: 2px solid #eadbea; }
+}
+@media (max-width: 570px) {
+  .slack72 .frame { border-radius: 0; border: 0; }
+  .slack72 .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .slack72 .rail, .slack72 .workspace-name, .slack72 .sidebar p { display: none; }
+  .slack72 .sidebar { display: flex; flex-wrap: wrap; gap: .15rem; padding: .35rem .45rem; }
+  .slack72 .sidebar button { width: auto; }
+}

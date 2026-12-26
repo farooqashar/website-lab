@@ -1,0 +1,50 @@
+.lbox77 { min-height: 100dvh; padding: 0 0 6rem; background: #14181c; color: #eaf1f7; font-family: system-ui, sans-serif; color-scheme: dark; }
+.lbox77 .top { background: #0d1114; border-bottom: 1px solid #303b44; }
+.lbox77 .top > div, .lbox77 .shell { max-width: 71rem; margin: auto; padding-inline: clamp(.75rem, 4vw, 2rem); }
+.lbox77 .top > div, .lbox77 .top nav, .lbox77 .intro, .lbox77 .intro nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .85rem; }
+.lbox77 .top > div { min-height: 3.5rem; justify-content: space-between; }
+.lbox77 .top b { font-size: 1.4rem; letter-spacing: -.05em; }
+.lbox77 .top b span { color: #ff8000; font-size: .92rem; letter-spacing: -.15em; margin-right: .25rem; }
+.lbox77 .top b i { color: #00e054; font-style: normal; }
+.lbox77 .top b em { color: #40bcf4; font-style: normal; }
+.lbox77 .intro { padding: 1.15rem 0; }
+.lbox77 .intro img { width: clamp(2.75rem, 9vw, 4rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #53616d; }
+.lbox77 .intro p, .lbox77 .section-head p { color: #acbdcc; font: .69rem ui-monospace, monospace; letter-spacing: .06em; }
+.lbox77 .intro h1 { font: 750 clamp(1.65rem, 5vw, 2.65rem)/1.1 Georgia, serif; }
+.lbox77 .intro > div > span { font-size: .85rem; }
+.lbox77 .intro nav { margin-left: auto; }
+.lbox77 a { color: #85edac; font-size: .81rem; }
+.lbox77 a:hover { text-decoration: underline; }
+.lbox77 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem; padding: .45rem 0; border-bottom: 1px solid #41505b; }
+.lbox77 .section-head h2 { text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; font-weight: 750; }
+.lbox77 .filters, .lbox77 .filters > div { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .48rem; }
+.lbox77 .filters { justify-content: space-between; margin: .65rem 0; color: #b7c4ce; font-size: .8rem; }
+.lbox77 button { cursor: pointer; }
+.lbox77 .filters button, .lbox77 select { padding: .25rem .5rem; background: #202a34; border: 1px solid #41505b; border-radius: .28rem; }
+.lbox77 select { max-width: 12rem; }
+.lbox77 .filters button[aria-pressed="true"] { color: #09120d; background: #00e054; border-color: #00e054; font-weight: 750; }
+.lbox77 .posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.4rem), 1fr)); gap: .8rem; }
+.lbox77 .poster { display: grid; isolation: isolate; position: relative; align-items: end; width: 100%; aspect-ratio: 2 / 2.75; border: 1px solid #61717d; border-radius: .35rem; color: white; overflow: hidden; text-align: left; }
+.lbox77 .poster:hover { outline: 2px solid #00e054; outline-offset: 2px; }
+.lbox77 .poster img, .lbox77 .poster::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.lbox77 .poster img { object-fit: cover; }
+.lbox77 .poster::after { content: ""; background: linear-gradient(140deg, #fff2, transparent 35%), linear-gradient(transparent 4%, #0d13173b 33%, #090d12 93%); }
+.lbox77 .glyph { position: absolute; top: 5%; inset-inline: 0; text-align: center; z-index: -1; font: 800 clamp(2.5rem, 9vw, 4.8rem) Georgia, serif; opacity: .8; }
+.lbox77 .poster-copy { min-width: 0; display: grid; gap: .15rem; padding: .48rem; overflow-wrap: anywhere; }
+.lbox77 .poster-copy strong { font: 750 1.05rem/1.02 Georgia, serif; }
+.lbox77 .poster-copy small, .lbox77 .poster-copy > span { font-size: .62rem; }
+.lbox77 .poster-copy small { color: #ffd3a6; text-transform: uppercase; letter-spacing: .09em; }
+.lbox77 .posters article > a { display: inline-block; margin-top: .26rem; }
+.lbox77 .empty { padding: 1rem; background: #202a34; }
+.lbox77 #diary77 { padding-top: 1.8rem; }
+.lbox77 .diary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; margin-top: .65rem; }
+.lbox77 .diary article { padding: .7rem; border-top: 2px solid #ff8000; background: #202a34; }
+.lbox77 .diary h3 { font: 750 1.1rem Georgia, serif; }
+.lbox77 .diary p, .lbox77 .diary small { color: #bdcad5; font-size: .76rem; }
+.lbox77 .notes { position: fixed; inset: auto 0 0 auto; width: min(100%, 30rem); max-height: 85dvh; overflow: auto; padding: 1rem 1rem 2rem; color: #eaf1f7; background: #202a34; border: 1px solid #60717d; border-radius: .65rem .65rem 0 0; }
+.lbox77 .notes::backdrop { background: #000a; }
+.lbox77 .notes form { text-align: right; }
+.lbox77 .notes form button { padding: .15rem .6rem; font-size: 1.25rem; }
+.lbox77 .notes h2 { font: 750 1.8rem Georgia, serif; margin: .3rem 0; }
+.lbox77 .notes ul { display: flex; flex-wrap: wrap; gap: .3rem; margin: .65rem 0; }
+.lbox77 .notes li { padding: .2rem .4rem; background: #354453; border-radius: .2rem; font-size: .75rem; }

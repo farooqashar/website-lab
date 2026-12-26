@@ -1,0 +1,45 @@
+.spot76 { --green: #1ed760; min-height: 100dvh; padding: 0 0 12rem; background: #101010; color: #f6f6f6; font-family: system-ui, sans-serif; color-scheme: dark; }
+.spot76 .artist { max-width: 78rem; margin: auto; background: #171717; }
+.spot76 .nav { display: flex; gap: .5rem 1rem; align-items: center; flex-wrap: wrap; padding: .7rem clamp(.8rem, 4vw, 2rem); font-size: .82rem; }
+.spot76 .nav strong { margin-right: auto; color: var(--green); }
+.spot76 .hero { display: grid; position: relative; align-items: end; min-height: clamp(16rem, 46vw, 25rem); isolation: isolate; padding: clamp(1rem, 5vw, 2.5rem); background: #26332b; }
+.spot76 .hero img, .spot76 .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.spot76 .hero img { object-fit: cover; object-position: center 36%; }
+.spot76 .hero::after { content: ""; background: linear-gradient(transparent 12%, #000b 67%, #000e); }
+.spot76 .hero h1 { font-size: clamp(2.6rem, 9.2vw, 6.8rem); font-weight: 870; line-height: .94; letter-spacing: -.075em; margin: .4rem 0 .7rem; }
+.spot76 .hero p { font-size: .86rem; font-weight: 650; }
+.spot76 .hero p span { display: inline-grid; place-items: center; background: #1674d1; width: 1.2rem; border-radius: 50%; margin-right: .3rem; }
+.spot76 .body { padding: 1rem clamp(.8rem, 4vw, 2rem) 2rem; background: linear-gradient(#202c25, #171717 15rem); }
+.spot76 .artist-actions, .spot76 .about nav { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .85rem; }
+.spot76 .artist-actions { margin-bottom: 1rem; }
+.spot76 .artist-actions > span { margin-left: auto; color: #ccc; font: .67rem ui-monospace, monospace; letter-spacing: .08em; }
+.spot76 button, .spot76 summary { cursor: pointer; }
+.spot76 a:hover { text-decoration: underline; }
+.spot76 .play { display: grid; place-items: center; width: 2.7rem; aspect-ratio: 1; flex: none; border-radius: 50%; background: var(--green); color: #08150d; font-weight: 820; }
+.spot76 .play:hover { background: #69e996; }
+.spot76 h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -.045em; margin-bottom: .45rem; }
+.spot76 .body section { margin-bottom: 1.65rem; scroll-margin: 1rem; }
+.spot76 .tracks { list-style: none; }
+.spot76 .tracks li { display: grid; grid-template-columns: 1.8rem 2.55rem minmax(0, 1fr) auto; align-items: center; gap: .55rem; padding: .36rem .4rem; border-radius: .35rem; }
+.spot76 .tracks li:hover, .spot76 .tracks li[data-current="true"] { background: #ffffff13; }
+.spot76 .tracks li[data-current="true"] strong, .spot76 .tracks li[data-current="true"] .track-select { color: var(--green); }
+.spot76 .track-select { min-height: 2.1rem; color: #d1d1d1; }
+.spot76 .art { display: grid; place-items: center; width: 2.55rem; aspect-ratio: 1; border-radius: .25rem; color: white; text-shadow: 0 1px 4px #0009; font: 750 1.05rem ui-monospace, monospace; }
+.spot76 small { display: block; color: #c5c5c5; font-size: .75rem; overflow-wrap: anywhere; }
+.spot76 .tracks a, .spot76 .player a, .spot76 .about a { color: #79e8a0; font-size: .82rem; }
+.spot76 .releases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.spot76 .releases details { align-self: start; background: #242424; padding: .65rem; border-radius: .45rem; }
+.spot76 .releases summary { overflow-wrap: anywhere; }
+.spot76 .cover { display: grid; place-items: end start; min-height: clamp(4.2rem, 16vw, 9rem); margin-bottom: .4rem; padding: .5rem; font: 750 .76rem ui-monospace, monospace; }
+.spot76 .studio { background: repeating-linear-gradient(135deg, #253435 0 4px, #34585a 5px 10px); }
+.spot76 .archive { background: radial-gradient(circle at 72% 18%, #b14772, #54214d 65%); }
+.spot76 .releases li { margin-top: .35rem; font-size: .83rem; overflow-wrap: anywhere; }
+.spot76 .about { display: flex; align-items: start; gap: .75rem; padding: 1rem; background: #222; border-radius: .5rem; font-size: .88rem; }
+.spot76 .about img { width: clamp(2.3rem, 8vw, 4.5rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.spot76 .about nav { margin-top: .6rem; }
+.spot76 .player { position: fixed; z-index: 3; bottom: max(5.45rem, calc(env(safe-area-inset-bottom) + 4.75rem)); inset-inline: max(.6rem, calc((100% - 78rem) / 2)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: .4rem .75rem; padding: .56rem .7rem; border: 1px solid #434343; border-radius: .55rem; background: #1e1e1e; box-shadow: 0 5px 24px #0008; }
+.spot76 .controls { display: flex; align-items: center; gap: .35rem; }
+.spot76 .player .play { width: 1.85rem; font-size: .76rem; }
+.spot76 .controls button:not(.play) { min-width: 1.25rem; }
+.spot76 .now strong { display: block; overflow-wrap: anywhere; font-size: .85rem; }
+@media (max-width: 490px) { .spot76 .player { gap: .35rem; padding: .45rem; } .spot76 .player .art { width: 1.85rem; } .spot76 .player small { font-size: .65rem; } }
