@@ -37,12 +37,12 @@ export default function VhsTvGuide() {
       <div className="vhs-layout">
         <header className="vhs-banner"><p>VIDEO HOME SYSTEM / VOLUME 026</p><h1>Farooq After Hours</h1><p>A personal broadcast on five channels.</p></header>
         <div className="vhs-console">
+          <div className="vhs-controls"><span>● POWER</span><div><button type="button" onClick={() => step(-1)}>CH −</button><button type="button" onClick={() => step(1)}>CH +</button></div><span>HI-FI STEREO</span></div>
           <section className="vhs-tube" aria-labelledby="v026-channel">
             <div className="vhs-osd"><span>▶ PLAY</span><span>SP</span></div>
             <h2 id="v026-channel" aria-live="polite">CH {number(channel)} · {guide[channel].title}</h2>
             <div className="vhs-program"><Program channel={channel} /></div>
           </section>
-          <div className="vhs-controls"><span>● POWER</span><div><button type="button" onClick={() => step(-1)}>CH −</button><button type="button" onClick={() => step(1)}>CH +</button></div><span>HI-FI STEREO</span></div>
         </div>
         <section className="vhs-guide" aria-labelledby="v026-guide">
           <h2 id="v026-guide">TV Guide <span>/ tape library</span></h2>

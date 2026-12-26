@@ -5,23 +5,29 @@
 .v030 h1 { font: 900 clamp(2.05rem, 8vw, 5.8rem)/1.05 system-ui, sans-serif; text-transform: uppercase; letter-spacing: -.055em; }
 .v030 .depart-filters { display: flex; flex-wrap: wrap; gap: .42rem; margin-block: .75rem; }
 .v030 button { cursor: pointer; }
-.v030 .depart-filters button { border: 1px solid #a8986b; color: #f4e7c8; padding: .28rem .53rem; }
+.v030 .depart-filters button { min-height: 2.75rem; border: 1px solid #a8986b; color: #f4e7c8; padding: .28rem .65rem; }
 .v030 .depart-filters button[aria-pressed="true"] { background: #edc878; color: #201b0e; }
 .v030 .depart-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(.7rem, 2.4vw, 1.4rem); align-items: start; }
 .v030 .depart-board { background: #0a0a09; border: 1px solid #594f3d; padding: clamp(.3rem, 1vw, .65rem); }
-.v030 .depart-columns, .v030 .depart-board button { display: grid; grid-template-columns: 4.1ch minmax(0, 1fr) 9ch; align-items: center; gap: .38rem; width: 100%; text-align: left; }
+.v030 .depart-columns, .v030 .depart-board button { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 4.75rem; align-items: center; gap: .45rem; width: 100%; text-align: left; font-size: clamp(.8rem, 2.3vw, .94rem); }
 .v030 .depart-columns { padding: .18rem .26rem .36rem; color: #f0c56d; font-weight: bold; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
-.v030 .depart-board button { padding: .24rem; border-bottom: 1px solid #434134; font-size: clamp(.67rem, 2.3vw, .94rem); }
+.v030 .depart-board button { min-height: 2.75rem; padding: .32rem .26rem; border-bottom: 1px solid #434134; }
 .v030 .depart-board button:hover, .v030 .depart-board button[aria-pressed="true"] { background: #403727; }
-.v030 .depart-flaps { display: flex; flex-wrap: wrap; gap: 1px; font-weight: 800; }
-.v030 .depart-flaps span { display: grid; place-items: center; width: 1.05ch; min-height: 1.5em; border-radius: 2px; background: linear-gradient(#2b2a27 0 47%, #121210 47% 52%, #32312c 52% 100%); box-shadow: 0 1px 1px #000; }
-.v030 .depart-service { color: #e8ca82; text-transform: uppercase; font-size: .8em; }
+.v030 .depart-flaps { display: flex; flex-wrap: wrap; gap: .18rem .48rem; font-weight: 800; }
+.v030 .depart-word { display: flex; gap: 1px; }
+.v030 .depart-flap { display: grid; place-items: center; width: 1.18ch; min-height: 1.62em; border-radius: 2px; background: linear-gradient(#36342f 0 47%, #171612 47% 52%, #403d35 52% 100%); box-shadow: 0 1px 1px #000; }
+.v030 .depart-service { color: #f3d694; text-transform: uppercase; font-size: .8rem; }
+.v030 .depart-jump { display: none; }
 .v030 .depart-detail { background: #ead9ab; color: #2d2517; border: 4px double #8d754b; padding: .6rem .75rem; }
-.v030 .depart-detail > p:first-child { color: #6b4923; font-weight: 800; letter-spacing: .1em; font-size: .73rem; }
+.v030 .depart-detail > p:first-child { color: #6b4923; font-weight: 800; letter-spacing: .1em; font-size: .8rem; }
 .v030 h2 { font: 850 clamp(1.15rem, 3.4vw, 1.6rem)/1.13 system-ui, sans-serif; margin: .35rem 0 .48rem; }
 .v030 .depart-detail ul { margin: .45rem 0; list-style: square; padding-inline-start: 1.2em; }
 .v030 .depart-detail li + li { margin-top: .35rem; }
-.v030 .depart-detail a { text-decoration: underline; font-weight: bold; }
+.v030 .depart-detail a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; font-weight: bold; }
 .v030 .depart-detail nav { display: flex; flex-wrap: wrap; gap: .35rem .75rem; border-top: 1px dashed #766648; padding-top: .45rem; margin-top: .65rem; }
-@media (max-width: 780px) { .v030 .depart-layout { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 390px) { .v030 .depart-columns, .v030 .depart-board button { grid-template-columns: 4.1ch minmax(0, 1fr) 8ch; } .v030 .depart-columns { font-size: .7rem; } }
+@media (max-width: 780px) {
+  .v030 { padding-bottom: 134px; }
+  .v030 .depart-layout { grid-template-columns: minmax(0, 1fr); }
+  .v030 .depart-jump { display: inline-flex; align-items: center; min-height: 2.75rem; color: #f3d694; text-decoration: underline; margin-bottom: .3rem; }
+  .v030 .depart-filters { margin-bottom: .25rem; }
+}

@@ -100,7 +100,7 @@ export default function RadarDashboard() {
                   <g key={item.key} className="v36-blip" role="button" tabIndex={0} aria-label={item.title} aria-pressed={item === signal}
                     onClick={() => setSelected(item.key)}
                     onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelected(item.key); } }}>
-                    <circle className="v36-hit" cx={x} cy={y} r="15" />
+                    <circle className="v36-hit" cx={x} cy={y} r="21" />
                     <circle className="v36-dot" cx={x} cy={y} r="6" style={{ animationDelay: `${(angle / 360) * SWEEP_SECONDS - SWEEP_SECONDS}s` }} />
                     {item === signal && <circle className="v36-lock" cx={x} cy={y} r="13" />}
                   </g>

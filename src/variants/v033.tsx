@@ -88,19 +88,7 @@ export default function GitGraph() {
         </nav>
       </header>
 
-      <section className="v33-stash" aria-labelledby="v33-wip">
-        <h2 id="v33-wip">$ git branch --list 'side/*' <small># open side-project branches (undated)</small></h2>
-        <ul>
-          {recentProjects.map((project) => (
-            <li key={project.id}>
-              <GoalLink variantId={id} goal="project" label={project.title} href={project.href}>side/{project.id}</GoalLink>
-              <span>{project.title} · {project.tags.join(', ')}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="v33-toolbar" role="group" aria-label="Visible branches">
+      <div className="v33-toolbar" id="v33-history" role="group" aria-label="Visible branches" tabIndex={-1}>
         <span>$ git log --graph</span>
         {branches.map(({ key, color }) => (
           <button key={key} type="button" aria-pressed={!hidden.includes(key)} onClick={() => toggle(key)} style={{ borderColor: color }}>
@@ -113,7 +101,7 @@ export default function GitGraph() {
       <div className="v33-layout">
         {current ? (
           <div className="v33-log">
-            <svg width="90" height={shown.length * ROW} aria-hidden="true">
+            <svg width="90" viewBox={`0 0 90 ${shown.length * ROW}`} preserveAspectRatio="none" style={{ height: `calc(var(--v33-row) * ${shown.length})` }} aria-hidden="true">
               {branches.map(({ key, color }) => {
                 const rows = shown.flatMap((item, index) => item.branch === key ? [index] : []);
                 if (!rows.length) return null;
@@ -146,9 +134,21 @@ export default function GitGraph() {
             <h2>{current.message}</h2>
             <p className="v33-hunk">@@ -0,0 +1,{current.diff.length} @@</p>
             <ul>{current.diff.map((line) => <li key={line}>{line}</li>)}</ul>
+            <a className="v33-return" href="#v33-history">↑ Back to commit history</a>
           </article>
         )}
       </div>
+      <section className="v33-stash" aria-labelledby="v33-wip">
+        <h2 id="v33-wip">$ git branch --list 'side/*' <small># open side-project branches (undated)</small></h2>
+        <ul>
+          {recentProjects.map((project) => (
+            <li key={project.id}>
+              <GoalLink variantId={id} goal="project" label={project.title} href={project.href}>side/{project.id}</GoalLink>
+              <span>{project.title} · {project.tags.join(', ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

@@ -21,7 +21,15 @@ const departures: Departure[] = [
 ];
 
 function Flaps({ value }: { value: string }) {
-  return <span className="depart-flaps" aria-hidden="true">{Array.from(value.toUpperCase(), (character, index) => <span key={index}>{character === ' ' ? '\u00a0' : character}</span>)}</span>;
+  return (
+    <span className="depart-flaps" aria-hidden="true">
+      {value.toUpperCase().split(' ').map((word, index) => (
+        <span className="depart-word" key={index}>
+          {Array.from(word, (character, letter) => <span className="depart-flap" key={letter}>{character}</span>)}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 export default function AirportDepartures() {
@@ -37,6 +45,7 @@ export default function AirportDepartures() {
       <div className="depart-terminal">
         <header className="depart-heading"><p>✈ TERMINAL 030 / {profile.name}</p><h1>Departures</h1><p>Choose a gate to follow a chapter. {profile.facts.countriesTraveled} countries and counting.</p></header>
         <nav className="depart-filters" aria-label="Filter departures">{departureFilters.map((item) => <button type="button" key={item} aria-pressed={item === filter} onClick={() => setFilter(item)}>{item}</button>)}</nav>
+        {current && <a className="depart-jump" href="#v030-gate">Gate {current.gate} information ↓</a>}
         <div className="depart-layout">
           <section className="depart-board" aria-label="Departure rows">
             <div className="depart-columns" aria-hidden="true"><span>Gate</span><span>Destination</span><span>Service</span></div>
@@ -52,7 +61,7 @@ export default function AirportDepartures() {
           <aside className="depart-detail" aria-labelledby="v030-gate">
             <p>GATE INFORMATION</p>
             {current ? <>
-              <h2 id="v030-gate" aria-live="polite">{current.gate} / {current.destination}</h2>
+              <h2 id="v030-gate" aria-live="polite" tabIndex={-1}>{current.gate} / {current.destination}</h2>
               <p><strong>{current.subtitle}</strong></p>
               <ul>{current.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
               {current.href && <GoalLink variantId={30} goal="project" label={current.destination} href={current.href}>Open this project ↗</GoalLink>}

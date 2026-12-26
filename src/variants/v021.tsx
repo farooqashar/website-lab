@@ -52,19 +52,21 @@ export default function GeoCitiesShrine() {
       </header>
       <div className="shrine-grid">
         <aside className="shrine-sidebar">
-          <p>§ SITE MAP §</p>
-          <nav aria-label="Site map">
+          <nav className="shrine-site-map" aria-label="Site map">
+            <p aria-hidden="true">§ SITE MAP §</p>
             <a href="#v021-home">01 / Home</a>
             <a href="#v021-links">02 / Cool links</a>
             <a href="#v021-guestbook">03 / Guestbook</a>
             <GoalLink variantId={21} goal="resume" label="Résumé" href={profile.resumeUrl}>04 / Résumé.pdf</GoalLink>
             <GoalLink variantId={21} goal="contact" label={email.label} href={email.href}>05 / E-mail me</GoalLink>
           </nav>
-          <div className="shrine-counter">
-            <small>LOCAL HIT COUNTER</small>
-            <output>{String(visits).padStart(6, '0')}</output>
+          <div className="shrine-extras">
+            <div className="shrine-counter">
+              <small>LOCAL HIT COUNTER</small>
+              <output>{String(visits).padStart(6, '0')}</output>
+            </div>
+            <div className="shrine-badges"><span>☕ HTML<br />POWERED</span><span>✉ NO<br />COOKIES</span><span>★ MADE<br />BY HAND</span></div>
           </div>
-          <div className="shrine-badges"><span>☕ HTML<br />POWERED</span><span>✉ NO<br />COOKIES</span><span>★ MADE<br />BY HAND</span></div>
         </aside>
         <div className="shrine-content">
           <section id="v021-home">

@@ -17,13 +17,14 @@
 .v39-link { stroke: #24211d; stroke-width: 1.2; }
 .v39-faint { stroke: #24211d22; }
 .v39-node { cursor: pointer; transition: transform .5s ease; }
-.v39-node circle { stroke: #24211d; stroke-width: 1.5; }
-.v39-project circle { fill: #e8704a; }
-.v39-tech circle { fill: #7fb7a6; }
+.v39-hit { fill: transparent; }
+.v39-node .v39-dot { stroke: #24211d; stroke-width: 1.5; }
+.v39-project .v39-dot { fill: #e8704a; }
+.v39-tech .v39-dot { fill: #7fb7a6; }
 .v39-node text { text-anchor: middle; font-size: 13px; fill: #24211d; paint-order: stroke; stroke: #f3efe6; stroke-width: 4px; }
 .v39-center text { font-size: 19px; font-weight: 700; }
 .v39-far text { font-size: 10.5px; fill: #6d665c; }
-.v39-node:hover circle, .v39-node:focus-visible circle { stroke-width: 5; }
+.v39-node:hover .v39-dot, .v39-node:focus-visible .v39-dot { stroke-width: 5; }
 .v39 aside { background: #fffdf8; border: 1px solid #24211d; border-radius: 1.2rem 1.2rem .2rem 1.2rem; padding: 1.2rem; overflow-wrap: anywhere; }
 .v39-kind { font-style: italic; color: #a13d1f; }
 .v39 aside h2 { font-size: 1.7rem; line-height: 1.2; margin-bottom: .5rem; }
@@ -36,4 +37,18 @@
 .v39-key-project, .v39-key-tech { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin: 0 .2rem 0 .6rem; background: #e8704a; }
 .v39-key-tech { background: #7fb7a6; }
 @media (prefers-reduced-motion: reduce) { .v39-node { transition: none; } }
-@media (max-width: 800px) { .v39-layout { grid-template-columns: minmax(0, 1fr); } .v39-canvas > p { position: sticky; left: 0; } }
+@media (max-width: 950px) {
+  .v39-layout { grid-template-columns: minmax(0, 1fr); }
+  .v39-canvas { overflow: visible; padding: .25rem 0 .7rem; border-bottom: 1px solid #ccc5b8; }
+  .v39-canvas svg { min-width: 0; }
+  .v39-node text { font-size: 20px; }
+  .v39-center text { font-size: 26px; }
+  .v39-far text { font-size: 16px; fill: #544c42; }
+  .v39-node text[data-edge="left"] { text-anchor: start; }
+  .v39-node text[data-edge="right"] { text-anchor: end; }
+  .v39-far .v39-dot { r: 9px; }
+  .v39-hit { r: 33px; }
+  .v39-center .v39-hit { r: 46px; }
+  .v39 select, .v39 aside button, .v39 aside li a { min-height: 2.75rem; }
+  .v39 aside li a { display: inline-grid; min-width: 2.75rem; place-items: center; }
+}

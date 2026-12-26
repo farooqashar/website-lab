@@ -20,11 +20,11 @@
 .v33-toolbar i { width: .55rem; height: .55rem; border-radius: 50%; }
 .v33-hint { margin-left: auto; color: #8b949e; }
 .v33-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.2rem; align-items: start; }
-.v33-log { display: flex; }
+.v33-log { --v33-row: 56px; display: flex; }
 .v33-log svg { flex: none; }
 .v33-log ol { flex: 1; min-width: 0; }
-.v33-log li { height: 56px; }
-.v33-log button { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .7rem; align-content: center; width: 100%; height: 52px; text-align: left; padding: 0 .6rem; border-radius: .4rem; cursor: pointer; }
+.v33-log li { height: var(--v33-row); }
+.v33-log button { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .7rem; align-content: center; width: 100%; height: calc(var(--v33-row) - 4px); text-align: left; padding: 0 .6rem; border-radius: .4rem; cursor: pointer; }
 .v33-log button:hover { background: #161b22; }
 .v33-log button[aria-current="true"] { background: #1f2937; box-shadow: inset 2px 0 #f78166; }
 .v33-log code { color: #d29922; }
@@ -38,4 +38,17 @@
 .v33-diff li { background: #12261e; color: #aff5b4; padding: .2rem .5rem .2rem 1.6rem; text-indent: -1.1rem; }
 .v33-diff li::before { content: "+ "; color: #3fb950; }
 .v33-empty { color: #ff7b72; }
-@media (max-width: 800px) { .v33-layout { grid-template-columns: minmax(0, 1fr); } .v33-diff { order: -1; position: static; } .v33-hint { display: none; } .v33-log svg { width: 80px; } }
+.v33-return { display: none; }
+@media (max-width: 800px) {
+  .v33-layout { grid-template-columns: minmax(0, 1fr); }
+  .v33-diff { position: static; }
+  .v33-toolbar button { min-height: 2.75rem; }
+  .v33-hint { display: none; }
+  .v33-log { --v33-row: 106px; }
+  .v33-log svg { width: 68px; }
+  .v33-log svg circle { transform-box: fill-box; transform-origin: center; transform: scaleY(.5); }
+  .v33-log button { gap: .2rem .55rem; }
+  .v33-log button span { grid-column: 1 / -1; grid-row: 2; white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.35; }
+  .v33-log small { grid-row: 1; }
+  .v33-return { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .5rem; }
+}

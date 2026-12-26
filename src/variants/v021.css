@@ -20,11 +20,12 @@
 .v021 .shrine-grid { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 12px; margin-block: 14px; align-items: start; }
 .v021 .shrine-sidebar, .v021 .shrine-content section, .v021 .shrine-ring { border: 4px ridge #af77fc; background: #1e0b47; padding: 12px; }
 .v021 .shrine-sidebar { text-align: center; font: bold .82rem/1.45 monospace; }
-.v021 .shrine-sidebar nav { display: grid; gap: 5px; margin-block: .75rem; }
-.v021 .shrine-sidebar nav a { background: #391179; border: 2px outset #b58ee7; padding: 5px 2px; }
+.v021 .shrine-site-map { display: grid; gap: 5px; }
+.v021 .shrine-site-map p { color: #ffe65b; margin-bottom: .35rem; }
+.v021 .shrine-site-map a { display: grid; place-items: center; min-height: 2.5rem; background: #391179; border: 2px outset #b58ee7; padding: 4px 2px; }
 .v021 .shrine-counter { display: grid; gap: .45rem; padding-block: .7rem; }
 .v021 .shrine-counter output { padding: 5px; color: #76ff59; background: #050708; border: 2px inset #9186a0; letter-spacing: .22em; font: bold 1.15rem/1 monospace; }
-.v021 button { cursor: pointer; background: #e8d5ff; border: 3px outset #f3dfff; color: #250456; padding: 3px 7px; font-weight: bold; }
+.v021 button { cursor: pointer; background: #e8d5ff; border: 3px outset #f3dfff; color: #250456; min-height: 2.75rem; padding: 3px 10px; font-weight: bold; }
 .v021 .shrine-badges { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; }
 .v021 .shrine-badges span { border: 2px outset #b2ffff; background: #02686d; color: #fff; padding: 3px; font: bold .65rem/1 monospace; }
 .v021 .shrine-badges span:nth-child(2) { background: #87135d; }
@@ -34,16 +35,23 @@
 .v021 .shrine-content img { float: right; object-fit: cover; margin: 0 0 .5rem .7rem; border: 3px ridge #e3a5ff; max-width: 28%; height: auto; }
 .v021 .shrine-headline { color: #ffa2ef; font-weight: bold; }
 .v021 .shrine-content ul { list-style: square; padding-left: 1.2rem; }
+.v021 .shrine-content a, .v021 .shrine-ring a { display: inline-flex; min-height: 2.75rem; align-items: center; }
 .v021 .shrine-content p a + a { margin-left: 1rem; }
 .v021 .shrine-content form { display: grid; gap: .45rem; justify-items: start; }
 .v021 .shrine-content label { display: grid; width: min(100%, 26rem); }
-.v021 input, .v021 textarea { background: #fff3ff; color: #240d3d; padding: .25rem .4rem; border: 2px inset #d787f7; min-width: 0; }
+.v021 input, .v021 textarea { background: #fff3ff; color: #240d3d; padding: .25rem .4rem; border: 2px inset #d787f7; min-width: 0; min-height: 2.75rem; }
 .v021 .shrine-signatures { overflow-wrap: anywhere; }
 .v021 .shrine-ring { text-align: center; }
 .v021 .shrine-ring nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; justify-content: center; margin-top: .35rem; }
 @media (max-width: 580px) {
-  .v021 .shrine-grid { grid-template-columns: 1fr; }
-  .v021 .shrine-sidebar nav { display: flex; flex-wrap: wrap; justify-content: center; }
+  .v021 { padding-bottom: 132px; }
+  .v021 .shrine-grid { grid-template-columns: minmax(0, 1fr); }
+  .v021 .shrine-sidebar { display: contents; }
+  .v021 .shrine-site-map, .v021 .shrine-extras { padding: 7px; border: 3px ridge #af77fc; background: #1e0b47; }
+  .v021 .shrine-site-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v021 .shrine-site-map p { grid-column: 1 / -1; margin: 0; }
+  .v021 .shrine-site-map a { min-height: 2.75rem; padding-inline: .2rem; line-height: 1.2; }
+  .v021 .shrine-extras { order: 1; }
   .v021 .shrine-counter { max-width: 12rem; margin: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .v021 .shrine-ticker span { animation: none; } }

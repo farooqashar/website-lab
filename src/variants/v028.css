@@ -1,7 +1,7 @@
 .v028 { min-height: 100svh; padding: clamp(12px, 4vw, 45px) clamp(9px, 3vw, 24px) 116px; background: #6f4935; color: #382019; font: 1rem/1.45 system-ui, sans-serif; }
 .v028 .cork-frame { max-width: 1060px; margin: auto; padding: clamp(13px, 4vw, 39px); border: clamp(6px, 1.4vw, 14px) ridge #a3653c; background-color: #c68e56; background-image: radial-gradient(ellipse at 30% 20%, #542d2b42 0 16%, transparent 20%), radial-gradient(ellipse at 60% 55%, #e8bd7977 0 22%, transparent 25%), radial-gradient(ellipse at 83% 48%, #633c2650 0 10%, transparent 20%); background-size: 7px 5px, 6px 9px, 11px 9px; box-shadow: inset 0 0 22px #482d2899, 0 11px 22px #3f241d9c; }
 .v028 .cork-heading { width: fit-content; max-width: 100%; padding: .55rem .9rem .7rem; margin: 0 auto 2rem; background: #fff3d4; text-align: center; box-shadow: 2px 4px 7px #5e382185; transform: rotate(-1deg); }
-.v028 .cork-heading p:first-child, .v028 .cork-index > p { font: 800 .72rem/1.5 monospace; letter-spacing: .11em; }
+.v028 .cork-heading p:first-child, .v028 .cork-index > p { font: 800 .78rem/1.5 monospace; letter-spacing: .11em; }
 .v028 h1 { font: italic 800 clamp(1.95rem, 6.7vw, 4.3rem)/1.1 Georgia, serif; letter-spacing: -.055em; }
 .v028 .cork-collection { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr)); align-items: start; gap: 1.7rem 1.1rem; }
 .v028 .cork-print, .v028 .cork-index { position: relative; padding: .65rem; background: #fffbef; box-shadow: 2px 5px 9px #5a30298c; transform: rotate(-2deg); min-width: 0; }
@@ -11,18 +11,26 @@
 .v028 summary::-webkit-details-marker { display: none; }
 .v028 .cork-picture { display: block; overflow: hidden; background: #d0aa8a; }
 .v028 .cork-picture img { width: 100%; height: clamp(8.5rem, 22vw, 14rem); object-fit: cover; filter: sepia(.19); }
-.v028 .cork-caption { display: flex; justify-content: space-between; align-items: baseline; gap: .35rem; padding: .35rem .2rem .15rem; }
+.v028 .cork-print:nth-of-type(-n+2) .cork-picture img { object-position: center 15%; }
+.v028 .cork-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem; padding: .45rem .2rem .15rem; }
 .v028 .cork-caption strong, .v028 .cork-index h2 { font: italic bold 1.13rem/1.35 "Segoe Print", "Comic Sans MS", Georgia, cursive; }
-.v028 .cork-caption span { font-size: .72rem; color: #803326; white-space: nowrap; }
+.v028 .cork-caption span { padding: .3rem .45rem; border: 1px dashed #a5634c; background: #ffeed1; color: #743020; font: bold .83rem/1.25 monospace; white-space: nowrap; }
+.v028 summary:hover .cork-caption span { background: #f5d3a2; }
 .v028 .cork-print:not([open]) .cork-back-text, .v028 .cork-print[open] .cork-front-text, .v028 .cork-print[open] .cork-picture { display: none; }
 .v028 .cork-print[open] { transform: none; }
 .v028 .cork-note { border-top: 1px solid #b69f84; margin-top: .28rem; padding: .6rem .2rem .35rem; color: #5e362c; font: italic 1rem/1.5 "Segoe Print", Georgia, serif; }
-.v028 .cork-date { margin-bottom: .45rem; font: bold .74rem/1.35 monospace; color: #803326; }
+.v028 .cork-date { margin-bottom: .45rem; font: bold .8rem/1.35 monospace; color: #803326; }
 .v028 .cork-index { padding: .95rem .75rem; background: repeating-linear-gradient(#fff0ae 0 24px, #e3cc89 24px 25px); }
 .v028 .cork-index::before { content: ""; position: absolute; top: -8px; left: 50%; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ec9988, #a43b2e 48%, #612818); box-shadow: 1px 2px 3px #3d2012; }
 .v028 .cork-index ul { margin-top: .4rem; }
 .v028 .cork-index li + li { margin-top: .28rem; }
 .v028 a { color: #7a3124; text-decoration: underline; font-weight: bold; }
+@media (max-width: 560px) {
+  .v028 { padding-bottom: 134px; }
+  .v028 .cork-print:nth-of-type(-n+2) .cork-picture img { height: clamp(10rem, 55vw, 14rem); }
+  .v028 .cork-caption { min-height: 2.75rem; }
+  .v028 a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .v028 .cork-print[open] { animation: v028-turn .24s ease-out; }
 }

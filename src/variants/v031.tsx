@@ -106,6 +106,12 @@ export default function SubwayMap() {
         ))}
       </div>
 
+      <div className="v31-map-tools">
+        <p>↔ Swipe the map to see more stops</p>
+        <label>Jump to <select value={current} onChange={(event) => select(byKey.get(event.target.value)!)}>
+          {stations.map((item) => <option key={item.key} value={item.key}>{item.name}</option>)}
+        </select></label>
+      </div>
       <div className="v31-map" ref={map} role="region" aria-label="Transit map" tabIndex={0}>
         <svg viewBox="0 0 880 570">
           <path className="v31-water" d="M-400 455 L0 455 C120 430 150 560 330 570 L-400 570Z M760 0 C730 90 840 160 880 140 C960 100 1080 190 1280 150 L1280 0Z" />
@@ -129,7 +135,8 @@ export default function SubwayMap() {
               <g key={item.key} className="v31-station" role="button" tabIndex={0} aria-label={`${item.name} station`} aria-pressed={current === item.key}
                 onClick={() => select(item)}
                 onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(item); } }}>
-                <circle cx={item.x} cy={item.y} r={item.lines.length > 1 ? 14 : 10} />
+                <circle className="v31-hit" cx={item.x} cy={item.y} r="29" />
+                <circle className="v31-dot" cx={item.x} cy={item.y} r={item.lines.length > 1 ? 14 : 10} />
                 <text x={item.x + dx} y={item.y + dy} textAnchor={anchor}>{item.name}</text>
               </g>
             );

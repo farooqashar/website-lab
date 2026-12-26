@@ -17,13 +17,13 @@
 .v36-sweep { position: absolute; top: 6%; left: 10.72%; width: 78.57%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 290deg, #3df5c455 359deg, transparent 360deg); animation: v36-spin 6s linear infinite; }
 @keyframes v36-spin { to { transform: rotate(360deg); } }
 .v36-ring { fill: none; stroke: #3b7aa655; }
-.v36-sector { fill: #7ea3bd; font: 11px ui-monospace, monospace; text-anchor: middle; letter-spacing: .1em; }
+.v36-sector { fill: #adc9db; font: 700 15px ui-monospace, monospace; text-anchor: middle; letter-spacing: .08em; }
 .v36-blip { cursor: pointer; }
 .v36-hit { fill: transparent; }
 .v36-dot { fill: var(--teal); animation: v36-ping 6s linear infinite; }
 @keyframes v36-ping { 0% { filter: drop-shadow(0 0 9px #fff); opacity: 1; } 40%, 100% { opacity: .55; } }
 .v36-blip:hover .v36-dot, .v36-blip:focus-visible .v36-dot { fill: #fff; }
-.v36-lock { fill: none; stroke: #ffcf5a; stroke-width: 2; stroke-dasharray: 8 5; }
+.v36-lock { fill: none; stroke: #ffcf5a; stroke-width: 2; stroke-dasharray: 8 5; pointer-events: none; }
 .v36[data-paused="true"] .v36-sweep, .v36[data-paused="true"] .v36-dot { animation-play-state: paused; }
 .v36-readout { border: 1px solid var(--teal); background: #0a1d33cc; padding: 1rem; }
 .v36-readout p:first-child { font: .72rem ui-monospace, monospace; color: #ffcf5a; text-transform: uppercase; }
@@ -40,4 +40,13 @@
 .v36-channels h2 { font: .75rem ui-monospace, monospace; text-transform: uppercase; color: #7ea3bd; }
 .v36-channels ul { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .4rem; }
 @media (prefers-reduced-motion: reduce) { .v36-sweep { display: none; } .v36-dot { animation: none; } }
-@media (max-width: 800px) { .v36-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) {
+  .v36-layout { grid-template-columns: minmax(0, 1fr); }
+  .v36-scope > p { color: #adc9db; }
+  .v36-sector { font-size: 19px; letter-spacing: .045em; }
+  .v36-hit { r: 23px; }
+  .v36-dot { r: 8px; }
+  .v36-filters button, .v36-head a, .v36-list button, .v36-readout a, .v36-channels a { min-height: 2.75rem; }
+  .v36-head a, .v36-readout a, .v36-channels a { display: inline-flex; align-items: center; }
+  .v36-gauges dt { font-size: .75rem; color: #adc9db; }
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { education, experience, profile, recentProjects } from '../data/profile';
 import { activeAt, formatMonth, monthIndex, parseDateRange } from './data-systems';
@@ -64,8 +64,10 @@ export default function GanttTimeline() {
 
   function scrub(event: MouseEvent<HTMLDivElement>) {
     setPlaying(false);
-    const box = event.currentTarget.getBoundingClientRect();
-    setCursor(Math.min(NOW, from + Math.floor(((event.clientX - box.left) / box.width) * total)));
+    const lane = event.currentTarget;
+    const track = lane.querySelector('.v38-track')?.getBoundingClientRect();
+    const box = track?.width ? track : lane.getBoundingClientRect();
+    setCursor(Math.min(NOW, Math.max(from, from + Math.floor(((event.clientX - box.left) / box.width) * total))));
   }
 
   return (
@@ -111,17 +113,18 @@ export default function GanttTimeline() {
                       className={`v38-bar v38-${lane}`}
                       data-active={active.includes(span)}
                       data-approximate={span.approximate}
-                      style={{ left: `${percent(span.start)}%`, width: `${percent(span.end + 1) - percent(span.start)}%` }}
+                      style={{ '--v38-start': `${percent(span.start)}%`, '--v38-width': `${percent(span.end + 1) - percent(span.start)}%` } as CSSProperties}
                       title={span.detail}
                       aria-label={span.detail}
                       onClick={(event) => { event.stopPropagation(); setPlaying(false); setCursor(Math.max(span.start, from)); }}
                     >
-                      {span.label}
+                      <span>{span.label}</span>
+                      <span className="v38-track" aria-hidden="true" />
                     </button>
                   ))}
                 </div>
               ))}
-              <span className="v38-now" style={{ left: `${percent(position)}%` }} />
+              <span className="v38-now" style={{ '--v38-position': percent(position) / 100 } as CSSProperties} />
             </div>
           </div>
         ))}

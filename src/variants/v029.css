@@ -1,7 +1,7 @@
 .v029 { min-height: 100svh; padding: clamp(18px, 4vw, 48px) clamp(10px, 3vw, 36px) 116px; background: repeating-linear-gradient(90deg, #293c40 0 4px, #28393c 4px 7px); color: #3b3030; font: 1rem/1.45 Georgia, serif; }
 .v029 .album-header, .v029 .album-book { max-width: 1080px; margin-inline: auto; }
 .v029 .album-header { color: #faebce; border-bottom: 1px solid #afc2aa; padding: 0 .25rem .8rem; margin-bottom: .85rem; }
-.v029 .album-header p:first-child, .v029 .album-mail p:first-child { font: bold .74rem/1.4 monospace; letter-spacing: .14em; }
+.v029 .album-header p:first-child, .v029 .album-mail p:first-child { font: bold .8rem/1.4 monospace; letter-spacing: .12em; }
 .v029 h1 { font: italic bold clamp(2.5rem, 9vw, 6.25rem)/1 Georgia, serif; letter-spacing: -.065em; }
 .v029 .album-book { padding: clamp(8px, 3vw, 30px); border: 4px solid #abb08b; background: linear-gradient(90deg, #ead8b0 0%, #f6e9c9 44%, #d2b991 50%, #f8eac9 56%, #ead8b0 100%); box-shadow: 0 7px #132e2b, 0 14px 21px #101c22a6; }
 .v029 .album-spread, .v029 .album-mail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 3vw, 1.75rem); align-items: start; }
@@ -15,22 +15,29 @@
 .v029 .album-greeting { font: italic 1rem Georgia, serif; }
 .v029 .album-front strong { font: 900 clamp(1.85rem, 6vw, 3.9rem)/1 Georgia, serif; letter-spacing: -.05em; }
 .v029 .album-postage { position: absolute; top: .55rem; right: .6rem; transform: rotate(7deg); background: #ffe6b2; color: #783430; padding: .18rem .33rem; border: 2px dashed #a37e58; text-align: center; box-shadow: 0 0 0 2px #ffe6b2; }
-.v029 .album-postage b, .v029 .album-postage small { display: block; font: bold .68rem monospace; }
-.v029 .album-cancel { position: relative; display: inline-block; border: 2px solid #fff4d4; border-radius: 50%; transform: rotate(-9deg); margin: .52rem 0 0 .3rem; padding: .2rem .35rem; color: #fff4d4; font: bold .65rem monospace; }
+.v029 .album-postage b, .v029 .album-postage small { display: block; font: bold .8rem/1.2 monospace; }
+.v029 .album-cancel { position: relative; display: inline-block; border: 2px solid #fff4d4; border-radius: 50%; transform: rotate(-9deg); margin: .52rem 0 0 .3rem; padding: .2rem .35rem; color: #fff4d4; font: bold .8rem/1.2 monospace; }
 .v029 .album-cancel::after { content: ""; position: absolute; top: 4px; left: 100%; width: 2.15rem; height: 11px; background: repeating-linear-gradient(0deg, #fff4d4 0 1px, transparent 1px 4px); transform: skewY(-12deg); }
-.v029 .album-flip { display: flex; justify-content: space-between; padding: .25rem .1rem 0; gap: .35rem; color: #793c3a; font: bold .74rem/1.45 monospace; }
+.v029 .album-flip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 2.75rem; padding: .3rem .1rem 0; gap: .25rem .5rem; color: #793c3a; font: bold .85rem/1.35 monospace; }
+.v029 .album-open, .v029 .album-close { background: #f5e4bd; border-bottom: 1px solid #b88e63; padding: .25rem .38rem; }
+.v029 summary:hover :is(.album-open, .album-close) { background: #edd2a0; }
 .v029 .album-postcard:not([open]) .album-close, .v029 .album-postcard[open] .album-open, .v029 .album-postcard[open] .album-front { display: none; }
 .v029 .album-note { border-top: 1px dashed #b69f79; padding: .5rem .3rem; margin-top: .3rem; color: #244761; font: italic 1rem/1.45 Georgia, serif; }
 .v029 .album-note li + li, .v029 .album-note p { margin-top: .35rem; }
 .v029 .album-mail { margin-top: 1.4rem; padding-top: .8rem; border-top: 2px solid #9f896e; }
 .v029 .album-mail h2 { font: italic 800 2rem Georgia, serif; }
 .v029 .album-stamps { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
-.v029 .album-stamps a { display: grid; justify-items: start; font-size: .84rem; border: 2px dashed #926247; background: #ffedbb; color: #653127; padding: .26rem .4rem; }
+.v029 .album-stamps a { display: grid; justify-items: start; font-size: .9rem; border: 2px dashed #926247; background: #ffedbb; color: #653127; padding: .4rem .5rem; }
 .v029 .album-stamps span { font: bold 1.31rem Georgia, serif; }
 .v029 .album-address { display: grid; gap: .25rem; border: 4px dashed #8b584d; padding: .6rem; background: #fff5dd; }
 .v029 .album-address h3 { font: italic bold 1.35rem Georgia, serif; }
+.v029 .album-address a { display: flex; align-items: center; min-height: 2.75rem; width: fit-content; }
 .v029 a { text-decoration: underline; }
-@media (max-width: 630px) { .v029 .album-spread, .v029 .album-mail { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 630px) {
+  .v029 { padding-bottom: 134px; }
+  .v029 .album-spread, .v029 .album-mail { grid-template-columns: minmax(0, 1fr); }
+  .v029 .album-front { min-height: 10rem; padding-top: 1.65rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .v029 .album-postcard[open] { animation: v029-turn .24s ease-out; }
 }
