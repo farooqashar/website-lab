@@ -16,7 +16,7 @@
 .v050-root .v050-marquee p { font: 780 .73rem/1.35 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; }
 .v050-root .v050-marquee > span { font-size: clamp(.9rem, 3vw, 2rem); }
 .v050-root h1 { font: italic 700 clamp(2.2rem, 7vw, 6rem)/1.05 Georgia, serif; letter-spacing: -.08em; }
-.v050-root .v050-console { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(.55rem, 2vw, 1.3rem); margin-top: .65rem; }
+.v050-root .v050-console { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "selector" "deck" "queue"; gap: clamp(.55rem, 2vw, 1.3rem); margin-top: .65rem; }
 .v050-root .v050-deck, .v050-root .v050-selector, .v050-root .v050-queue { min-width: 0; border: 2px solid #092f33; background: #133f41; padding: clamp(.45rem, 2vw, 1rem); border-radius: .65rem; }
 .v050-root .v050-deck { grid-area: deck; }
 .v050-root .v050-selector { grid-area: selector; }
@@ -68,13 +68,12 @@
 .v050-root .v050-queue li button { border: 1px solid #c5e4d6; min-width: 2rem; min-height: 2rem; border-radius: .2rem; }
 .v050-root .v050-queue li button:hover:not(:disabled) { background: #224f4e; }
 @media (min-width: 681px) {
-  .v050-root .v050-console { grid-template-areas: "deck selector" "deck queue"; grid-template-rows: auto 1fr; column-gap: .65rem; row-gap: 0; }
+  .v050-root .v050-console { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "deck selector" "deck queue"; grid-template-rows: auto 1fr; column-gap: .65rem; row-gap: 0; }
   .v050-root .v050-selector { border-bottom: 0; border-radius: .65rem .65rem 0 0; }
   .v050-root .v050-queue { border-top: 0; border-radius: 0 0 .65rem .65rem; }
   .v050-root .v050-queue h2 { border-top: 1px solid #83aca4; padding-top: .6rem; }
 }
-@media (max-width: 680px) {
-  .v050-root .v050-console { grid-template-columns: minmax(0, 1fr); grid-template-areas: "selector" "deck" "queue"; }
+@media (width < 681px) {
   .v050-root .v050-header { padding-block: .7rem; }
   .v050-root .v050-grid button { min-height: 44px; }
   .v050-root .v050-deck { display: flex; flex-direction: column; }
