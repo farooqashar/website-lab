@@ -1,0 +1,41 @@
+.v32 { --ink: #3d2c1c; --red: #9b2c1f; min-height: 100dvh; padding: clamp(.75rem, 3vw, 2.5rem) clamp(.75rem, 3vw, 2.5rem) 9rem; background: #eadcb9 radial-gradient(circle at 50% 30%, #f5ecd2, #d8c193); color: var(--ink); font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color-scheme: light; }
+.v32 > * { max-width: 82rem; margin-inline: auto; }
+.v32-title { text-align: center; border: 3px double var(--ink); padding: 1rem; }
+.v32-title p { font-style: italic; }
+.v32-title h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); letter-spacing: .12em; text-transform: uppercase; line-height: 1.1; }
+.v32-title nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; margin-top: .7rem; }
+.v32 a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.v32-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 1rem; margin-top: 1rem; }
+.v32-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .5rem; }
+.v32 button { border: 1px solid var(--ink); padding: .25rem .65rem; cursor: pointer; }
+.v32 button[aria-pressed="true"] { background: var(--ink); color: #f5ecd2; }
+.v32-toolbar output { margin-left: auto; font-size: .85rem; font-style: italic; }
+.v32-map { overflow-x: auto; border: 6px double var(--ink); background: #c6d5c8; }
+.v32-map svg { display: block; width: 100%; min-width: 34rem; }
+.v32-map line { stroke: #3d2c1c30; }
+.v32-map text { font-size: 12px; fill: #3d2c1c99; }
+.v32-land { fill: #efe0b4; stroke: #6d5230; stroke-width: 1.5; stroke-linejoin: round; }
+.v32-contour { fill: none; stroke: #6d523040; stroke-width: 14; stroke-linejoin: round; }
+.v32-route { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 9 7; animation: v32-march 1.6s linear infinite; }
+@keyframes v32-march { to { stroke-dashoffset: -32; } }
+.v32-marker { cursor: pointer; }
+.v32-marker circle { fill: #f8f0d8; stroke: var(--red); stroke-width: 2.5; }
+.v32-map .v32-marker text { fill: var(--red); font-weight: 700; font-size: 15px; text-anchor: middle; }
+.v32-marker[aria-pressed="true"] circle, .v32-marker:hover circle { fill: var(--red); }
+.v32-map .v32-marker[aria-pressed="true"] text, .v32-map .v32-marker:hover text { fill: #fff; }
+.v32-legend { font-size: .8rem; font-style: italic; margin-top: .4rem; }
+.v32-card { align-self: start; padding: 1.2rem; background: #f8f0d8; border: 1px solid var(--ink); box-shadow: 6px 6px 0 #3d2c1c33; }
+.v32-chapter { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--red); }
+.v32-card h2 { font-size: 1.8rem; line-height: 1.15; }
+.v32-coords { font-style: italic; border-bottom: 1px solid var(--ink); padding-bottom: .5rem; }
+.v32-card ul { list-style: "✦  "; padding-left: 1.1rem; margin: .7rem 0; }
+.v32-card li { margin-bottom: .35rem; }
+.v32-card > div { display: flex; justify-content: space-between; margin-top: 1rem; }
+.v32-index { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; margin-top: 2rem; border-top: 3px double var(--ink); padding-top: 1.2rem; }
+.v32-index h2 { font-size: 1.3rem; font-variant: small-caps; margin-bottom: .5rem; }
+.v32-index ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: .8rem; }
+.v32-index ol button { border: 0; padding: .1rem .3rem; text-align: left; }
+.v32-index ul li { border-bottom: 1px dotted var(--ink); padding: .35rem 0; }
+.v32-index ul span { font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { .v32-route { animation: none; } }
+@media (max-width: 800px) { .v32-layout, .v32-index { grid-template-columns: minmax(0, 1fr); } .v32-toolbar output { display: none; } .v32-map text { font-size: 22px; } .v32-marker circle { r: 22px; } .v32-map .v32-marker text { font-size: 24px; } }

@@ -1,0 +1,50 @@
+.v38 { min-height: 100dvh; padding: clamp(.75rem, 3vw, 2.5rem) clamp(.75rem, 3vw, 2.5rem) 9rem; background: #2b1d3f; color: #fbf4ff; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color-scheme: dark; }
+.v38 > * { max-width: 80rem; margin-inline: auto; }
+.v38-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+.v38-head p:first-child { color: #ffb35c; font-size: .8rem; font-weight: 700; }
+.v38-head h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.1; }
+.v38-head nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+.v38-head a { background: #ffffff18; border-radius: 99px; padding: .35rem .85rem; font-weight: 650; font-size: .85rem; }
+.v38-head a:first-child { background: #ffb35c; color: #2b1d3f; }
+.v38-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1.5rem; margin-top: 1.5rem; }
+.v38-controls > div { display: flex; flex-wrap: wrap; background: #ffffff12; border-radius: .5rem; padding: .2rem; }
+.v38-controls button { border-radius: .35rem; padding: .3rem .7rem; font-size: .85rem; cursor: pointer; }
+.v38-controls button[aria-pressed="true"] { background: #fbf4ff; color: #2b1d3f; font-weight: 700; }
+.v38-controls label { flex: 1 1 15rem; font-size: .85rem; }
+.v38-controls input { width: 100%; accent-color: #ffb35c; }
+.v38-controls .v38-play { background: #ff5c8a; color: #2b1d3f; font-weight: 800; }
+.v38-chart { margin-top: 1rem; background: #fbf4ff; color: #2b1d3f; border-radius: 1rem; padding: .8rem; }
+.v38-chart > p { font-size: .72rem; margin-top: .5rem; opacity: .7; }
+.v38-ruler, .v38-lane { display: grid; grid-template-columns: 6rem minmax(0, 1fr); }
+.v38-ruler > div { position: relative; height: 1.4rem; }
+.v38-ruler i { position: absolute; font-style: normal; font-size: .7rem; border-left: 2px solid #2b1d3f55; padding-left: 2px; }
+.v38-lane { border-top: 1px solid #2b1d3f22; }
+.v38-lane h2 { align-self: center; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.v38-lane > div { position: relative; padding: .3rem 0; cursor: crosshair; }
+.v38-row { position: relative; height: 2.3rem; }
+.v38-bar { position: absolute; top: .2rem; bottom: .2rem; overflow: hidden; white-space: nowrap; text-align: left; font-size: .75rem; font-weight: 700; border-radius: .4rem; padding-left: .3rem; min-width: 6px; cursor: pointer; opacity: .55; transition: opacity .2s; }
+.v38-bar:hover, .v38-bar[data-active="true"] { opacity: 1; box-shadow: 0 2px 8px #2b1d3f55; }
+.v38 .v38-School { background-color: #8fd3ff; color: #06263a; }
+.v38 .v38-Work { background-color: #ffb35c; color: #3a1d00; }
+.v38 .v38-Research { background-color: #c6a4ff; color: #220a4a; }
+.v38 .v38-Places { background-color: #8ee6b0; color: #06311a; }
+.v38-bar[data-approximate="true"] { background-image: repeating-linear-gradient(45deg, #ffffff70 0 5px, transparent 5px 10px); }
+.v38-now { position: absolute; top: 0; bottom: 0; width: 2px; background: #e5205f; pointer-events: none; }
+.v38-active { margin-top: 1.2rem; }
+.v38-active h2, .v38-backlog h2 { font-size: 1.15rem; font-weight: 800; }
+.v38-active ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .6rem; margin-top: .6rem; }
+.v38-active li { border-radius: .6rem; padding: .7rem .9rem; font-size: .88rem; }
+.v38-active small { display: block; font-weight: 800; text-transform: uppercase; font-size: .68rem; }
+.v38-backlog { margin-top: 1.8rem; }
+.v38-backlog h2 span { font-size: .75rem; font-weight: 400; opacity: .7; }
+.v38-backlog ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: .6rem; margin-top: .6rem; }
+.v38-backlog li { border: 1px solid #ffffff30; border-radius: .6rem; padding: .7rem .9rem; }
+.v38-backlog a { color: #ffb35c; font-weight: 800; }
+.v38-backlog p { font-size: .8rem; opacity: .8; }
+@media (max-width: 650px) {
+  .v38-ruler, .v38-lane { grid-template-columns: minmax(0, 1fr); }
+  .v38-ruler > span { display: none; }
+  .v38-lane h2 { padding-top: .3rem; }
+  .v38-ruler i[data-odd="true"] { display: none; }
+  .v38-bar { font-size: .62rem; padding-left: .15rem; }
+}
