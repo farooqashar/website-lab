@@ -1,0 +1,238 @@
+.v90-botanical {
+  --v90-paper: #f6f1e4;
+  --v90-card: #fbf8ef;
+  --v90-ink: #2d2b26;
+  --v90-muted: #5f594d;
+  --v90-sage: #466448;
+  --v90-sepia: #78593c;
+  --v90-rose: #a24838;
+  --v90-rule: #cfc5b0;
+  min-height: 100dvh;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 2rem) 6rem;
+  background: #e9e2d2;
+  color: var(--v90-ink);
+  font-family: 'Georgia', 'Iowan Old Style', serif;
+}
+
+.v90-folio {
+  max-width: 74rem;
+  margin: 0 auto;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      rgba(120, 89, 60, 0.06) 31px 32px
+    ),
+    var(--v90-paper);
+  border: 1.5px solid var(--v90-sepia);
+  box-shadow: 0 18px 40px rgba(45, 43, 38, 0.14);
+}
+
+.v90-specimen-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1.35rem;
+  border-bottom: 1.5px solid var(--v90-sepia);
+  background: #efe7d5;
+  font: 700 0.7rem/1 ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  color: var(--v90-sepia);
+}
+
+.v90-header {
+  padding: clamp(1.3rem, 3vw, 2.25rem);
+  border-bottom: 1.5px solid var(--v90-sepia);
+}
+
+.v90-cover-grid {
+  display: grid;
+  grid-template-columns: 1.45fr minmax(15rem, 19rem);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.v90-latin {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--v90-sage);
+}
+
+.v90-cover-copy h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.v90-subtitle { font-family: system-ui, sans-serif; font-size: 0.96rem; font-weight: 600; color: var(--v90-sepia); }
+.v90-intro { margin-top: 0.75rem; font-size: 0.96rem; line-height: 1.65; color: var(--v90-muted); max-width: 60ch; }
+
+.v90-links-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.15rem; }
+
+.v90-tag-btn {
+  padding: 0.48rem 0.85rem;
+  border: 1.5px solid var(--v90-sepia);
+  background: var(--v90-card);
+  color: var(--v90-ink);
+  font: 700 0.78rem/1 system-ui, sans-serif;
+  text-decoration: none;
+}
+.v90-tag-btn:hover { background: var(--v90-sepia); color: #fff; }
+.v90-tag-sage { background: var(--v90-sage); border-color: var(--v90-sage); color: #fff; }
+.v90-tag-sage:hover { background: #344d36; }
+
+.v90-sketch-box {
+  padding: 0.85rem;
+  border: 1.5px solid var(--v90-rule);
+  background: var(--v90-card);
+}
+
+.v90-svg-plant { width: 100%; height: auto; display: block; }
+
+.v90-sketch-box figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  font-style: italic;
+  color: var(--v90-sepia);
+  text-align: center;
+}
+
+.v90-plate-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--v90-rule);
+}
+
+.v90-plate-tabs button {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--v90-sepia);
+  background: var(--v90-card);
+  color: var(--v90-ink);
+  font: 600 0.78rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.v90-plate-tabs button.is-active {
+  background: var(--v90-sage);
+  border-color: var(--v90-sage);
+  color: #fff;
+}
+
+.v90-plates { display: grid; }
+
+.v90-plate {
+  padding: clamp(1.25rem, 3vw, 2.1rem);
+  border-bottom: 1.5px dashed var(--v90-rule);
+}
+
+.v90-plate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.v90-plate-no {
+  font: 700 0.7rem/1 ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  color: var(--v90-rose);
+  text-transform: uppercase;
+}
+
+.v90-plate-head h2 { font-size: clamp(1.35rem, 2.5vw, 1.9rem); font-weight: 700; }
+
+.v90-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.v90-stack { display: grid; gap: 0.9rem; }
+
+.v90-specimen {
+  padding: 1.05rem;
+  background: var(--v90-card);
+  border: 1px solid var(--v90-rule);
+  border-left: 3px solid var(--v90-sage);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.v90-spec-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: 700 0.7rem/1 ui-monospace, monospace;
+  color: var(--v90-sepia);
+}
+
+.v90-specimen h3 { font-size: 1.05rem; font-weight: 700; }
+.v90-specimen h3 a { color: var(--v90-sage); text-decoration: underline; text-underline-offset: 3px; }
+.v90-specimen h3 a:hover { color: var(--v90-rose); }
+.v90-specimen p { font-family: system-ui, sans-serif; font-size: 0.85rem; line-height: 1.5; color: var(--v90-muted); }
+.v90-specimen ul { padding-left: 1.05rem; list-style: disc; display: grid; gap: 0.3rem; font-family: system-ui, sans-serif; font-size: 0.83rem; line-height: 1.45; color: var(--v90-muted); }
+
+.v90-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.25rem; }
+.v90-tags span {
+  font: 600 0.7rem/1.2 system-ui, sans-serif;
+  padding: 0.16rem 0.45rem;
+  border: 1px solid var(--v90-rule);
+  background: #f2ebdc;
+  color: var(--v90-ink);
+}
+
+.v90-edu-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.8rem;
+}
+.v90-edu-card { padding: 0.85rem; border: 1px solid var(--v90-rule); background: #f2ebdc; }
+.v90-edu-card span { font: 700 0.7rem/1 ui-monospace, monospace; color: var(--v90-rose); }
+.v90-edu-card strong { display: block; margin: 0.2rem 0; font-size: 0.92rem; }
+.v90-edu-card p { font-family: system-ui, sans-serif; font-size: 0.8rem; color: var(--v90-muted); }
+
+.v90-now-panel {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1.15rem;
+  padding: 1.1rem;
+  margin-bottom: 1.15rem;
+  background: var(--v90-card);
+  border: 1px solid var(--v90-rule);
+}
+.v90-now-panel img {
+  width: 7.5rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--v90-sepia);
+}
+.v90-now-panel ul { margin-top: 0.5rem; display: grid; gap: 0.4rem; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.5; }
+.v90-now-panel a { color: var(--v90-sage); font-weight: 700; text-decoration: underline; }
+.v90-coursework { margin-top: 0.75rem; font-family: system-ui, sans-serif; font-size: 0.83rem; color: var(--v90-muted); line-height: 1.45; }
+
+.v90-footer {
+  padding: 1.35rem clamp(1.25rem, 3vw, 2.1rem);
+  background: #efe7d5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.v90-footer p { font-size: 0.9rem; color: var(--v90-muted); max-width: 44ch; margin-top: 0.2rem; }
+.v90-footer .v90-links-row { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .v90-cover-grid,
+  .v90-now-panel {
+    grid-template-columns: 1fr;
+  }
+}
