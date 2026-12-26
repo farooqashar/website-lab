@@ -28,7 +28,7 @@
 .v066-report a { color: #19476e; text-decoration: underline; text-underline-offset: .16em; }
 .v066-report .report-filter { padding-top: .65rem; border-top: 1px solid var(--rule); }
 .v066-report .report-filter button { padding: .38rem .65rem; border: 1px solid #607d91; background: var(--paper); cursor: pointer; font-size: .85rem; }
-.v066-report .report-filter button:hover { background: #e1e9ea; }
+.v066-report .report-filter button:not([aria-pressed="true"]):hover { background: #e1e9ea; }
 .v066-report .report-filter [aria-pressed="true"] { background: var(--ink); color: white; }
 .v066-report .report-section { margin-top: 1.35rem; }
 .v066-report h2 { font: 700 clamp(1.5rem, 4vw, 2.5rem)/1.1 Georgia, serif; border-bottom: 2px solid var(--ink); padding-bottom: .3rem; margin-bottom: .7rem; }

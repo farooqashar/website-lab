@@ -19,7 +19,7 @@
 .v067-library a { color: var(--red); text-decoration: underline; text-underline-offset: .16em; }
 .v067-library .library-tabs { display: flex; flex-wrap: wrap; gap: .3rem; }
 .v067-library .library-tabs button { padding: .35rem .62rem; font-weight: 700; background: #f3dcaa; border: 1px solid #8d6a49; border-bottom: 0; border-radius: .43rem .43rem 0 0; cursor: pointer; }
-.v067-library .library-tabs button:hover { background: #f9e6b5; }
+.v067-library .library-tabs button:not([aria-selected="true"]):hover { background: #f9e6b5; }
 .v067-library .library-tabs [aria-selected="true"] { color: #fff4db; background: var(--red); }
 .v067-library [role="tabpanel"] { background: var(--paper); border: 1px solid #ac8056; border-top: .22rem solid var(--red); padding: clamp(.7rem, 3vw, 1.45rem); }
 .v067-library h2 { font: 700 clamp(1.5rem, 4vw, 2.35rem)/1.15 Georgia, serif; margin-bottom: .45rem; }
