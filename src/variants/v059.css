@@ -1,0 +1,31 @@
+.v059 {
+  min-height: 100dvh;
+  padding: 0 clamp(1.3rem, 8vw, 8rem) 8rem;
+  background: #faf8f5;
+  color: #1e1c1a;
+  font: 1.1rem/1.8 Georgia, "Times New Roman", serif;
+}
+.v059 .v059-page { max-width: 68rem; margin-inline: auto; }
+.v059 header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid #d4ccc1; }
+.v059 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; font-size: .95rem; }
+.v059 .v059-label, .v059 figcaption { color: #695a4e; font: 600 .7rem/1.6 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.v059 a { color: #44382d; text-decoration: underline; text-decoration-color: #9a8674; text-underline-offset: .24em; }
+.v059 a:hover { color: #1e1c1a; text-decoration-color: currentColor; }
+.v059 .v059-opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, .54fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; padding: clamp(3rem, 10vw, 9rem) 0; }
+.v059 h1 { margin: .24em 0 .22em; font-size: clamp(3.25rem, 9vw, 8.1rem); line-height: .91; letter-spacing: -.071em; text-wrap: balance; }
+.v059 .v059-subtitle { color: #695a4e; font-size: clamp(1.1rem, 2.5vw, 1.45rem); font-style: italic; }
+.v059 figure { width: 100%; max-width: 21rem; justify-self: end; }
+.v059 img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 36%; filter: saturate(.73); }
+.v059 figcaption { margin-top: .6rem; }
+.v059 .v059-prose, .v059 .v059-work, .v059 footer { max-width: 42rem; margin-inline: auto; }
+.v059 .v059-prose { font-size: clamp(1.07rem, 2.3vw, 1.37rem); }
+.v059 .v059-prose p + p { margin-top: 1.25em; }
+.v059 .v059-work, .v059 footer { margin-top: clamp(3rem, 8vw, 6rem); padding-top: 1.75rem; border-top: 1px solid #d4ccc1; }
+.v059 h2 { margin: .25em 0 .55em; font-size: clamp(2rem, 5vw, 3.65rem); line-height: 1.08; letter-spacing: -.05em; }
+.v059 li + li { margin-top: 1.05rem; }
+.v059 li a { font-weight: bold; }
+.v059 footer nav { margin-top: .55rem; }
+@media (max-width: 42rem) {
+  .v059 .v059-opening { grid-template-columns: minmax(0, 1fr); }
+  .v059 figure { max-width: 17rem; justify-self: start; }
+}
