@@ -91,12 +91,25 @@ export default function SplitScreenNarrative() {
     function queueUpdate() {
       frame ??= window.requestAnimationFrame(updateChapter);
     }
+    function syncChapterFromHash() {
+      const hash = window.location.hash.slice(1);
+      const index = chapters.findIndex(({ id }) => `v060-${id}` === hash);
+      if (index === -1) return;
+      setActive(index);
+      document.getElementById(hash)?.scrollIntoView();
+    }
     window.addEventListener('scroll', queueUpdate, { passive: true });
     window.addEventListener('resize', queueUpdate);
-    queueUpdate();
+    window.addEventListener('hashchange', syncChapterFromHash);
+    const initialFrame = window.requestAnimationFrame(() => {
+      syncChapterFromHash();
+      queueUpdate();
+    });
     return () => {
       window.removeEventListener('scroll', queueUpdate);
       window.removeEventListener('resize', queueUpdate);
+      window.removeEventListener('hashchange', syncChapterFromHash);
+      window.cancelAnimationFrame(initialFrame);
       if (frame !== undefined) window.cancelAnimationFrame(frame);
     };
   }, []);
