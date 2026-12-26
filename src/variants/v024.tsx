@@ -32,22 +32,29 @@ export default function PocketCartridge() {
   const [cursor, setCursor] = useState(0);
   const [page, setPage] = useState<CartridgePage | null>(null);
   const screenTitle = useRef<HTMLHeadingElement>(null);
+  const menuButtons = useRef<(HTMLButtonElement | null)[]>([]);
+  const pageContent = useRef<HTMLDivElement>(null);
   const email = profile.contactLinks[0];
   const project = recentProjects[0];
 
-  function move(direction: -1 | 1) {
+  function move(direction: -1 | 1, fromKeyboard = false) {
     const next = moveCursor(cursor, direction);
     setCursor(next);
-    if (page) setPage(cartridgeMenu[next]);
+    if (page) {
+      if (pageContent.current?.contains(document.activeElement)) focusScreen();
+      setPage(cartridgeMenu[next]);
+    } else if (fromKeyboard) {
+      menuButtons.current[next]?.focus();
+    }
   }
 
   function controlKeys(event: KeyboardEvent<HTMLElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     switch (event.key) {
       case 'ArrowUp':
-      case 'ArrowLeft': event.preventDefault(); move(-1); break;
+      case 'ArrowLeft': event.preventDefault(); move(-1, true); break;
       case 'ArrowDown':
-      case 'ArrowRight': event.preventDefault(); move(1); break;
+      case 'ArrowRight': event.preventDefault(); move(1, true); break;
       case 'a':
       case 'A': setPage(cartridgeMenu[cursor]); focusScreen(); break;
       case 'b':
@@ -70,9 +77,17 @@ export default function PocketCartridge() {
           <section className="dmg-lcd" aria-labelledby="v024-lcd-title">
             <p className="dmg-lcd-brand">AF CARTRIDGE / 024</p>
             <h1 id="v024-lcd-title" aria-live="polite" ref={screenTitle} tabIndex={-1}>{page ?? 'Pocket Portfolio'}</h1>
-            {page ? <div className="dmg-page"><CartridgePageView page={page} /></div> : (
+            {page ? <div className="dmg-page" ref={pageContent}><CartridgePageView page={page} /></div> : (
               <ul className="dmg-menu">{cartridgeMenu.map((label, index) => (
-                <li key={label}><button type="button" data-cursor={cursor === index} onClick={() => { setCursor(index); setPage(label); focusScreen(); }}><span aria-hidden="true">{cursor === index ? '▶' : '·'}</span>{label}</button></li>
+                <li key={label}>
+                  <button
+                    type="button"
+                    ref={(button) => { menuButtons.current[index] = button; }}
+                    data-cursor={cursor === index}
+                    onFocus={() => setCursor(index)}
+                    onClick={() => { setCursor(index); setPage(label); focusScreen(); }}
+                  ><span aria-hidden="true">{cursor === index ? '▶' : '·'}</span>{label}</button>
+                </li>
               ))}</ul>
             )}
           </section>
