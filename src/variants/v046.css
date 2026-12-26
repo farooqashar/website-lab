@@ -1,0 +1,37 @@
+.v046-root {
+  --mint: #68ffcf; --flare: #ff5284; --night: #18102a;
+  min-height: 100svh; padding: 0 clamp(.65rem, 5vw, 4rem) 5.5rem; color: #fff0fb;
+  background: radial-gradient(ellipse at 50% 25%, #4c245e, transparent 50%), repeating-linear-gradient(120deg, #160f24 0 3px, #130c21 3px 6px);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.v046-root .v046-shell { max-width: 62rem; margin: auto; }
+.v046-root .v046-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem; padding: 1rem 0; font: 750 .72rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .11em; }
+.v046-root nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.v046-root a { color: var(--mint); text-decoration: underline; text-underline-offset: .25em; }
+.v046-root .v046-cabinet { padding: clamp(.55rem, 3vw, 1.6rem); border: 3px solid #faaaef; border-radius: 1.25rem; background: linear-gradient(157deg, #462461, #1c122a 68%); box-shadow: 0 0 1.3rem #ef4eb270, inset 0 0 0 4px #95579967; }
+.v046-root .v046-backglass { padding: clamp(.9rem, 4vw, 2rem) .3rem; text-align: center; border: 2px solid #ffb0d9; border-radius: .7rem; background: repeating-conic-gradient(from -10deg at 50% 100%, #ba3068 0 10deg, #7e275e 10deg 20deg); text-shadow: .13rem .16rem #411642; }
+.v046-root .v046-backglass p { font: 800 .77rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .14em; }
+.v046-root h1 { margin: .04em 0 .1em; font-size: clamp(3.1rem, 11vw, 8rem); line-height: .92; letter-spacing: -.105em; font-weight: 950; font-style: italic; }
+.v046-root h1 span { color: var(--mint); }
+.v046-root .v046-display { display: grid; grid-template-columns: minmax(0, 2.4fr) 1fr; margin: .8rem 0; text-align: center; border: 1px solid #b276a9; padding: .55rem; border-radius: .3rem; background: #10091a; }
+.v046-root .v046-display div + div { border-left: 1px solid #784c79; }
+.v046-root .v046-display span, .v046-root .v046-status { color: #ffd0e8; font: 750 .73rem/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; }
+.v046-root .v046-display strong { display: block; color: #ff8bb2; font: 800 clamp(1.55rem, 6vw, 4rem)/1.12 ui-monospace, monospace; text-shadow: 0 0 .5rem #ff548a; }
+.v046-root .v046-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.3rem), 1fr)); gap: .4rem; }
+.v046-root button { cursor: pointer; }
+.v046-root .v046-lanes button { position: relative; display: grid; justify-items: center; gap: .12rem; padding: .45rem .15rem; border: 1px solid #aa80c5; border-radius: 1.4rem 1.4rem .25rem .25rem; background: #261635; }
+.v046-root .v046-lanes button[aria-pressed="true"] { color: #10281f; background: var(--mint); border-color: var(--mint); box-shadow: 0 0 .8rem #68ffcf88; }
+.v046-root .v046-lanes button:hover:not([aria-pressed="true"]) { border-color: var(--mint); }
+.v046-root .v046-lanes kbd { position: absolute; top: .5rem; left: .5rem; font-size: .65rem; }
+.v046-root .v046-lanes span { font-size: 1.5rem; line-height: 1.05; }
+.v046-root .v046-lanes strong { font-size: .85rem; }
+.v046-root .v046-lanes small { font: .64rem/1.4 ui-monospace, monospace; }
+.v046-root .v046-flippers { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; margin: .7rem 0 .4rem; }
+.v046-root .v046-flippers button { border-radius: 100vw; border: 1px solid #c894c8; padding: .4rem .6rem; font-size: .78rem; font-weight: 800; }
+.v046-root .v046-flippers button:hover { color: var(--mint); border-color: var(--mint); }
+.v046-root .v046-instructions { color: #dec8ea; font-size: .79rem; }
+.v046-root .v046-status { margin-top: .5rem; }
+.v046-root .v046-panel { margin-top: .65rem; padding: .75rem 1rem; border: 1px solid #b276a9; border-radius: .4rem; background: #170f24; }
+.v046-root .v046-panel[data-lit="true"] { border-color: var(--mint); box-shadow: inset 0 0 1rem #68ffcf22; }
+.v046-root h2 { font-size: 1.45rem; line-height: 1.14; font-weight: 850; margin-bottom: .25rem; }
+.v046-root .v046-panel ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .35rem 1rem; }
