@@ -32,6 +32,9 @@ test('variants 51–60 render the profile and direct goal links through the regi
         assert.ok(html.includes('aria-pressed="true"'));
         assert.ok(html.includes('<h2>Thinker</h2>'));
         assert.ok(!html.includes('<h2>Developer</h2>'));
+        const numberedLabels = [...html.matchAll(/aria-label="(\d{2}) [^"]+" aria-pressed="(?:true|false)">(\d{2})<\/button>/g)];
+        assert.deepEqual(numberedLabels.map(([, , visible]) => visible), ['01', '02', '03', '04', '05', '06', '07']);
+        for (const [, spoken, visible] of numberedLabels) assert.equal(spoken, visible);
       }
       if (id === 52 || id === 58) {
         for (const project of [...recentProjects, ...earlierProjects]) {

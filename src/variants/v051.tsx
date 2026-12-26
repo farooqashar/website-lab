@@ -50,11 +50,14 @@ export default function KineticTypePoster() {
         <div className="v051-controls">
           <button type="button" onClick={() => step(-1)}>← Previous</button>
           <div role="group" aria-label="Choose an identity">
-            {chapters.map(({ word: label }, index) => (
-              <button type="button" key={label} aria-label={label} aria-pressed={active === index} onClick={() => setActive(index)}>
-                {String(index + 1).padStart(2, '0')}
-              </button>
-            ))}
+            {chapters.map(({ word: label }, index) => {
+              const number = String(index + 1).padStart(2, '0');
+              return (
+                <button type="button" key={label} aria-label={`${number} ${label}`} aria-pressed={active === index} onClick={() => setActive(index)}>
+                  {number}
+                </button>
+              );
+            })}
           </div>
           <button type="button" onClick={() => step(1)}>Next frame →</button>
         </div>
