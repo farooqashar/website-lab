@@ -65,4 +65,8 @@
   .xprof73 .timeline { border-inline: 0; }
   .xprof73 .rail { display: none; }
   .xprof73 .top-mark { display: inline; }
+  .xprof73 .facts, .xprof73 .byline span, .xprof73 .pinned { color: #b8bdc4; font-size: .81rem; }
+  .xprof73 .actions { margin-top: .2rem; font-size: .81rem; }
+  .xprof73 .actions button { min-width: 2.75rem; min-height: 2.75rem; padding-inline: .55rem; }
+  .xprof73 .tabs { border-top: 1px solid #22262a; }
 }

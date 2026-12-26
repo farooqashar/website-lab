@@ -28,11 +28,18 @@
 .swipe80 .caption p { margin: .25rem 0; font-size: .85rem; }
 .swipe80 .caption nav { margin-top: .4rem; }
 .swipe80 .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; margin-top: .55rem; }
-.swipe80 .actions button { min-height: 2.45rem; padding: .22rem; border: 1px solid #e9b4c1; border-radius: 1.4rem; background: #fff6f7; font-size: clamp(.72rem, 2.7vw, .84rem); font-weight: 750; cursor: pointer; }
+.swipe80 .actions button { min-height: 2.75rem; padding: .22rem; border: 1px solid #e9b4c1; border-radius: 1.4rem; background: #fff6f7; font-size: clamp(.72rem, 2.7vw, .84rem); font-weight: 750; cursor: pointer; }
 .swipe80 .actions button:not([aria-disabled="true"]):hover { border-color: #ac4770; }
 .swipe80 .actions button[aria-disabled="true"] { color: #805369; cursor: default; }
 .swipe80 .actions .pass { color: #9b1445; }
 .swipe80 .actions .save { background: #9b1445; border-color: #9b1445; color: white; }
 .swipe80 .hint { text-align: center; margin-top: .45rem; color: #704656; font-size: .72rem; }
+.swipe80 .deck-footer { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-top: .65rem; border-top: 1px solid #e9b4c1; color: #704656; font-size: .8rem; }
+.swipe80 .deck-footer button { flex: none; min-height: 2.75rem; padding-inline: .5rem; color: #9b1445; font-weight: 750; text-decoration: underline; cursor: pointer; }
+@media (min-width: 720px) {
+  .swipe80 .wrap { max-width: 38rem; margin-block: clamp(1.3rem, 6vh, 3rem) 0; padding: 1.35rem 2rem 1.15rem; border: 1px solid #fff9; border-radius: 2rem; background: #fff6f760; box-shadow: 0 1rem 3rem #ad48621c; }
+  .swipe80 .deck { max-width: 29rem; margin-top: 1.05rem; }
+}
+@media (max-width: 719px) { .swipe80 { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); } }
 .swipe80 .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { .swipe80 .card { transition: none; } }

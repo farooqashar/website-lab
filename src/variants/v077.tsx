@@ -8,14 +8,17 @@ const films = [
   ...earlierProjects.map((project) => ({ ...project, era: 'Archive' as const, glyph: project.title[0], color: '#354453' })),
 ];
 const eras = ['All', 'Recent', 'Archive'] as const;
+const previewSize = 8;
 const tags = [...new Set(films.flatMap((film) => [...film.tags]))].sort();
 type Film = typeof films[number];
 
 export default function Filmography() {
   const [era, setEra] = useState<typeof eras[number]>('All');
   const [tag, setTag] = useState('');
+  const [expanded, setExpanded] = useState(false);
   const [film, setFilm] = useState<Film>();
   const dialog = useRef<HTMLDialogElement>(null);
+  const filmsHeading = useRef<HTMLHeadingElement>(null);
   const visible = films.filter((item) => (era === 'All' || item.era === era) && (!tag || item.tags.some((value) => value === tag)));
 
   function openNotes(item: Film) {
@@ -33,11 +36,11 @@ export default function Filmography() {
           <nav aria-label="Profile links"><GoalLink variantId={77} goal="resume" label="Résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink><GoalLink variantId={77} goal="contact" label="Email" href={profile.contactLinks[0].href}>Email ↗</GoalLink></nav>
         </div>
         <section id="films77">
-          <div className="section-head"><h2>Films</h2><p aria-live="polite">{visible.length} of {films.length} projects</p></div>
-          <div className="filters"><div role="group" aria-label="Project era">{eras.map((item) => <button key={item} type="button" aria-pressed={era === item} onClick={() => setEra(item)}>{item}</button>)}</div><label>Tag <select value={tag} onChange={(event) => setTag(event.target.value)}><option value="">All tags</option>{tags.map((item) => <option key={item}>{item}</option>)}</select></label></div>
+          <div className="section-head"><h2 ref={filmsHeading} tabIndex={-1}>Films</h2><p aria-live="polite">{visible.length} of {films.length} projects</p></div>
+          <div className="filters"><div role="group" aria-label="Project era">{eras.map((item) => <button key={item} type="button" aria-pressed={era === item} onClick={() => { setEra(item); setExpanded(false); }}>{item}</button>)}</div><label>Tag <select value={tag} onChange={(event) => { setTag(event.target.value); setExpanded(false); }}><option value="">All tags</option>{tags.map((item) => <option key={item}>{item}</option>)}</select></label></div>
           {!visible.length && <p className="empty">No projects in this cut. Try another era or tag.</p>}
-          <div className="posters">{visible.map((item, index) => (
-            <article key={item.title}>
+          <div className="posters" id="v077-posters" data-expanded={expanded}>{visible.map((item, index) => (
+            <article key={item.title} data-extra={index >= previewSize}>
               <button className="poster" type="button" aria-label={`Production notes: ${item.title}`} onClick={() => openNotes(item)} style={{ backgroundColor: item.color }}>
                 {item.imageUrl ? <img loading="lazy" src={item.imageUrl} alt={item.imageAlt} /> : <span className="glyph" aria-hidden="true">{item.glyph}</span>}
                 <span className="poster-copy"><small>{item.era} / {String(index + 1).padStart(2, '0')}</small><strong>{item.title}</strong><span>{item.tags.slice(0, 2).join(' · ')}</span></span>
@@ -45,6 +48,10 @@ export default function Filmography() {
               <GoalLink variantId={77} goal="project" label={item.title} href={item.href}>{item.linkLabel} ↗</GoalLink>
             </article>
           ))}</div>
+          {visible.length > previewSize && <button className="catalog-toggle" type="button" aria-expanded={expanded} aria-controls="v077-posters" onClick={() => {
+            if (expanded) filmsHeading.current?.focus();
+            setExpanded(!expanded);
+          }}>{expanded ? 'Show fewer projects' : `Show ${visible.length - previewSize} more projects`}</button>}
         </section>
         <section id="diary77">
           <div className="section-head"><h2>Diary</h2><p>Career &amp; life chapters</p></div>

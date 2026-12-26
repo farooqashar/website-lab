@@ -40,7 +40,13 @@
 .v070-blueprint summary { width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; margin: .65rem 0; }
 .v070-blueprint .blueprint-footer { display: flex; justify-content: flex-end; border-top: 1px solid var(--ink); margin-top: 1.35rem; padding-top: .55rem; }
 .v070-blueprint .blueprint-titleblock { border: 3px double var(--ink); background: #0a315b; padding: .45rem .65rem; font: 750 .78rem/1.4 ui-monospace, monospace; text-transform: uppercase; }
+.v070-blueprint .blueprint-index { display: none; }
 @media (max-width: 33rem) {
   .v070-blueprint .blueprint-header { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .v070-blueprint .blueprint-diagram { justify-self: start; max-width: 12rem; }
+  .v070-blueprint .blueprint-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .v070-blueprint .blueprint-filter button { min-height: 2.75rem; }
+  .v070-blueprint .blueprint-index { display: flex; flex-wrap: wrap; gap: 0 .75rem; margin-top: .45rem; border-block: 1px dashed var(--guide); }
+  .v070-blueprint .blueprint-index a { display: flex; align-items: center; min-height: 2.75rem; font: 700 .78rem ui-monospace, monospace; }
+  .v070-blueprint .blueprint-layer { scroll-margin-top: .85rem; }
 }

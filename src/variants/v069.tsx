@@ -67,6 +67,9 @@ export default function ExtremeCouponer() {
         <div className="coupon-layout">
           <section aria-labelledby="coupon-offers">
             <h2 id="coupon-offers">This week’s circular</h2>
+            <a className="coupon-basket-shortcut" href="#v069-clippings">
+              <span>Your clippings ({selected.length})</span><span aria-hidden="true">↓</span>
+            </a>
             <ul className="coupon-grid">
               {coupons.map(({ id, title, headline, kind, detail, offer }) => {
                 const active = clipped.includes(id);
@@ -85,7 +88,7 @@ export default function ExtremeCouponer() {
               })}
             </ul>
           </section>
-          <aside className="coupon-basket" aria-labelledby="coupon-basket-heading">
+          <aside className="coupon-basket" id="v069-clippings" aria-labelledby="coupon-basket-heading" tabIndex={-1}>
             <h2 id="coupon-basket-heading">Your clippings</h2>
             <p role="status">{selected.length} {selected.length === 1 ? 'coupon' : 'coupons'} clipped</p>
             {selected.length ? (

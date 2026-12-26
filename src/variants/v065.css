@@ -71,12 +71,8 @@
 .v065-vinyl .vinyl-footer { border-top: 1px solid #91677c; margin-top: .75rem; padding: .75rem 0 0; }
 @media (max-width: 54rem) {
   .v065-vinyl .vinyl-gatefold { grid-template-columns: minmax(0, 1fr); }
-  .v065-vinyl .vinyl-cover { min-height: 21rem; border-right: 0; border-bottom: .35rem solid #46213c; }
-  .v065-vinyl .vinyl-disc { top: auto; bottom: -42%; right: -5%; width: min(53%, 21rem); }
-  .v065-vinyl .vinyl-cover-copy { max-width: 93%; }
-}
-@media (max-width: 32rem) {
-  .v065-vinyl .vinyl-cover { min-height: 19rem; }
-  .v065-vinyl .vinyl-disc { bottom: -14%; right: -10%; }
-  .v065-vinyl .vinyl-cover-copy { max-width: 74%; }
+  .v065-vinyl .vinyl-cover { display: grid; min-height: auto; padding-bottom: 0; border-right: 0; border-bottom: .35rem solid #46213c; }
+  .v065-vinyl .vinyl-disc { position: relative; inset: auto; justify-self: end; width: clamp(8rem, 38vw, 14rem); margin: .85rem -.75rem calc(-1 * clamp(3rem, 12vw, 4.5rem)) 0; }
+  .v065-vinyl .vinyl-tabs { border-block-width: 2px; }
+  .v065-vinyl .vinyl-tabs button { min-height: 2.75rem; }
 }

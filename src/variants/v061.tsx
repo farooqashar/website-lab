@@ -30,6 +30,15 @@ export default function PassportPortfolio() {
             <h1>Passport</h1>
             <p>{profile.name} · Edition 01</p>
           </header>
+          <section className="passport-ticket passport-index">
+            <p>BOARDING PASS · 061–A</p>
+            <h2>Choose a chapter</h2>
+            <div className="passport-pages" role="group" aria-label="Passport pages">
+              {pages.map(({ code, title }, index) => (
+                <button key={code} type="button" aria-pressed={page === index} onClick={() => turnPage(index)}><strong>{code}</strong> {title}</button>
+              ))}
+            </div>
+          </section>
           <section className="passport-page" aria-labelledby="v061-page">
             <header className="passport-page-heading">
               <h2 id="v061-page" ref={heading} tabIndex={-1} aria-live="polite">{pages[page].title}</h2>
@@ -80,15 +89,6 @@ export default function PassportPortfolio() {
           </section>
         </article>
         <aside className="passport-tickets" aria-label="Boarding passes">
-          <section className="passport-ticket">
-            <p>BOARDING PASS · 061–A</p>
-            <h2>Choose a chapter</h2>
-            <div className="passport-pages" role="group" aria-label="Passport pages">
-              {pages.map(({ code, title }, index) => (
-                <button key={code} type="button" aria-pressed={page === index} onClick={() => turnPage(index)}><strong>{code}</strong> {title}</button>
-              ))}
-            </div>
-          </section>
           <section className="passport-ticket">
             <p>BOARDING PASS · 061–B</p>
             <h2>Open projects</h2>

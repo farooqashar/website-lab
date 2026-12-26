@@ -43,3 +43,11 @@
 .v066-report .report-experiments li, .v066-report .report-methods > div { border: 1px solid var(--rule); padding: .65rem; background: var(--paper); }
 .v066-report summary { cursor: pointer; color: var(--red); font-weight: 750; }
 .v066-report .report-footer h3 { margin-top: .65rem; }
+@media (max-width: 40rem) {
+  .v066-report .report-filter button { min-height: 2.75rem; }
+  .v066-report .report-table { table-layout: fixed; }
+  .v066-report .report-table thead th:first-child { width: 36%; }
+  .v066-report .report-table :is(th, td) { padding: .5rem; }
+  .v066-report .report-table tbody th { background: #edf0e9; }
+  .v066-report .report-table + .report-table thead th:first-child { width: 67%; }
+}

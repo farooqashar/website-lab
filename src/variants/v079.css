@@ -46,8 +46,12 @@
 .gh79 .timeline li { position: relative; padding: .2rem 0 .7rem .75rem; font-size: .82rem; }
 .gh79 .timeline li::before { content: ""; position: absolute; left: -.31rem; top: .45rem; width: .5rem; aspect-ratio: 1; border-radius: 50%; background: #2da44e; }
 @media (max-width: 675px) {
+  .gh79 { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+  .gh79 .tabs button { min-height: 2.75rem; }
   .gh79 .layout { grid-template-columns: minmax(0, 1fr); }
   .gh79 .sidebar img { float: left; width: 3.8rem; margin-right: .55rem; }
   .gh79 .sidebar ul { clear: left; }
+  .gh79 .graph-scroll { overflow-x: auto; padding: .2rem; }
+  .gh79 .graph-scroll :is(.graph, .years) { min-width: 16rem; }
 }
 @media (max-width: 420px) { .gh79 .repos { grid-template-columns: minmax(0, 1fr); } }

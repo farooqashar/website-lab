@@ -58,6 +58,9 @@ function Vote({ initial, label }: { initial: number; label: string }) {
 }
 
 export default function RedditAMA() {
+  const [sort, setSort] = useState('top');
+  const threads = sort === 'topic' ? [...questions].sort((a, b) => a.question.localeCompare(b.question)) : questions;
+
   return (
     <main className="ama74">
       <header className="topbar"><span className="alien" aria-hidden="true">●‿●</span><strong>reddit</strong><span className="top-separator" aria-hidden="true">/</span><span>r/IAmA</span><small>PERSONAL WEBSITE EDITION</small></header>
@@ -78,8 +81,8 @@ export default function RedditAMA() {
             </div>
           </article>
           <section className="comments" aria-labelledby="ama74-questions">
-            <header><h2 id="ama74-questions">{questions.length} questions</h2><span>Sort by: Top</span></header>
-            {questions.map(({ user, question, answer, followUp, reply, votes }) => (
+            <header><h2 id="ama74-questions">{questions.length} questions</h2><label>Sort by <select value={sort} onChange={(event) => setSort(event.target.value)}><option value="top">Top</option><option value="topic">Topic A–Z</option></select></label></header>
+            {threads.map(({ user, question, answer, followUp, reply, votes }) => (
               <article className="comment" key={user}>
                 <Vote initial={votes} label={question} />
                 <details className="question">
