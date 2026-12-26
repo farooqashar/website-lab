@@ -23,10 +23,13 @@ const OVERLAYS: readonly { id: Overlay; label: string; freq: string }[] = [
 
 function matchesOverlay(text: string, overlay: Overlay): boolean {
   if (overlay === 'all') return true;
-  const low = text.toLowerCase();
-  if (overlay === 'ai') return /ai|agent|claude|llm|rag|mcp|nlp|lstm|cnn|model|bot|radar/.test(low);
-  if (overlay === 'infra') return /aws|cloudflare|docker|vercel|infra|backend|node|python|cli|api|queue|dns/.test(low);
-  return /travel|country|countries|lirr|commute|trip|karachi|long island|cape town|mit|new york/.test(low);
+  if (overlay === 'ai') {
+    return /\b(ai|santai|agent|agents|agentic|claude|llm|rag|mcp|nlp|lstm|cnn|model|models|bot|radar|machine learning)\b/i.test(text);
+  }
+  if (overlay === 'infra') {
+    return /\b(aws|cloudflare|docker|vercel|infra|infrastructure|backend|node\.js|python|cli|api|apis|queue|dns|devops)\b/i.test(text);
+  }
+  return /\b(travel|country|countries|lirr|commute|trip|trips|karachi|long island|cape town|mit|new york)\b/i.test(text);
 }
 
 export default function CyberpunkNeonHud() {
