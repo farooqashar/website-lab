@@ -1,0 +1,36 @@
+.v057 {
+  min-height: 100dvh;
+  padding: 0 clamp(1rem, 5vw, 4rem) 8rem;
+  background: #f5f5f7;
+  color: #24242a;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.v057 .v057-header, .v057 .v057-grid { max-width: 76rem; margin-inline: auto; }
+.v057 .v057-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; padding: 1.45rem 0; font-weight: 750; }
+.v057 .v057-header span { color: #7355b1; margin-inline: .24rem; }
+.v057 nav, .v057 .v057-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.v057 .v057-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: .75rem; }
+.v057 .v057-tile { min-width: 0; border: 1px solid #e6e4ea; border-radius: 1.45rem; padding: clamp(1rem, 2.5vw, 2rem); background: #fff; }
+.v057 .v057-wide { grid-column: span 2; }
+.v057 .v057-intro { background: #ece8fa; border-color: #e4ddf6; }
+.v057 .v057-feature { background: #e9f0fc; border-color: #dee8f8; }
+.v057 .v057-photo { grid-row: span 2; position: relative; min-height: 16rem; padding: 0; overflow: hidden; background: #d7d1ce; }
+.v057 .v057-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 38%; }
+.v057 .v057-photo figcaption { position: absolute; inset: auto .6rem .6rem; padding: .35rem .5rem; background: #fff; border-radius: .6rem; font-size: .75rem; text-align: center; }
+.v057 .v057-photo span { color: #7355b1; }
+.v057 .v057-label { color: #525261; font: 750 .68rem/1.45 system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+.v057 .v057-label span { display: inline-block; width: .55rem; height: .55rem; margin-right: .25rem; background: var(--v057-accent, #7355b1); border-radius: 50%; }
+.v057 h1, .v057 h2 { margin: .28em 0 .22em; font-weight: 800; letter-spacing: -.07em; line-height: 1; }
+.v057 h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+.v057 h2 { font-size: clamp(1.55rem, 3vw, 2.9rem); }
+.v057 .v057-stat h2 { color: #503782; font-size: clamp(2.75rem, 5vw, 4.6rem); font-variant-numeric: tabular-nums; }
+.v057 .v057-glyph { float: right; display: grid; width: clamp(2.25rem, 7vw, 5rem); aspect-ratio: 1; margin-left: .55rem; place-items: center; border-radius: 23%; color: #fff; background: var(--v057-accent); font-size: clamp(1.1rem, 4vw, 2.75rem); font-weight: 850; }
+.v057 a { color: #243f85; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+.v057 .v057-feature > a { display: inline-block; margin-top: .7rem; }
+.v057 details { margin-top: .75rem; font-size: .9rem; }
+.v057 summary { cursor: pointer; font-weight: 750; }
+.v057 details p { margin-top: .4rem; }
+@media (max-width: 52rem) {
+  .v057 .v057-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v057 .v057-photo { grid-row: span 2; min-height: 13rem; }
+}

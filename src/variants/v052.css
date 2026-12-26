@@ -1,0 +1,23 @@
+.v052 {
+  min-height: 100dvh;
+  padding: 8px 8px 7rem;
+  color: #000;
+  background: #fff;
+  font: 1rem/normal "Times New Roman", Georgia, serif;
+}
+.v052 a { color: #0000ee; text-decoration: underline; }
+.v052 a:visited { color: #551a8b; }
+.v052 h1 { margin-block: .67em; font-size: 2em; font-weight: bold; }
+.v052 h2 { margin-block: .83em; font-size: 1.5em; font-weight: bold; }
+.v052 h3 { margin-block: 1em; font-size: 1.17em; font-weight: bold; }
+.v052 p, .v052 dl, .v052 ol, .v052 ul { margin-block: 1em; }
+.v052 ol { list-style: decimal; }
+.v052 ul { list-style: disc; }
+.v052 ol, .v052 ul, .v052 dd { padding-inline-start: 2.5rem; }
+.v052 dt { font-weight: bold; }
+.v052 hr { margin-block: .5em; border: 1px inset; }
+.v052 nav { display: flex; flex-wrap: wrap; gap: .25em 1em; }
+.v052 details { margin-block: .45em; }
+.v052 summary { cursor: pointer; }
+.v052 table { border-collapse: separate; border-spacing: 2px; border: 1px outset gray; }
+.v052 td, .v052 th { border: 1px inset gray; padding: 2px 4px; text-align: start; }
