@@ -62,7 +62,7 @@ export default function DemoDayDeck() {
         </nav>
       </header>
       <h1 className="v093-sr">{profile.name} — Demo Day deck</h1>
-      <section className="v093-slide" data-slide={slide} aria-label={slides[slide]} aria-live={playing ? 'off' : 'polite'}>
+      <section className="v093-slide" data-slide={slide} aria-label={slides[slide]} aria-live={playing ? 'off' : 'polite'} onFocus={() => setPlaying(false)}>
         <div className="v093-index"><span>0{slide + 1} / 0{slides.length}</span><span>{slides[slide]}</span></div>
         <div className="v093-content">
           {slide === 0 && <>
