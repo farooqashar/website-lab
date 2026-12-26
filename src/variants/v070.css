@@ -1,0 +1,46 @@
+.v070-blueprint {
+  --paper: #0c3b6e;
+  --ink: #f2f7ff;
+  --guide: #b8d8ff;
+  min-height: 100vh;
+  padding: clamp(.65rem, 4vw, 3rem) clamp(.55rem, 4vw, 2.6rem) 7rem;
+  background: #08274a;
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+.v070-blueprint .blueprint-sheet {
+  max-width: 75rem;
+  margin: auto;
+  border: 3px double var(--guide);
+  padding: clamp(.75rem, 4vw, 2.6rem);
+  background: linear-gradient(#c7e4ff17 1px, transparent 1px) 0 0 / 2rem 2rem, linear-gradient(90deg, #c7e4ff17 1px, transparent 1px) 0 0 / 2rem 2rem, linear-gradient(#b9dfff0b 1px, transparent 1px) 0 0 / .5rem .5rem, linear-gradient(90deg, #b9dfff0b 1px, transparent 1px) 0 0 / .5rem .5rem, var(--paper);
+  box-shadow: .35rem .6rem 1.7rem #020f2480;
+}
+.v070-blueprint .blueprint-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); align-items: center; gap: 1rem; border-bottom: 1px solid var(--ink); padding-bottom: .8rem; }
+.v070-blueprint .blueprint-label { color: var(--guide); font: 700 .75rem/1.45 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.v070-blueprint h1 { margin: .28rem 0 .6rem; font: 760 clamp(2.55rem, 8vw, 6.8rem)/.85 system-ui, sans-serif; letter-spacing: -.075em; }
+.v070-blueprint .blueprint-diagram { width: 100%; max-width: 20rem; justify-self: end; font-family: ui-monospace, monospace; }
+.v070-blueprint .blueprint-links, .v070-blueprint .blueprint-filter { display: flex; flex-wrap: wrap; gap: .4rem .75rem; margin: .7rem 0; }
+.v070-blueprint .blueprint-links { padding-bottom: .7rem; border-bottom: 1px solid var(--guide); }
+.v070-blueprint a { color: var(--ink); text-decoration: underline; text-underline-offset: .15em; }
+.v070-blueprint .blueprint-filter button { border: 1px solid var(--guide); padding: .36rem .62rem; background: var(--paper); font: 700 .81rem/1.35 ui-monospace, monospace; cursor: pointer; }
+.v070-blueprint .blueprint-filter button:hover { background: #255484; }
+.v070-blueprint .blueprint-filter [aria-pressed="true"] { color: #0a315a; background: var(--ink); }
+.v070-blueprint .blueprint-layer { margin-top: 1.1rem; }
+.v070-blueprint h2 { display: flex; align-items: center; gap: .55rem; border-bottom: 1px solid var(--ink); padding-bottom: .36rem; margin-bottom: .6rem; font: 770 clamp(1.45rem, 4vw, 2.75rem)/1.15 system-ui, sans-serif; letter-spacing: -.035em; }
+.v070-blueprint h2 span { border: 1px solid var(--guide); min-width: 1.85rem; border-radius: 50%; text-align: center; padding: .38rem; font: 750 .87rem/1 ui-monospace, monospace; }
+.v070-blueprint .blueprint-foundation, .v070-blueprint .blueprint-works { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .6rem; }
+.v070-blueprint .blueprint-foundation > div, .v070-blueprint .blueprint-works > li { padding: .65rem; background: #0a315bdf; border: 1px solid var(--guide); }
+.v070-blueprint h3, .v070-blueprint dt { font-weight: 750; }
+.v070-blueprint .blueprint-foundation dt { margin-top: .45rem; }
+.v070-blueprint :is(.blueprint-tags, .blueprint-note, small) { color: var(--guide); font-size: .86rem; }
+.v070-blueprint .blueprint-note { margin-bottom: .6rem; }
+.v070-blueprint .blueprint-connections { border-top: 1px dashed var(--guide); margin-top: .42rem; padding-top: .25rem; font: .8rem/1.4 ui-monospace, monospace; }
+.v070-blueprint .blueprint-connections > div { display: flex; flex-wrap: wrap; column-gap: .45rem; }
+.v070-blueprint summary { width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; margin: .65rem 0; }
+.v070-blueprint .blueprint-footer { display: flex; justify-content: flex-end; border-top: 1px solid var(--ink); margin-top: 1.35rem; padding-top: .55rem; }
+.v070-blueprint .blueprint-titleblock { border: 3px double var(--ink); background: #0a315b; padding: .45rem .65rem; font: 750 .78rem/1.4 ui-monospace, monospace; text-transform: uppercase; }
+@media (max-width: 33rem) {
+  .v070-blueprint .blueprint-header { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .v070-blueprint .blueprint-diagram { justify-self: start; max-width: 12rem; }
+}

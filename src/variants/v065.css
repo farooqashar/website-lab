@@ -1,0 +1,82 @@
+.v065-vinyl {
+  --plum: #5b294f;
+  --ink: #2b2037;
+  --paper: #fbebd9;
+  min-height: 100vh;
+  padding: clamp(.7rem, 4vw, 3.4rem) clamp(.65rem, 4vw, 3rem) 7rem;
+  background: #221829;
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+.v065-vinyl .vinyl-gatefold { max-width: 79rem; margin: auto; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); box-shadow: 0 1rem 2.5rem #120d17a0; }
+.v065-vinyl .vinyl-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 39rem;
+  padding: clamp(1.15rem, 4vw, 3rem);
+  color: #23132a;
+  background: repeating-linear-gradient(113deg, #561c650d 0 1px, transparent 1px 5px), linear-gradient(142deg, #e4a7ca, #db785a 61%, #b84b44);
+  border-right: .35rem solid #46213c;
+}
+.v065-vinyl .vinyl-cover-copy { position: relative; z-index: 1; }
+.v065-vinyl .vinyl-caption { font: 750 .72rem/1.45 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.v065-vinyl .vinyl-cover h1 { font: 900 clamp(3.3rem, 9vw, 8.65rem)/.81 Georgia, serif; letter-spacing: -.085em; margin: .7rem 0 1rem; }
+.v065-vinyl .vinyl-artist { font-size: 1.35rem; font-weight: 800; }
+.v065-vinyl .vinyl-disc {
+  position: absolute;
+  right: -14%;
+  top: clamp(18rem, 30vw, 22rem);
+  width: min(82%, 27rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(132deg, transparent 20%, #ffffff31 48%, transparent 61%), repeating-radial-gradient(circle, #2d2333 0 2px, #19131f 2px 4px);
+  box-shadow: -.4rem .5rem 1rem #2c142e80;
+}
+.v065-vinyl .vinyl-disc > div {
+  display: grid;
+  place-content: center;
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #502746;
+  background: radial-gradient(circle, #1d1424 0 4%, transparent 4.5%), #f0b1c7;
+  text-align: center;
+  font: 900 clamp(.85rem, 3vw, 1.7rem)/1.4 Georgia, serif;
+}
+.v065-vinyl .vinyl-booklet { background: var(--paper); padding: clamp(.8rem, 3vw, 2rem); }
+.v065-vinyl a { color: var(--plum); text-decoration: underline; text-underline-offset: .18em; }
+.v065-vinyl .vinyl-access { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding-bottom: .8rem; font-size: .88rem; }
+.v065-vinyl .vinyl-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #91677c; margin-bottom: 1.35rem; }
+.v065-vinyl .vinyl-tabs button { padding: .5rem .38rem; text-align: left; cursor: pointer; min-width: 0; }
+.v065-vinyl .vinyl-tabs button:hover { background: #efd7d5; }
+.v065-vinyl .vinyl-tabs button[aria-selected="true"] { background: var(--plum); color: #fff3e8; }
+.v065-vinyl .vinyl-tabs strong { display: block; font: 700 clamp(.92rem, 2vw, 1.2rem)/1.15 Georgia, serif; }
+.v065-vinyl .vinyl-tabs span { display: block; font-size: .73rem; margin-top: .25rem; }
+.v065-vinyl .vinyl-panel > .vinyl-caption { color: var(--plum); }
+.v065-vinyl h2 { font: 800 clamp(2rem, 4vw, 3.4rem)/1 Georgia, serif; letter-spacing: -.045em; margin: .25rem 0 .9rem; }
+.v065-vinyl .vinyl-tracks { counter-reset: track; }
+.v065-vinyl .vinyl-tracks li { position: relative; border-top: 1px solid #b3939b; padding: .52rem 0 .52rem 2.2rem; counter-increment: track; }
+.v065-vinyl .vinyl-tracks li::before { content: counter(track, decimal-leading-zero); position: absolute; left: 0; top: .7rem; color: var(--plum); font: 700 .85rem ui-monospace, monospace; }
+.v065-vinyl h3 { font: 700 1.15rem/1.25 Georgia, serif; margin-bottom: .2rem; }
+.v065-vinyl .vinyl-credit { color: var(--plum); font-size: .84rem; margin-block: .15rem; }
+.v065-vinyl .vinyl-bonus, .v065-vinyl .vinyl-notes section { border-top: 1px solid #b3939b; padding: .55rem 0; }
+.v065-vinyl summary { font-weight: 750; color: var(--plum); cursor: pointer; }
+.v065-vinyl .vinyl-bonus summary { margin-bottom: .65rem; }
+.v065-vinyl .vinyl-notes dt { font-weight: 750; }
+.v065-vinyl .vinyl-notes dd { margin-bottom: .35rem; }
+.v065-vinyl .vinyl-notes details ul { list-style: disc; padding-left: 1rem; }
+.v065-vinyl .vinyl-footer { border-top: 1px solid #91677c; margin-top: .75rem; padding: .75rem 0 0; }
+@media (max-width: 54rem) {
+  .v065-vinyl .vinyl-gatefold { grid-template-columns: minmax(0, 1fr); }
+  .v065-vinyl .vinyl-cover { min-height: 21rem; border-right: 0; border-bottom: .35rem solid #46213c; }
+  .v065-vinyl .vinyl-disc { top: auto; bottom: -42%; right: -5%; width: min(53%, 21rem); }
+  .v065-vinyl .vinyl-cover-copy { max-width: 93%; }
+}
+@media (max-width: 32rem) {
+  .v065-vinyl .vinyl-cover { min-height: 19rem; }
+  .v065-vinyl .vinyl-disc { bottom: -14%; right: -10%; }
+  .v065-vinyl .vinyl-cover-copy { max-width: 74%; }
+}

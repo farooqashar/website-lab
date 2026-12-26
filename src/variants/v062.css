@@ -1,0 +1,37 @@
+.v062-menu {
+  --wine: #732d39;
+  --rule: #b8906b;
+  min-height: 100vh;
+  padding: clamp(.8rem, 4vw, 3rem) clamp(.65rem, 4vw, 3rem) 7rem;
+  background: repeating-linear-gradient(110deg, #ffffff07 0 1px, transparent 1px 4px), #531e2a;
+  color: #33231e;
+  font: 1rem/1.5 Georgia, serif;
+}
+.v062-menu .menu-paper { max-width: 70rem; margin: auto; padding: clamp(.8rem, 4vw, 3rem); background: radial-gradient(ellipse at top, #fff9e9, #f5e8ce); border: .35rem double var(--rule); box-shadow: 0 .5rem 2rem #240c15a0; }
+.v062-menu .menu-cover { text-align: center; padding: .75rem 0 1.4rem; border-bottom: 3px double var(--rule); }
+.v062-menu .menu-caption { color: var(--wine); font: 700 .72rem/1.4 system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.v062-menu .menu-crest { display: block; color: var(--wine); font-size: 2.5rem; line-height: 1.2; margin-top: .65rem; }
+.v062-menu h1 { color: var(--wine); font: italic 400 clamp(3rem, 9vw, 6.4rem)/1.06 Georgia, serif; letter-spacing: -.07em; }
+.v062-menu .menu-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.3rem; margin-top: .85rem; font-size: .94rem; }
+.v062-menu a { color: var(--wine); text-decoration: underline; text-underline-offset: .2em; }
+.v062-menu .menu-courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1rem, 4vw, 3rem); }
+.v062-menu .menu-course { padding: 1.35rem .2rem .45rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.v062-menu .menu-course:nth-child(-n + 2) { border-top: 0; }
+.v062-menu h2 { font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.13; margin: .25rem 0 .75rem; letter-spacing: -.035em; }
+.v062-menu .menu-note { margin-top: .8rem; font-style: italic; }
+.v062-menu .menu-dishes { display: grid; gap: .67rem; }
+.v062-menu .menu-dishes h3, .v062-menu .menu-dishes dt { font-size: 1.1rem; font-weight: bold; }
+.v062-menu .menu-dishes p, .v062-menu .menu-dishes dd { font-style: italic; color: #654a3e; }
+.v062-menu .menu-pairing { display: inline-flex; flex-wrap: wrap; gap: .15rem; border: 1px solid var(--rule); margin-bottom: .85rem; padding: .18rem; }
+.v062-menu .menu-pairing button { color: var(--wine); padding: .38rem .65rem; font: 700 .78rem system-ui, sans-serif; cursor: pointer; }
+.v062-menu .menu-pairing button[aria-pressed="true"] { color: #fff8e9; background: var(--wine); }
+.v062-menu .menu-pairing button[aria-pressed="false"]:hover { background: #ead4b9; }
+.v062-menu details { margin-top: .8rem; }
+.v062-menu summary { color: var(--wine); cursor: pointer; font-weight: bold; }
+.v062-menu details > ul { margin-top: .65rem; }
+.v062-menu .menu-check { margin-top: 1.8rem; padding-top: 1.5rem; border-top: 3px double var(--rule); text-align: center; }
+.v062-menu .menu-signature { color: var(--wine); font: italic 1.35rem Georgia, serif; }
+@media (max-width: 44rem) {
+  .v062-menu .menu-courses { grid-template-columns: minmax(0, 1fr); }
+  .v062-menu .menu-course:nth-child(2) { border-top: 1px solid var(--rule); }
+}

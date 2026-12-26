@@ -1,0 +1,37 @@
+.v063-cafe {
+  min-height: 100vh;
+  padding: clamp(.65rem, 4vw, 3.5rem) clamp(.55rem, 4vw, 2.5rem) 7rem;
+  background: repeating-linear-gradient(0deg, #08090730 0 1px, transparent 1px 6px), #201d18;
+  color: #f5edd4;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.v063-cafe .cafe-frame {
+  max-width: 69rem;
+  margin: auto;
+  padding: clamp(.85rem, 4vw, 3rem);
+  border: clamp(.45rem, 1.8vw, 1rem) ridge #926842;
+  background: radial-gradient(ellipse at 16% 19%, #fff4cf13, transparent 45%), repeating-linear-gradient(-18deg, transparent 0 3px, #ecf7d707 3px 4px), #20352c;
+  box-shadow: 0 .35rem 2rem #0b0b09a0, inset 0 0 2.1rem #07150d9e;
+}
+.v063-cafe .cafe-sign { text-align: center; }
+.v063-cafe .cafe-cup { display: block; color: #f9b6a1; font-size: 2.4rem; line-height: 1; }
+.v063-cafe .cafe-small { color: #f7bdab; font: 750 .72rem/1.35 system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+.v063-cafe .cafe-sign h1 { margin: .55rem 0 .8rem; font: italic 700 clamp(2.75rem, 9vw, 6.9rem)/.87 Georgia, serif; letter-spacing: -.065em; text-shadow: 2px 2px #0d251b, 3px 3px #e8d3aa70; }
+.v063-cafe .cafe-sign em { color: #ffdaa0; }
+.v063-cafe .cafe-order { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem 1.1rem; padding: .7rem .45rem; margin: 1.4rem 0; border-block: 3px double #dfd7b481; }
+.v063-cafe a { color: #ffdc9c; text-decoration: underline; text-underline-offset: .17em; }
+.v063-cafe .cafe-board h2 { margin: .55rem 0; font: italic 700 clamp(1.85rem, 6vw, 3.25rem)/1.1 Georgia, serif; }
+.v063-cafe .cafe-filter { display: flex; flex-wrap: wrap; gap: .45rem; }
+.v063-cafe .cafe-filter button { border: 1px dashed #eee2b9a0; padding: .45rem .65rem; border-radius: .25rem .1rem; cursor: pointer; }
+.v063-cafe .cafe-filter button:hover { border-style: solid; }
+.v063-cafe .cafe-filter button[aria-pressed="true"] { background: #ffdc9c; border-color: #ffdc9c; color: #24332a; font-weight: 700; }
+.v063-cafe .cafe-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1rem, 4vw, 2.6rem); }
+.v063-cafe .cafe-items > * { border-top: 1px dashed #eee2b969; padding: .85rem 0; }
+.v063-cafe .cafe-items h3, .v063-cafe .cafe-items dt { color: #ffdc9c; font: italic 700 1.35rem/1.2 Georgia, serif; margin: .15rem 0 .25rem; }
+.v063-cafe .cafe-loyalty { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: .8rem 1.15rem; margin-top: 1.1rem; background: #f3d192; border: 3px double #8c6442; color: #352417; box-shadow: 0 .15rem .3rem #0c1912; }
+.v063-cafe .cafe-loyalty .cafe-small, .v063-cafe .cafe-loyalty a, .v063-cafe .cafe-punches { color: #784238; }
+.v063-cafe .cafe-loyalty h2 { font: italic 700 1.5rem Georgia, serif; }
+.v063-cafe .cafe-links { display: flex; flex-wrap: wrap; gap: .45rem .9rem; }
+@media (max-width: 40rem) {
+  .v063-cafe .cafe-items { grid-template-columns: minmax(0, 1fr); }
+}
