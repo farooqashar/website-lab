@@ -1,0 +1,46 @@
+.v048-root {
+  --ink: #232c23; --green: #2c5b38; --page: #fffcef;
+  min-height: 100svh; padding: clamp(.55rem, 4vw, 2.4rem) clamp(.65rem, 5vw, 4rem) 5.5rem;
+  background: repeating-linear-gradient(0deg, #e5e2cf 0 2px, #e2deca 2px 3px); color: var(--ink); font: 1rem/1.5 Georgia, serif;
+}
+.v048-root .v048-paper { max-width: 67rem; margin: auto; padding: 0 clamp(.75rem, 4vw, 2.7rem) clamp(1rem, 4vw, 2.7rem); background: var(--page); border: 1px solid #b9b9a5; box-shadow: .35rem .45rem 0 #bebca5; }
+.v048-root .v048-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .45rem; border-bottom: 1px solid var(--ink); padding: .75rem 0; font: 760 .73rem/1.45 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .09em; }
+.v048-root nav { display: flex; flex-wrap: wrap; gap: .35rem .75rem; }
+.v048-root a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.v048-root .v048-title { text-align: center; padding: .8rem 0; border-bottom: 4px double var(--ink); }
+.v048-root .v048-title p:first-child { color: var(--green); text-transform: uppercase; font: 800 .72rem/1.4 ui-monospace, monospace; letter-spacing: .14em; }
+.v048-root h1 { font-size: clamp(2.65rem, 9vw, 7.25rem); line-height: .92; font-weight: 700; letter-spacing: -.095em; margin: .13em 0; }
+.v048-root .v048-title p:last-child { font-style: italic; }
+.v048-root .v048-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr); gap: clamp(.85rem, 5vw, 3rem); margin-top: 1.05rem; }
+.v048-root h2 { font-size: clamp(1.35rem, 3.6vw, 2.25rem); line-height: 1.08; font-weight: 700; margin-bottom: .65rem; }
+.v048-root .v048-game h2 span { display: inline-block; vertical-align: middle; background: var(--green); color: #fffcef; padding: .2rem .4rem; font: 800 .83rem/1.3 ui-monospace, monospace; }
+.v048-root .v048-clues { border-right: 1px solid #a2a68f; padding-right: clamp(.55rem, 4vw, 2.6rem); }
+.v048-root .v048-clues li { border-bottom: 1px solid #b7baa6; }
+.v048-root button { cursor: pointer; }
+.v048-root button:disabled, .v048-root button[aria-disabled="true"] { opacity: .58; cursor: not-allowed; }
+.v048-root .v048-clues button { padding: .58rem .4rem; display: block; width: 100%; text-align: left; }
+.v048-root .v048-clues button[aria-pressed="true"], .v048-root .v048-clues button:hover { background: #e0edd6; }
+.v048-root .v048-clues button span { font: 800 .8rem/1.4 ui-monospace, monospace; color: var(--green); }
+.v048-root .v048-related, .v048-root .v048-guide { margin-top: .85rem; }
+.v048-root .v048-guide { font-size: .91rem; }
+.v048-root .v048-grid { display: grid; gap: .26rem; width: min(100%, 16rem); }
+.v048-root .v048-grid li { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .26rem; }
+.v048-root .v048-grid span { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid #8b9382; background: #f9f5e8; font: 900 clamp(1.05rem, 4vw, 1.65rem)/1 system-ui, sans-serif; }
+.v048-root .v048-grid [data-mark="exact"] { color: #fff; background: #2d663c; }
+.v048-root .v048-grid [data-mark="present"] { color: #1e241b; background: #d9ad47; }
+.v048-root .v048-grid [data-mark="absent"] { color: #fff; background: #565e57; }
+.v048-root form { margin-top: .65rem; }
+.v048-root label { display: block; font: 800 .73rem/1.4 ui-monospace, monospace; text-transform: uppercase; color: var(--green); }
+.v048-root form div { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .25rem; }
+.v048-root input { min-width: 0; width: 9rem; padding: .34rem .5rem; border: 1px solid var(--green); font: 800 1rem/1.4 ui-monospace, monospace; letter-spacing: .1em; }
+.v048-root form button { background: var(--green); color: #fff; padding: .3rem .7rem; }
+.v048-root form button:focus-visible { outline-color: var(--green); }
+.v048-root .v048-status { margin-top: .4rem; font-size: .89rem; }
+.v048-root .v048-actions { display: flex; flex-wrap: wrap; gap: .4rem .7rem; margin-top: .52rem; }
+.v048-root .v048-actions button, .v048-root .v048-hint { color: var(--green); font-size: .89rem; font-weight: 700; }
+.v048-root .v048-actions button { border-bottom: 1px dashed currentColor; }
+.v048-root .v048-hint { margin-top: .3rem; }
+@media (max-width: 620px) {
+  .v048-root .v048-layout { grid-template-columns: 1fr; }
+  .v048-root .v048-clues { border-right: 0; border-bottom: 1px solid #a2a68f; padding: 0 0 .75rem; }
+}
