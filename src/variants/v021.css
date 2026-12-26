@@ -1,0 +1,49 @@
+.v021 {
+  min-height: 100svh;
+  padding: 22px clamp(12px, 4vw, 32px) 116px;
+  background-color: #0b0423;
+  background-image: radial-gradient(circle at 12px 25px, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 35px 15px, #b59bff 0 1px, transparent 2px), radial-gradient(circle at 50px 65px, #66ddff 0 1px, transparent 2px);
+  background-size: 73px 51px, 101px 77px, 131px 103px;
+  color: #fff0fb;
+  font: 1rem/1.48 Verdana, Geneva, sans-serif;
+}
+.v021 a { color: #7dffff; text-decoration: underline; }
+.v021 a:hover { color: #ffe65b; }
+.v021 .shrine-masthead, .v021 .shrine-grid, .v021 .shrine-ring { max-width: 870px; margin-inline: auto; }
+.v021 .shrine-masthead { text-align: center; }
+.v021 .shrine-masthead > p, .v021 .shrine-ring > p { color: #eec817; font: bold .78rem/1.4 monospace; letter-spacing: .1em; }
+.v021 h1 { margin: .18em 0 .36em; color: #ffe95f; font: bold clamp(2.55rem, 8vw, 5.3rem)/.9 Georgia, serif; text-shadow: 3px 3px #dd008e, 6px 5px #7900da; }
+.v021 h1 i { color: #ff9bef; }
+.v021 .shrine-ticker { display: grid; overflow: hidden; border: 3px ridge #ecc524; padding: 4px; background: repeating-linear-gradient(130deg, #160822 0 9px, #312335 9px 18px); font: bold .82rem/1.6 monospace; }
+.v021 .shrine-ticker span { justify-self: center; background: #ffe453; color: #190b2f; padding-inline: .55em; animation: v021-ticker 4s ease-in-out; }
+@keyframes v021-ticker { 0%, 100% { transform: translateX(0); } 35% { transform: translateX(-5%); } 70% { transform: translateX(5%); } }
+.v021 .shrine-grid { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 12px; margin-block: 14px; align-items: start; }
+.v021 .shrine-sidebar, .v021 .shrine-content section, .v021 .shrine-ring { border: 4px ridge #af77fc; background: #1e0b47; padding: 12px; }
+.v021 .shrine-sidebar { text-align: center; font: bold .82rem/1.45 monospace; }
+.v021 .shrine-sidebar nav { display: grid; gap: 5px; margin-block: .75rem; }
+.v021 .shrine-sidebar nav a { background: #391179; border: 2px outset #b58ee7; padding: 5px 2px; }
+.v021 .shrine-counter { display: grid; gap: .45rem; padding-block: .7rem; }
+.v021 .shrine-counter output { padding: 5px; color: #76ff59; background: #050708; border: 2px inset #9186a0; letter-spacing: .22em; font: bold 1.15rem/1 monospace; }
+.v021 button { cursor: pointer; background: #e8d5ff; border: 3px outset #f3dfff; color: #250456; padding: 3px 7px; font-weight: bold; }
+.v021 .shrine-badges { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; }
+.v021 .shrine-badges span { border: 2px outset #b2ffff; background: #02686d; color: #fff; padding: 3px; font: bold .65rem/1 monospace; }
+.v021 .shrine-badges span:nth-child(2) { background: #87135d; }
+.v021 .shrine-content { display: grid; gap: 12px; }
+.v021 .shrine-content h2 { color: #fff15b; font: bold clamp(1.2rem, 4vw, 1.65rem)/1.15 Georgia, serif; border-bottom: 2px dotted #d88af8; padding-bottom: 5px; margin-bottom: 8px; }
+.v021 .shrine-content p { margin-block: .5rem; }
+.v021 .shrine-content img { float: right; object-fit: cover; margin: 0 0 .5rem .7rem; border: 3px ridge #e3a5ff; max-width: 28%; height: auto; }
+.v021 .shrine-headline { color: #ffa2ef; font-weight: bold; }
+.v021 .shrine-content ul { list-style: square; padding-left: 1.2rem; }
+.v021 .shrine-content p a + a { margin-left: 1rem; }
+.v021 .shrine-content form { display: grid; gap: .45rem; justify-items: start; }
+.v021 .shrine-content label { display: grid; width: min(100%, 26rem); }
+.v021 input, .v021 textarea { background: #fff3ff; color: #240d3d; padding: .25rem .4rem; border: 2px inset #d787f7; min-width: 0; }
+.v021 .shrine-signatures { overflow-wrap: anywhere; }
+.v021 .shrine-ring { text-align: center; }
+.v021 .shrine-ring nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; justify-content: center; margin-top: .35rem; }
+@media (max-width: 580px) {
+  .v021 .shrine-grid { grid-template-columns: 1fr; }
+  .v021 .shrine-sidebar nav { display: flex; flex-wrap: wrap; justify-content: center; }
+  .v021 .shrine-counter { max-width: 12rem; margin: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .v021 .shrine-ticker span { animation: none; } }
