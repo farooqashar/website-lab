@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CATEGORIES, CONCEPTS, type Category } from '../data/concepts';
 import { filterConcepts, formatId, pickVariant, STATUSES, type Status, variantPath } from '../lib/variants';
 import { IMPLEMENTED_IDS } from '../variants/registry';
+import { readGalleryFilters, updateGalleryFilter } from './galleryFilters';
+import './Gallery.css';
 
 export function Gallery() {
   const [params, setParams] = useSearchParams();
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState<Category | 'All'>('All');
-  const status = STATUSES.find((value) => value.toLowerCase() === params.get('status')) ?? 'All';
+  const { search, category, status } = readGalleryFilters(params);
+  const complete = IMPLEMENTED_IDS.size === CONCEPTS.length;
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -17,8 +18,16 @@ export function Gallery() {
 
   const matches = filterConcepts(category, status, search, IMPLEMENTED_IDS);
 
+  function setFilter(key: 'q' | 'category' | 'status', value: string) {
+    setParams(updateGalleryFilter(params, key, value), { replace: true });
+  }
+
   function chooseStatus(next: Status) {
-    setParams(next === 'All' ? {} : { status: next.toLowerCase() }, { replace: true });
+    setFilter('status', next === 'All' ? '' : next.toLowerCase());
+  }
+
+  function chooseCategory(next: Category | 'All') {
+    setFilter('category', next === 'All' ? '' : next);
   }
 
   function surprise() {
@@ -40,10 +49,12 @@ export function Gallery() {
           <button className="lab-primary" type="button" onClick={surprise} disabled={!IMPLEMENTED_IDS.size}>Surprise me <span aria-hidden="true">↗</span></button>
         </div>
         <div className="lab-progress">
-          <p className="lab-eyebrow" id="lab-progress-label">Build progress</p>
-          <p><strong>{IMPLEMENTED_IDS.size}</strong> / {CONCEPTS.length} built</p>
-          <progress aria-labelledby="lab-progress-label" max={CONCEPTS.length} value={IMPLEMENTED_IDS.size} />
-          <small>Live versions are ready to explore. Open a planned version to read its design brief.</small>
+          <p className="lab-eyebrow" id="lab-progress-label">{complete ? 'Collection complete' : 'Build progress'}</p>
+          {complete ? <p className="lab-complete"><strong>{CONCEPTS.length}</strong> live designs to explore</p> : <>
+            <p><strong>{IMPLEMENTED_IDS.size}</strong> / {CONCEPTS.length} built</p>
+            <progress aria-labelledby="lab-progress-label" max={CONCEPTS.length} value={IMPLEMENTED_IDS.size} />
+            <small>Live versions are ready to explore. Open a planned version to read its design brief.</small>
+          </>}
         </div>
       </section>
 
@@ -52,7 +63,7 @@ export function Gallery() {
           <h2 id="catalog-heading">Browse the lab</h2>
           <label className="lab-search">
             <span className="sr-only">Search concepts</span>
-            <input type="search" placeholder="Search concepts…" value={search} onChange={(event) => setSearch(event.target.value)} />
+            <input type="search" placeholder="Search concepts…" value={search} onChange={(event) => setFilter('q', event.target.value)} />
           </label>
           <div className="lab-filters" role="group" aria-label="Build status">
             {STATUSES.map((value) => <button type="button" key={value} aria-pressed={status === value} onClick={() => chooseStatus(value)}>{value}</button>)}
@@ -60,7 +71,7 @@ export function Gallery() {
         </div>
         <div className="lab-filters lab-categories" role="group" aria-label="Category">
           {(['All', ...CATEGORIES] as const).map((value) => (
-            <button type="button" key={value} aria-pressed={category === value} onClick={() => setCategory(value)}>
+            <button type="button" key={value} aria-pressed={category === value} onClick={() => chooseCategory(value)}>
               {value === 'All' ? 'All categories' : value}
             </button>
           ))}
@@ -88,7 +99,7 @@ export function Gallery() {
         ) : (
           <div className="lab-empty">
             <p>No concepts match these filters.</p>
-            <button className="lab-primary" type="button" onClick={() => { setSearch(''); setCategory('All'); chooseStatus('All'); }}>Clear filters</button>
+            <button className="lab-primary" type="button" onClick={() => setParams({}, { replace: true })}>Clear filters</button>
           </div>
         )}
       </section>
