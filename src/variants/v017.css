@@ -24,7 +24,7 @@
 .v017-root .v017-team > span { display: grid; place-items: center; width: 1.95rem; height: 1.95rem; border: 1px solid #ded2ed; border-radius: 0.4rem; background: #eee4f9; color: #624679; font: bold 0.75rem monospace; }
 .v017-root .v017-team strong, .v017-root .v017-team small { display: block; }
 .v017-root .v017-team small, .v017-root .v017-sidebar-foot { color: var(--v017-muted); font-size: 0.73rem; }
-.v017-root .v017-tree-caption { margin: 0.55rem 0.35rem 0.3rem; color: var(--v017-muted); font: 0.65rem monospace; letter-spacing: 0.15em; }
+.v017-root .v017-tree-caption { margin: 0.55rem 0.35rem 0.3rem; color: var(--v017-muted); font: 0.75rem monospace; letter-spacing: 0.12em; }
 .v017-root .v017-sidebar nav ul ul { padding-left: 0.55rem; margin-left: 0.55rem; border-left: 1px solid var(--v017-line); }
 .v017-root .v017-tree-row { display: flex; align-items: stretch; min-width: 0; }
 .v017-root .v017-disclosure { display: grid; place-items: center; width: 1.15rem; flex: none; border-radius: 0.25rem; }
@@ -42,7 +42,7 @@
 .v017-root .v017-cover svg { width: 100%; height: 100%; fill: none; stroke: #65557f; stroke-width: 0.7; opacity: 0.55; }
 .v017-root .v017-document { width: min(100% - 1.55rem, 47rem); margin: 0 auto; padding-bottom: 1.75rem; overflow-wrap: anywhere; }
 .v017-root .v017-page-icon { position: relative; display: grid; place-items: center; width: 3.45rem; height: 3.45rem; margin-top: -1.4rem; margin-bottom: 0.7rem; border: 1px solid #ddd2e8; border-radius: 0.55rem; background: #f9f2ff; color: #755991; font-size: 1.8rem; line-height: 1; box-shadow: 0 3px 9px #4a3a6419; }
-.v017-root .v017-document-kicker { color: #655676; font: 0.65rem monospace; letter-spacing: 0.15em; }
+.v017-root .v017-document-kicker { color: #655676; font: 0.75rem monospace; letter-spacing: 0.12em; }
 .v017-root .v017-document h1 { margin: 0.25rem 0; font-size: clamp(1.75rem, 4.6vw, 2.75rem); line-height: 1.08; font-weight: 750; letter-spacing: -0.045em; }
 .v017-root .v017-description { margin: 0.45rem 0 0.85rem; color: var(--v017-muted); }
 .v017-root .v017-document h2 { margin-top: 1rem; margin-bottom: 0.35rem; font-size: 1.12rem; font-weight: 700; }
@@ -75,5 +75,6 @@
   .v017-root .v017-sidebar { width: auto; border-right: none; border-bottom: 1px solid var(--v017-line); }
 }
 @media (max-width: 33rem) {
+  .v017-root .v017-topbar button, .v017-root .v017-tree-row button { min-height: 2rem; }
   .v017-root .v017-database { grid-template-columns: minmax(0, 1fr); }
 }

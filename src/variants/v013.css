@@ -61,7 +61,7 @@
 .v013-root .v013-window-body h2 { color: #000080; font-size: 1rem; }
 .v013-root .v013-boot { display: flex; align-items: center; gap: 1rem; padding: 0.9rem; background: linear-gradient(105deg, #000080, #164b88); color: white; }
 .v013-root .v013-boot img { flex: none; object-fit: cover; border: 2px solid #c0c0c0; }
-.v013-root .v013-boot p:first-child { color: #e4eeff; font: 0.65rem monospace; letter-spacing: 0.12em; }
+.v013-root .v013-boot p:first-child { color: #e4eeff; font: 0.74rem monospace; letter-spacing: 0.08em; }
 .v013-root .v013-boot h1 { font-size: clamp(1.45rem, 4.5vw, 2.4rem); font-weight: bold; letter-spacing: -0.055em; }
 .v013-root .v013-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-block: 0.65rem; }
 .v013-root .v013-actions a { padding: 0.22rem 0.55rem; border: 2px solid; border-color: #e0e0e0 #808080 #808080 #e0e0e0; background: #f0f0f0; }
@@ -98,6 +98,11 @@
   .v013-root .v013-window-body { max-height: none; }
 }
 @media (max-width: 34rem) {
+  .v013-root { padding-bottom: 6rem; }
+  .v013-root .v013-taskbar { bottom: 6rem; }
+  .v013-root .v013-titlebar button { width: 1.8rem; height: 1.8rem; }
+  .v013-root .v013-start-button, .v013-root .v013-tasks button { min-height: 2rem; }
+  .v013-root .v013-window-body { font-size: 0.95rem; }
   .v013-root .v013-directory { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
   .v013-root .v013-directory section:last-child { grid-row: 1; }
 }

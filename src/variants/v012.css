@@ -51,7 +51,7 @@
 }
 .v012-root .v012-drive { grid-area: drive; width: fit-content; padding: 0.3rem 0.65rem; background: #e5e2ed; border: 1px solid #262330; box-shadow: 2px 2px #4b4562; font-weight: bold; }
 .v012-root .v012-drive span { color: #5d4c99; }
-.v012-root .v012-drive small { margin-left: 0.35rem; font: 0.65rem monospace; }
+.v012-root .v012-drive small { margin-left: 0.35rem; font: 0.74rem monospace; }
 .v012-root .v012-shortcuts { grid-area: icons; display: flex; flex-direction: column; gap: 0.75rem; }
 .v012-root .v012-shortcuts button { display: grid; justify-items: center; gap: 0.15rem; padding: 0.1rem; color: white; font-size: 0.75rem; }
 .v012-root .v012-shortcuts svg { width: 2.65rem; filter: drop-shadow(2px 2px #544a71); }
@@ -86,7 +86,7 @@
 }
 .v012-root .v012-titlebar button:hover { background: #b3a2de; }
 .v012-root .v012-shade::before { content: ''; position: absolute; inset: 3px 2px auto; border-top: 2px solid #534d61; }
-.v012-root .v012-status { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.2rem 0.55rem; border-top: 1px solid #8b849e; background: #e7e4ed; font: 0.68rem/1.5 monospace; }
+.v012-root .v012-status { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.2rem 0.55rem; border-top: 1px solid #8b849e; background: #e7e4ed; font: 0.75rem/1.5 monospace; }
 .v012-root .v012-content {
   max-height: min(65svh, 39rem);
   overflow: auto;
@@ -123,5 +123,8 @@
 @media (max-width: 39rem) {
   .v012-root .v012-desktop { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'drive' 'stack' 'icons'; grid-template-rows: auto auto 1fr; }
   .v012-root .v012-shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr)); align-content: start; }
-  .v012-root .v012-content { max-height: none; }
+  .v012-root .v012-content { max-height: none; font-size: 0.95rem; }
+  .v012-root .v012-menu > button { min-height: 2rem; }
+  .v012-root .v012-titlebar button { width: 1.6rem; height: 1.6rem; }
+  .v012-root .v012-shade::before { inset: 0.35rem 0.3rem auto; }
 }

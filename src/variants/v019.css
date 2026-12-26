@@ -48,8 +48,10 @@
   .v019-root .v019-client { grid-template-columns: minmax(0, 1fr); }
   .v019-root .v019-folders { display: flex; flex-wrap: wrap; gap: 0.15rem; }
   .v019-root .v019-folders > p { display: none; }
-  .v019-root .v019-folders button { width: auto; }
+  .v019-root .v019-folders button { width: auto; min-height: 2rem; font-size: 0.8rem; }
+  .v019-root .v019-folders small, .v019-root .v019-message-top small { font-size: 0.72rem; }
+  .v019-root .v019-header input { font-size: 1rem; }
   .v019-root .v019-messages { border-block: 1px solid #ccd6ec; }
   .v019-root .v019-messages ul { max-height: 10.75rem; }
-  .v019-root .v019-reading { max-height: none; }
+  .v019-root .v019-reading { max-height: none; font-size: 0.95rem; }
 }

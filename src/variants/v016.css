@@ -63,10 +63,14 @@
 .v016-root .v016-status { position: sticky; bottom: 5rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; padding: 0.15rem 0.55rem; background: #005b98; color: white; font-size: 0.7rem; }
 .v016-root .v016-status-mode { margin-left: auto; }
 @media (max-width: 42rem) {
+  .v016-root { padding-bottom: 6rem; }
+  .v016-root .v016-status { bottom: 6rem; }
   .v016-root .v016-workbench { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-content: start; }
   .v016-root .v016-activity { flex-direction: row; }
-  .v016-root .v016-activity button { min-width: 2.6rem; min-height: 2.3rem; }
+  .v016-root .v016-activity button { min-width: 2.75rem; min-height: 2.75rem; }
   .v016-root .v016-files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.2rem; }
+  .v016-root .v016-files button { min-height: 2rem; }
+  .v016-root .v016-panel-body input { font-size: 1rem; }
   .v016-root .v016-panel-body { max-height: 14rem; }
   .v016-root .v016-code { min-height: 0; max-height: none; }
   .v016-root .v016-line { padding-left: 2.15rem; }

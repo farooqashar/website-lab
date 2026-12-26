@@ -21,7 +21,7 @@
 .v015-root .v015-metrics time { color: #171f39; background: #bef3e9; font-weight: bold; }
 .v015-root .v015-desktop { max-width: 91rem; margin: 1.2rem auto 0; }
 .v015-root .v015-controls { display: flex; justify-content: space-between; align-items: end; gap: 0.5rem; margin-bottom: 0.65rem; }
-.v015-root .v015-controls p, .v015-root .v015-hints { color: var(--v015-muted); font-size: 0.68rem; letter-spacing: 0.08em; }
+.v015-root .v015-controls p, .v015-root .v015-hints { color: var(--v015-muted); font-size: 0.75rem; letter-spacing: 0.06em; }
 .v015-root .v015-controls strong { font-size: 1.22rem; }
 .v015-root .v015-grid { display: grid; align-items: stretch; gap: 0.7rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .v015-root .v015-grid[data-layout="Master"] { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
@@ -63,6 +63,8 @@
 .v015-root .v015-hints { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-top: 0.85rem; }
 .v015-root .v015-hints kbd { padding: 0.1rem 0.25rem; border: 1px solid #526189; border-radius: 0.25rem; color: #f2edff; }
 @media (max-width: 42rem) {
+  .v015-root { font-size: .94rem; }
+  .v015-root .v015-waybar button, .v015-root .v015-layout { min-height: 2rem; font-size: .78rem; }
   .v015-root .v015-metrics { margin-left: 0; }
   .v015-root .v015-grid[data-layout] { grid-template-columns: minmax(0, 1fr); }
   .v015-root .v015-grid[data-layout] .v015-tile { grid-area: auto; }

@@ -1,0 +1,15 @@
+.lab-gallery .lab-complete {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  color: var(--lab-muted);
+}
+.lab-gallery .lab-complete strong { color: var(--lab-ink); }
+
+@media (max-width: 650px) {
+  .lab-gallery .lab-hero { gap: 1.2rem; padding-block: 2.25rem 1.5rem; }
+  .lab-gallery .lab-progress:has(.lab-complete) { padding: .65rem .85rem; }
+  .lab-gallery .lab-complete strong { font-size: 1.6rem; }
+  .lab-gallery .lab-catalog { padding-top: 1.15rem; }
+  .lab-gallery .lab-filters button { min-height: 2rem; }
+}

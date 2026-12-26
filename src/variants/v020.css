@@ -53,6 +53,11 @@
   .v020-root .v020-quick-look { grid-column: 1 / -1; border-top: 1px solid #d4def0; }
 }
 @media (max-width: 28rem) {
-  .v020-root .v020-column button { gap: 0.13rem; padding-inline: 0.13rem; font-size: 0.73rem; }
-  .v020-root .v020-column button svg { width: 0.8rem; }
+  .v020-root { padding-bottom: 7rem; }
+  .v020-root .v020-browser { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); min-height: 0; }
+  .v020-root .v020-column:first-child { display: none; }
+  .v020-root .v020-column button { min-height: 2rem; font-size: 0.85rem; }
+  .v020-root .v020-column ul { max-height: 17rem; }
+  .v020-root .v020-preview-content { padding: 0.8rem; font-size: 0.94rem; }
+  .v020-root .v020-links a, .v020-root .v020-project-link { padding: 0.4rem 0.5rem; }
 }

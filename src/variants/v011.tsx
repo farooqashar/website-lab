@@ -81,6 +81,7 @@ export default function InteractiveTerminal() {
         <div className="ash-shell-body">
           <div className="ash-shell-log" ref={transcript} role="log" aria-label="Terminal output" tabIndex={0}>
             <p className="ash-shell-banner">CONNECTED · ASHAR FAROOQ · PORTFOLIO SHELL</p>
+            <p>{profile.subtitle}</p>
             <p>Explore the portfolio. Type <code>help</code> or select a command.</p>
             {history.map(({ text, output }, index) => (
               <div className="ash-shell-entry" key={index}>

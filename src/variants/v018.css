@@ -5,7 +5,7 @@
 .v018-root .v018-base { display: flex; align-items: center; gap: 0.7rem; }
 .v018-root .v018-base > span { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; flex: none; background: #b6ecdc; color: #174851; border-radius: 0.5rem; font: 1.65rem monospace; }
 .v018-root .v018-base h1 { font-size: clamp(1.35rem, 4vw, 2.1rem); line-height: 1.15; font-weight: 750; letter-spacing: -0.04em; }
-.v018-root .v018-base p:first-child { color: #bfecdf; font: 0.65rem monospace; letter-spacing: 0.12em; }
+.v018-root .v018-base p:first-child { color: #bfecdf; font: 0.75rem monospace; letter-spacing: 0.1em; }
 .v018-root .v018-quick, .v018-root .v018-active-filters { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .v018-root .v018-quick a { padding: 0.3rem 0.55rem; border: 1px solid #a3cabd; border-radius: 0.35rem; color: #fff; }
 .v018-root .v018-sheet { max-width: 91rem; margin: 1rem auto; border: 1px solid #ced9da; border-radius: 0.55rem; background: #fff; box-shadow: 0 8px 32px #183d4d12; }
@@ -52,4 +52,17 @@
 @keyframes v018-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .v018-root .v018-drawer[open] { animation: none; } }
 @media (min-width: 55rem) { .v018-root .v018-sheet { width: calc(100% - 2rem); } }
-@media (max-width: 44rem) { .v018-root tr > th:first-child { width: 8rem; min-width: 8rem; } }
+@media (max-width: 48rem) {
+  .v018-root { padding-bottom: 7rem; }
+  .v018-root .v018-sheet { margin-inline: .6rem; }
+  .v018-root .v018-tools label { min-width: 0; }
+  .v018-root .v018-tools input { font-size: 1rem; }
+  .v018-root .v018-tools :is(input, select, button) { min-height: 2rem; }
+  .v018-root .v018-scroll { max-height: none; overflow: visible; }
+  .v018-root table { min-width: 0; table-layout: fixed; overflow-wrap: anywhere; }
+  .v018-root tr > th:first-child { position: static; width: 39%; min-width: 0; box-shadow: none; }
+  .v018-root thead th { position: static; }
+  .v018-root tr > :is(:nth-child(2), :nth-child(4)) { display: none; }
+  .v018-root :is(td, th) { padding: .65rem .55rem; }
+  .v018-root tbody th button { min-height: 1.8rem; }
+}

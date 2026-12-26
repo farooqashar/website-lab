@@ -45,7 +45,7 @@
 .v010-classifieds .tearoffs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .v010-classifieds .tearoff { display: grid; min-width: 0; align-content: center; gap: .35rem; min-height: 5.75rem; padding: .8rem .3rem; border-top: 2px dashed var(--line); border-right: 1px dashed var(--line); background: #fbf2da; color: var(--ink); text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 .v010-classifieds .tearoff:last-child { border-right: 0; }
-.v010-classifieds .tearoff span { font: 750 .67rem/1.25 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+.v010-classifieds .tearoff span { font: 750 .75rem/1.3 ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; }
 .v010-classifieds .tearoff:hover strong { text-decoration: underline; }
 .v010-classifieds .tearoff[data-clipped="true"] {
   background: repeating-linear-gradient(135deg, #d9c8a5 0 2px, #e4d6b7 2px 6px);

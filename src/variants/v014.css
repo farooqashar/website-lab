@@ -86,7 +86,7 @@
 .v014-root .v014-identity { display: flex; align-items: center; gap: 1rem; }
 .v014-root .v014-identity img { flex: none; width: clamp(3.5rem, 9vw, 6rem); height: auto; aspect-ratio: 1; border-radius: 26%; border: 1px solid #fff9; object-fit: cover; box-shadow: 0 8px 30px #150b3160; }
 .v014-root .v014-identity h1 + p { margin-top: 0.35rem; color: var(--glass-muted); }
-.v014-root .v014-caption { color: var(--glass-muted); font: 0.68rem/1.4 monospace; letter-spacing: 0.1em; }
+.v014-root .v014-caption { color: var(--glass-muted); font: 0.75rem/1.4 monospace; letter-spacing: 0.08em; }
 .v014-root .v014-links { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-block: 0.85rem; }
 .v014-root .v014-links a, .v014-root .v014-featured button, .v014-root .v014-search button { padding: 0.3rem 0.7rem; border: 1px solid var(--glass-line); border-radius: 99px; background: #fff2; font-size: 0.78rem; }
 .v014-root .v014-links a:first-child { background: #f3e7fd; color: #301a4a; font-weight: 650; }
@@ -127,5 +127,8 @@
   .v014-root .v014-window[data-wide="true"] { width: calc(100% + 0.6rem); margin-inline: -0.3rem; border-radius: 0.75rem; }
 }
 @media (max-width: 32rem) {
+  .v014-root { padding-bottom: 6rem; }
+  .v014-root .v014-dock { bottom: 6rem; }
+  .v014-root .v014-dock button { display: grid; min-width: 2.6rem; min-height: 2.6rem; place-items: center; }
   .v014-root .v014-project-grid { grid-template-columns: minmax(0, 1fr); }
 }
