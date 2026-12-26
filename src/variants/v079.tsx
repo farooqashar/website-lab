@@ -30,12 +30,21 @@ function Repositories({ all }: { all: boolean }) {
     <h2>{all ? 'Repositories & projects' : 'Pinned'}</h2>
     <div className="repos">{pins.map(({ project, language, color }) => (
       <article key={project.id}>
-        <div className="repo-title"><span aria-hidden="true">▣</span><GoalLink variantId={79} goal="project" label={project.title} href={project.repoUrl}>{new URL(project.repoUrl).pathname.split('/').filter(Boolean).at(-1)}</GoalLink><span className="public">Public</span></div>
+        <div className="repo-title"><span aria-hidden="true">▣</span><GoalLink variantId={79} goal="project" label={project.title} href={project.repoUrl}>{new URL(project.repoUrl).pathname.split('/').filter(Boolean).at(-1)}</GoalLink><span className="public">Public</span>{all && project.repoUrl !== project.href && <GoalLink variantId={79} goal="project" label={project.title} href={project.href}>Live ↗</GoalLink>}</div>
         <p>{project.description}</p><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         <small><i style={{ background: color }} /> {language}</small>
       </article>
     ))}
-      {all && [...recentProjects.slice(pins.length), ...earlierProjects].map((project) => <article key={project.title}><div className="repo-title"><span aria-hidden="true">▣</span><GoalLink variantId={79} goal="project" label={project.title} href={project.href}>{project.title}</GoalLink></div><p>{project.description}</p><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></article>)}
+      {all && [...recentProjects.slice(pins.length), ...earlierProjects].map((project) => (
+        <article key={project.title}>
+          <div className="repo-title">
+            <span aria-hidden="true">▣</span>
+            <GoalLink variantId={79} goal="project" label={project.title} href={project.href}>{project.title}</GoalLink>
+            {'repoUrl' in project && project.repoUrl && project.repoUrl !== project.href && <GoalLink variantId={79} goal="project" label={project.title} href={project.repoUrl}>Repository ↗</GoalLink>}
+          </div>
+          <p>{project.description}</p><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        </article>
+      ))}
     </div>
   </section>;
 }
