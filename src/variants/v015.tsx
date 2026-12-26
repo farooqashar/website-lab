@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { activities, coursework, earlierProjects, education, experience, lifeHappenings, profile, recentProjects, skills, type Project } from '../data/profile';
 import './v015.css';
@@ -72,25 +72,23 @@ export default function HyprlandWorkspace() {
 
   useEffect(() => {
     const timer = window.setInterval(() => setTime(new Date()), 1000);
-    function shortcuts(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.isComposing) return;
-      const target = event.target;
-      if (!(target instanceof HTMLElement) || target.isContentEditable || target.closest('input, textarea, select, [role="textbox"]')) return;
-      if (!root.current?.contains(target)) return;
-      if (/^[1-5]$/.test(event.key)) {
-        event.preventDefault();
-        setWorkspace(Number(event.key) - 1);
-      }
-      if (event.key === 'Tab' && target.matches('.v015-grid')) setLayout((previous) => (previous + 1) % layouts.length);
-    }
-    window.addEventListener('keydown', shortcuts);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener('keydown', shortcuts);
-    };
+    return () => window.clearInterval(timer);
   }, []);
 
-  return <main className="v015-root" ref={root}>
+  function shortcuts(event: KeyboardEvent<HTMLElement>) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.nativeEvent.isComposing) return;
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !root.current?.contains(target) || target.isContentEditable || target.closest('input, textarea, select, [role="textbox"]')) return;
+    if (/^[1-5]$/.test(event.key)) {
+      event.preventDefault();
+      const next = Number(event.key) - 1;
+      if (next !== workspace && target.closest('.v015-grid')) root.current.focus({ preventScroll: true });
+      setWorkspace(next);
+    }
+    if (event.key === 'Tab' && target.matches('.v015-grid')) setLayout((previous) => (previous + 1) % layouts.length);
+  }
+
+  return <main className="v015-root" ref={root} tabIndex={-1} onKeyDown={shortcuts}>
     <header className="v015-waybar">
       <span className="v015-brand"><span aria-hidden="true">◈</span> HYPR / AF</span>
       <nav aria-label="Workspaces">{workspaces.map((name, index) => (
