@@ -1,0 +1,46 @@
+.v061-passport {
+  --paper: #edf0df;
+  --ink: #132f30;
+  --stamp: #873728;
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 4rem) clamp(.9rem, 4vw, 3rem) 7rem;
+  background: radial-gradient(ellipse at top, #3f4a3e, #202c29 70%);
+  color: var(--ink);
+  font: 1rem/1.5 Georgia, serif;
+}
+.v061-passport .passport-desk { max-width: 69rem; margin: auto; display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); align-items: start; gap: clamp(1rem, 4vw, 3rem); }
+.v061-passport .passport-book { background: var(--paper); border: 4px solid #193437; border-radius: .6rem 1.1rem 1.1rem .6rem; overflow: hidden; box-shadow: 0 .8rem 2rem #0a1514aa, .16rem .22rem 0 .12rem #d8d0b6; }
+.v061-passport .passport-cover { padding: 1.45rem 1rem 1.7rem; text-align: center; color: #f9dc99; background: repeating-linear-gradient(45deg, #ffffff07 0 1px, transparent 1px 5px), #133739; border-bottom: .28rem double #c4a36b; }
+.v061-passport .passport-cover h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); line-height: .95; letter-spacing: .06em; margin-bottom: .5rem; text-transform: uppercase; }
+.v061-passport .passport-compass { display: block; font-size: 2.7rem; line-height: 1.4; }
+.v061-passport .passport-cover p,
+.v061-passport .passport-page-heading span,
+.v061-passport .passport-id dt,
+.v061-passport .passport-ticket > p { font: 700 .72rem/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.v061-passport .passport-page { padding: clamp(1rem, 4vw, 2rem); background: repeating-radial-gradient(ellipse at 20% 80%, #336f5717 0 1px, transparent 1px 8px); }
+.v061-passport .passport-page-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid #43675b; margin-bottom: 1rem; }
+.v061-passport .passport-page-heading h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); }
+.v061-passport .passport-page-heading span { white-space: nowrap; }
+.v061-passport .passport-id { display: grid; grid-template-columns: minmax(4.1rem, .65fr) minmax(0, 2fr); gap: clamp(.75rem, 3vw, 1.5rem); align-items: start; margin-bottom: 1rem; }
+.v061-passport .passport-id img { width: 100%; max-height: 12rem; aspect-ratio: 3 / 4; object-fit: cover; filter: saturate(.55); border: 3px double #43675b; }
+.v061-passport .passport-id dd { font-weight: 700; margin-bottom: .35rem; }
+.v061-passport .passport-mrz { margin-top: 1.4rem; padding: .6rem; background: #e0e7d8; font: .78rem/1.7 ui-monospace, monospace; overflow-wrap: anywhere; }
+.v061-passport .passport-count { font-weight: 700; }
+.v061-passport .passport-stamp { border: 3px double currentColor; border-radius: .85rem .3rem; margin: .7rem 0; padding: .45rem .7rem; color: var(--stamp); background: #eef1e3d9; }
+.v061-passport .passport-stamp summary { cursor: pointer; font-weight: 700; }
+.v061-passport .passport-stamp ul { list-style: disc; padding-left: 1.15rem; }
+.v061-passport .passport-visa { border: 1px solid #547561; background: #f2f3e8bd; padding: .7rem .85rem; margin-bottom: .7rem; }
+.v061-passport .passport-visa small { color: var(--stamp); }
+.v061-passport .passport-visa h3 { font-size: 1.2rem; font-weight: 700; }
+.v061-passport .passport-tickets { display: grid; gap: .85rem; }
+.v061-passport .passport-ticket { border: 1px solid #b79b60; border-left: .55rem solid #b2553b; border-radius: .35rem; padding: .8rem 1rem; background: #f8e5b5; box-shadow: 0 .35rem .8rem #101a1880; }
+.v061-passport .passport-ticket h2 { font-size: 1.4rem; border-bottom: 1px dashed #9b8055; margin: .15rem 0 .35rem; }
+.v061-passport .passport-ticket a { display: block; width: fit-content; padding: .16rem 0; text-decoration: underline; text-underline-offset: .15em; }
+.v061-passport .passport-pages button { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid transparent; border-radius: .24rem; padding: .35rem .4rem; }
+.v061-passport .passport-pages button:hover { border-color: #31594f; }
+.v061-passport .passport-pages button[aria-pressed="true"] { background: #173f40; color: #fff1cd; }
+.v061-passport .passport-pages strong { margin-right: .4rem; font: 700 .78rem ui-monospace, monospace; }
+@media (max-width: 46rem) {
+  .v061-passport .passport-desk { grid-template-columns: minmax(0, 1fr); }
+  .v061-passport .passport-tickets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+}
