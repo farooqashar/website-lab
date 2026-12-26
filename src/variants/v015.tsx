@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { activities, coursework, earlierProjects, education, experience, lifeHappenings, profile, recentProjects, skills, type Project } from '../data/profile';
 import './v015.css';
@@ -67,6 +67,7 @@ export default function HyprlandWorkspace() {
   const [workspace, setWorkspace] = useState(0);
   const [layout, setLayout] = useState(0);
   const [time, setTime] = useState(() => new Date());
+  const root = useRef<HTMLElement>(null);
   const { hardwareConcurrency, deviceMemory } = navigator as Navigator & { deviceMemory?: number };
 
   useEffect(() => {
@@ -75,7 +76,7 @@ export default function HyprlandWorkspace() {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.isComposing) return;
       const target = event.target;
       if (!(target instanceof HTMLElement) || target.isContentEditable || target.closest('input, textarea, select, [role="textbox"]')) return;
-      if (target !== document.body && !target.closest('.v015-root')) return;
+      if (!root.current?.contains(target)) return;
       if (/^[1-5]$/.test(event.key)) {
         event.preventDefault();
         setWorkspace(Number(event.key) - 1);
@@ -89,7 +90,7 @@ export default function HyprlandWorkspace() {
     };
   }, []);
 
-  return <main className="v015-root">
+  return <main className="v015-root" ref={root}>
     <header className="v015-waybar">
       <span className="v015-brand"><span aria-hidden="true">◈</span> HYPR / AF</span>
       <nav aria-label="Workspaces">{workspaces.map((name, index) => (
@@ -108,7 +109,7 @@ export default function HyprlandWorkspace() {
         <button type="button" className="v015-layout" onClick={() => setLayout((previous) => (previous + 1) % layouts.length)}><span aria-hidden="true">▥</span> Layout: {layouts[layout]}</button>
       </div>
       <div className="v015-grid" role="region" aria-label={`${workspaces[workspace]} tiles`} tabIndex={0} data-layout={layouts[layout]} key={workspace}><Workspace index={workspace} select={setWorkspace} /></div>
-      <footer className="v015-hints"><span><kbd>1</kbd>–<kbd>5</kbd> Workspaces</span><span><kbd>Tab</kbd> Cycle layout from the tile area, or use the layout button</span></footer>
+      <footer className="v015-hints"><span><kbd>1</kbd>–<kbd>5</kbd> Workspaces when desktop has focus</span><span><kbd>Tab</kbd> Cycle layout from the tile area, or use the layout button</span></footer>
     </div>
   </main>;
 }
