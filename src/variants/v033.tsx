@@ -67,7 +67,9 @@ export default function GitGraph() {
     const delta = event.key === 'ArrowDown' || event.key === 'j' ? 1 : event.key === 'ArrowUp' || event.key === 'k' ? -1 : 0;
     if (!delta || !current) return;
     event.preventDefault();
-    const next = shown[Math.min(shown.length - 1, Math.max(0, shown.indexOf(current) + delta))];
+    const focused = (event.target as HTMLElement).closest<HTMLElement>('[data-hash]')?.dataset.hash;
+    const from = shown.findIndex(({ hash }) => hash === focused);
+    const next = shown[Math.min(shown.length - 1, Math.max(0, (from < 0 ? shown.indexOf(current) : from) + delta))];
     setSelected(next.hash);
     event.currentTarget.querySelector<HTMLButtonElement>(`[data-hash="${next.hash}"]`)?.focus();
   }
