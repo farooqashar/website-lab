@@ -18,3 +18,8 @@ export function addSignature(entries: Signature[], name: string, message: string
   if (!entry.name || !entry.message) return null;
   return [entry, ...entries].slice(0, 20);
 }
+
+export function loadGuestbook(readSaved: () => string | null, fallback: Signature[] = []): Signature[] {
+  try { return readGuestbook(readSaved()); }
+  catch { return fallback; }
+}

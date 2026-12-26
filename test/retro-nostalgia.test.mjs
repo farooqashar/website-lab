@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer } from 'vite';
-import { addSignature, readGuestbook } from '../src/variants/v021-guestbook.ts';
+import { addSignature, loadGuestbook, readGuestbook } from '../src/variants/v021-guestbook.ts';
 import { broadcastPages, tuneBroadcast } from '../src/variants/v022-pages.ts';
 import { cartridgeMenu, moveCursor } from '../src/variants/v024-cartridge.ts';
 import { departureFilters, filterDepartures } from '../src/variants/v030-board.ts';
@@ -20,6 +20,15 @@ test('GeoCities signatures are trimmed, newest first, and retained in a bounded 
   for (const raw of [null, '', '{', 'null', '{"name":"not a list"}', '[null,{"name":"no message"}]']) {
     assert.deepEqual(readGuestbook(raw), []);
   }
+});
+
+test('GeoCities reloads other tabs’ signatures and falls back when storage is blocked', () => {
+  const local = [{ name: 'Local', message: 'Cached in this tab' }];
+  const saved = [{ name: 'Other tab', message: 'Just signed' }, ...local];
+  const load = () => loadGuestbook(() => JSON.stringify(saved), local);
+  assert.deepEqual(addSignature(load(), 'New visitor', 'Hello!'), [{ name: 'New visitor', message: 'Hello!' }, ...saved]);
+  assert.deepEqual(loadGuestbook(() => null, local), []);
+  assert.deepEqual(loadGuestbook(() => { throw new Error('Storage blocked'); }, local), local);
 });
 
 test('Ceefax tunes only assigned three-digit numbers', () => {

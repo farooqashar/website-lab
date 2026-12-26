@@ -2,16 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { GoalLink } from '../components/GoalLink';
 import { experience, profile, recentProjects } from '../data/profile';
-import { addSignature, readGuestbook } from './v021-guestbook';
+import { addSignature, loadGuestbook } from './v021-guestbook';
 import './v021.css';
 
 const storageKey = 'website-lab:v021:guestbook';
 
 export default function GeoCitiesShrine() {
-  const [guestbook, setGuestbook] = useState(() => {
-    try { return readGuestbook(localStorage.getItem(storageKey)); }
-    catch { return []; }
-  });
+  const [guestbook, setGuestbook] = useState(() => loadGuestbook(() => localStorage.getItem(storageKey)));
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [notice, setNotice] = useState('');
@@ -32,9 +29,9 @@ export default function GeoCitiesShrine() {
 
   function sign(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next = addSignature(guestbook, name, message);
+    const saved = loadGuestbook(() => localStorage.getItem(storageKey), guestbook);
+    const next = addSignature(saved, name, message);
     if (!next) { setNotice('Please leave both a handle and a message.'); return; }
-    setGuestbook(next);
     setName('');
     setMessage('');
     try {
@@ -43,6 +40,7 @@ export default function GeoCitiesShrine() {
     } catch {
       setNotice('Signed for this visit only; browser storage is unavailable.');
     }
+    setGuestbook(next);
   }
 
   return (
