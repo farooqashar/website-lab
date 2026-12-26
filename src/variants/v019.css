@@ -1,0 +1,55 @@
+.v019-root { min-height: 100svh; padding-bottom: 5rem; background: #ebeff8; color: #172540; font: 0.85rem/1.5 system-ui, sans-serif; }
+.v019-root button { cursor: pointer; }
+.v019-root a { color: #1545a0; text-decoration: underline; text-underline-offset: 0.15em; }
+.v019-root .v019-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; padding: 0.75rem clamp(0.65rem, 3vw, 2rem); border-bottom: 1px solid #c2cce2; background: #e0e8ff; }
+.v019-root .v019-brand { display: flex; align-items: center; gap: 0.65rem; }
+.v019-root .v019-brand > span { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 0.55rem; background: #284da2; color: #fff; font-size: 1.3rem; }
+.v019-root .v019-brand h1 { font-size: clamp(1.05rem, 4vw, 1.5rem); font-weight: 750; letter-spacing: -0.035em; }
+.v019-root .v019-brand p, .v019-root .v019-header label { color: #38486b; font-size: 0.74rem; }
+.v019-root .v019-header label { display: flex; align-items: center; gap: 0.35rem; }
+.v019-root .v019-header input { width: min(45vw, 18rem); min-width: 0; padding: 0.32rem 0.55rem; border: 1px solid #a9b9dc; border-radius: 0.45rem; background: #fff; }
+.v019-root .v019-client { display: grid; grid-template-columns: 10.5rem minmax(13.25rem, 0.75fr) minmax(0, 1.35fr); min-height: calc(100svh - 10rem); max-width: 105rem; margin-inline: auto; border: 1px solid #ccd6ec; }
+.v019-root .v019-folders { padding: 0.65rem 0.4rem; background: #f1f4fc; }
+.v019-root .v019-folders > p, .v019-root .v019-reading-kicker { margin: 0 0 0.45rem; color: #475c8e; font: 0.68rem monospace; letter-spacing: 0.12em; }
+.v019-root .v019-folders > p { padding-left: 0.35rem; }
+.v019-root .v019-folders button { display: flex; align-items: center; width: 100%; gap: 0.33rem; padding: 0.3rem 0.35rem; border-radius: 0.35rem; text-align: left; font-size: 0.75rem; }
+.v019-root .v019-folders button:is(:hover, [aria-pressed="true"]) { background: #dce6ff; color: #183b87; }
+.v019-root .v019-folders small { margin-left: auto; padding-inline: 0.25rem; border-radius: 99px; background: #e2e8f5; color: #405582; }
+.v019-root .v019-messages { min-width: 0; border-inline: 1px solid #ccd6ec; background: #f9faff; }
+.v019-root .v019-messages > header { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; padding: 0.55rem 0.65rem; border-bottom: 1px solid #cbd6ed; }
+.v019-root .v019-messages h2 { font-weight: 750; }
+.v019-root .v019-messages header p { color: #455882; font-size: 0.73rem; }
+.v019-root .v019-messages ul { max-height: min(70svh, 46rem); overflow: auto; }
+.v019-root .v019-messages li button { display: grid; width: 100%; min-width: 0; gap: 0.1rem; padding: 0.48rem 0.55rem; border-bottom: 1px solid #e3e8f5; border-left: 3px solid transparent; text-align: left; }
+.v019-root .v019-messages li button:hover { background: #edf1fc; }
+.v019-root .v019-messages li button[aria-pressed="true"] { border-left-color: #305cc1; background: #e3ebff; }
+.v019-root .v019-message-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.35rem; color: #40527d; font-size: 0.71rem; }
+.v019-root .v019-message-top small { max-width: 55%; text-align: right; }
+.v019-root .v019-message-top i { display: inline-block; width: 0.43rem; height: 0.43rem; margin-right: 0.3rem; border-radius: 50%; }
+.v019-root [data-unread="true"] .v019-message-top i { background: #2d62db; }
+.v019-root [data-unread="true"] .v019-message-top > span { color: #1d43a0; font-weight: 750; }
+.v019-root .v019-snippet { overflow: hidden; color: #4e5f82; font-size: 0.75rem; text-overflow: ellipsis; white-space: nowrap; }
+.v019-root .v019-reading { min-width: 0; max-height: min(75svh, 50rem); overflow: auto; padding: clamp(0.7rem, 3vw, 1.7rem); background: #fff; overflow-wrap: anywhere; }
+.v019-root .v019-reading h2 { margin-bottom: 0.65rem; font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.18; font-weight: 750; letter-spacing: -0.04em; }
+.v019-root .v019-envelope { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.65rem; }
+.v019-root .v019-envelope img { flex: none; border-radius: 50%; object-fit: cover; }
+.v019-root .v019-envelope small { display: block; color: #4f5d7f; }
+.v019-root .v019-attachment { display: inline-block; padding: 0.35rem 0.55rem; border: 1px solid #b8c9f0; border-radius: 0.45rem; background: #f0f4ff; }
+.v019-root .v019-letter { margin-top: 0.75rem; }
+.v019-root .v019-letter h3 { margin-top: 0.65rem; font-weight: 750; }
+.v019-root .v019-letter ul { padding-left: 1.25rem; list-style: disc; }
+.v019-root .v019-letter li + li { margin-top: 0.25rem; }
+.v019-root .v019-reply { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.85rem; padding-top: 0.6rem; border-top: 1px solid #d4ddf1; }
+.v019-root .v019-reply p { flex-basis: 100%; color: #405582; font-size: 0.73rem; font-weight: 750; }
+.v019-root .v019-reply a { padding: 0.2rem 0.45rem; border: 1px solid #c4d2f1; border-radius: 99px; }
+.v019-root .v019-reply a:first-of-type { background: #e4edff; }
+.v019-root .v019-empty { padding: 0.65rem; color: #516186; }
+@media (max-width: 53rem) {
+  .v019-root .v019-client { grid-template-columns: minmax(0, 1fr); }
+  .v019-root .v019-folders { display: flex; flex-wrap: wrap; gap: 0.15rem; }
+  .v019-root .v019-folders > p { display: none; }
+  .v019-root .v019-folders button { width: auto; }
+  .v019-root .v019-messages { border-block: 1px solid #ccd6ec; }
+  .v019-root .v019-messages ul { max-height: 10.75rem; }
+  .v019-root .v019-reading { max-height: none; }
+}
