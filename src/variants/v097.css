@@ -1,0 +1,42 @@
+.v097-root { --navy: #0f2c4c; --line: #d6e1e8; min-height: 100svh; padding: clamp(1rem, 4vw, 3rem) max(1rem, calc((100% - 71rem) / 2)) 7rem; background: #e9eff3; color: #22354b; font-family: system-ui, sans-serif; }
+.v097-root :is(h1, h2, p, dl, dd, ul) { margin: 0; }
+.v097-root a { color: #124777; text-decoration: underline; text-underline-offset: .2em; }
+.v097-root .v097-sheet { background: #fff; border: 1px solid #c6d3df; border-top: .4rem solid var(--navy); box-shadow: 0 .9rem 2rem #2b42521c; padding: clamp(1rem, 3.5vw, 2.7rem); }
+.v097-root .v097-mast, .v097-root h2 span, .v097-root .v097-projects li > span { font: 740 .71rem/1.4 ui-monospace, monospace; letter-spacing: .08em; color: #45637e; }
+.v097-root .v097-mast { display: flex; justify-content: space-between; gap: .75rem; padding-bottom: .85rem; border-bottom: 1px solid var(--line); }
+.v097-root .v097-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .85rem 1.25rem; padding: 1.25rem 0; }
+.v097-root .v097-header img { width: clamp(3.7rem, 8vw, 6.1rem); aspect-ratio: 1; object-fit: cover; border-radius: .4rem; }
+.v097-root h1 { color: var(--navy); font-size: clamp(1.75rem, 5vw, 4.5rem); letter-spacing: -.075em; font-weight: 810; line-height: 1; margin-bottom: .4rem; }
+.v097-root .v097-header p { font-size: .88rem; }
+.v097-root .v097-header nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+.v097-root .v097-header a, .v097-root .v097-forward button { font: 720 .8rem/1.2 system-ui, sans-serif; color: var(--navy); border: 1px solid #9ab1c6; border-radius: .3rem; padding: .5rem .6rem; text-decoration: none; cursor: pointer; }
+.v097-root .v097-header .v097-primary { color: white; background: var(--navy); border-color: var(--navy); }
+.v097-root .v097-header a:hover, .v097-root .v097-forward button:hover { box-shadow: 0 0 0 2px #6799bd60; }
+.v097-root .v097-metrics, .v097-root .v097-columns { display: grid; gap: .75rem; }
+.v097-root .v097-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 0 1.25rem; }
+.v097-root .v097-metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .45rem; padding: .65rem .75rem; min-width: 0; border: 1px solid var(--line); background: #edf5fa; }
+.v097-root .v097-metrics dt { font-size: .82rem; line-height: 1.25; overflow-wrap: anywhere; }
+.v097-root .v097-metrics dd { color: var(--navy); font-size: clamp(1.35rem, 5vw, 3.6rem); font-weight: 810; line-height: 1.05; letter-spacing: -.065em; }
+.v097-root .v097-columns { grid-template-columns: 1.1fr .9fr; gap: 1.35rem; }
+.v097-root h2 { color: var(--navy); font-weight: 760; font-size: 1.06rem; border-top: 2px solid var(--navy); padding: .55rem 0; }
+.v097-root h2 span { margin-right: .35rem; }
+.v097-root .v097-columns ul { list-style: none; padding: 0; }
+.v097-root .v097-roles li, .v097-root .v097-projects li { border-bottom: 1px solid var(--line); padding: .45rem 0; font-size: .85rem; }
+.v097-root .v097-roles li p:first-child, .v097-root .v097-projects li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
+.v097-root :is(.v097-roles, .v097-projects) small { margin-left: auto; color: #48627a; }
+.v097-root .v097-projects { margin-bottom: .85rem; }
+.v097-root .v097-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.v097-root .v097-tags li { font-size: .74rem; background: #f3f6f8; border: 1px solid var(--line); padding: .22rem .4rem; border-radius: .2rem; }
+.v097-root .v097-forward { display: flex; align-items: center; gap: .4rem .8rem; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .85rem; font-size: .83rem; }
+.v097-root .v097-forward button { background: #f3f6f8; }
+.v097-root .v097-status { color: #45637e; }
+.v097-root .v097-manual { flex-basis: 100%; background: #edf5fa; padding: .65rem; overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  .v097-root .v097-header nav { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+  .v097-root .v097-columns { grid-template-columns: 1fr; }
+  .v097-root .v097-metrics { gap: .3rem; }
+  .v097-root .v097-metrics > div { padding: .45rem .35rem; }
+  .v097-root .v097-metrics dt { font-size: .72rem; }
+}
