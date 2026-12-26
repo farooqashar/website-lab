@@ -71,29 +71,30 @@ export default function BotanicalSketchbook() {
 
             <figure className="v90-sketch-box">
               <svg
-                viewBox="0 0 260 220"
+                viewBox="0 0 300 225"
                 className="v90-svg-plant"
                 role="img"
                 aria-label="Botanical diagram showing roots in Karachi and Long Island, trunk at MIT, and branches for AI, Infra, and Travel"
               >
-                <line x1="20" y1="168" x2="240" y2="168" stroke="#78593c" strokeDasharray="4 4" strokeWidth="1.2" />
-                <path d="M130 168 C130 130, 128 96, 130 50" fill="none" stroke="#3c5a3e" strokeWidth="2.4" />
-                <path d="M130 168 C115 182, 92 192, 66 202" fill="none" stroke="#78593c" strokeWidth="1.6" />
-                <path d="M130 168 C144 184, 166 194, 196 204" fill="none" stroke="#78593c" strokeWidth="1.6" />
-                <path d="M130 168 C128 186, 124 198, 118 210" fill="none" stroke="#78593c" strokeWidth="1.2" />
-                <path d="M130 116 C100 106, 78 96, 56 80" fill="none" stroke="#466448" strokeWidth="1.8" />
-                <path d="M130 96 C160 88, 184 74, 206 56" fill="none" stroke="#466448" strokeWidth="1.8" />
-                <path d="M130 68 C112 52, 98 38, 86 24" fill="none" stroke="#466448" strokeWidth="1.5" />
-                <circle cx="56" cy="80" r="8" fill="#e9c8ba" stroke="#a24838" strokeWidth="1.5" />
-                <circle cx="206" cy="56" r="9" fill="#d7e4d3" stroke="#466448" strokeWidth="1.5" />
-                <circle cx="86" cy="24" r="7" fill="#efe2b8" stroke="#78593c" strokeWidth="1.5" />
-                <circle cx="130" cy="46" r="10" fill="#e9c8ba" stroke="#a24838" strokeWidth="1.6" />
-                <text x="142" y="44" fontSize="9" fill="#2d2b26" fontFamily="Georgia, serif">SantAI · AI Agents</text>
-                <text x="12" y="68" fontSize="9" fill="#2d2b26" fontFamily="Georgia, serif">9 Shipped Builds</text>
-                <text x="172" y="40" fontSize="9" fill="#2d2b26" fontFamily="Georgia, serif">60 Countries</text>
-                <text x="138" y="138" fontSize="9" fill="#466448" fontFamily="Georgia, serif">MIT EECS (BS &apos;23, MEng &apos;25)</text>
-                <text x="22" y="186" fontSize="8.5" fill="#78593c" fontFamily="Georgia, serif">Roots: Karachi</text>
-                <text x="155" y="186" fontSize="8.5" fill="#78593c" fontFamily="Georgia, serif">Long Island, NY</text>
+                <line x1="20" y1="170" x2="280" y2="170" stroke="#78593c" strokeDasharray="4 4" strokeWidth="1.2" />
+                <path d="M150 170 C150 132, 148 94, 150 44" fill="none" stroke="#3c5a3e" strokeWidth="2.4" />
+                <path d="M150 170 C132 184, 108 196, 78 206" fill="none" stroke="#78593c" strokeWidth="1.6" />
+                <path d="M150 170 C168 186, 194 196, 224 206" fill="none" stroke="#78593c" strokeWidth="1.6" />
+                <path d="M150 170 C148 188, 144 200, 138 212" fill="none" stroke="#78593c" strokeWidth="1.2" />
+                <path d="M150 116 C116 106, 90 96, 62 84" fill="none" stroke="#466448" strokeWidth="1.8" />
+                <path d="M150 100 C184 92, 210 82, 238 72" fill="none" stroke="#466448" strokeWidth="1.8" />
+                <path d="M150 74 C132 60, 118 50, 104 42" fill="none" stroke="#466448" strokeWidth="1.5" />
+                <circle cx="62" cy="84" r="8" fill="#e9c8ba" stroke="#a24838" strokeWidth="1.5" />
+                <circle cx="238" cy="72" r="9" fill="#d7e4d3" stroke="#466448" strokeWidth="1.5" />
+                <circle cx="104" cy="42" r="6.5" fill="#efe2b8" stroke="#78593c" strokeWidth="1.5" />
+                <circle cx="150" cy="40" r="9.5" fill="#e9c8ba" stroke="#a24838" strokeWidth="1.6" />
+                <text x="150" y="18" fontSize="9.5" textAnchor="middle" fill="#2d2b26" fontFamily="Georgia, serif">SantAI · AI Agents</text>
+                <text x="16" y="68" fontSize="9" fill="#2d2b26" fontFamily="Georgia, serif">9 Shipped Builds</text>
+                <text x="284" y="56" fontSize="9" textAnchor="end" fill="#2d2b26" fontFamily="Georgia, serif">60 Countries</text>
+                <text x="160" y="132" fontSize="9" fill="#466448" fontFamily="Georgia, serif">MIT EECS</text>
+                <text x="160" y="144" fontSize="8.5" fill="#466448" fontFamily="Georgia, serif">BS &apos;23 · MEng &apos;25</text>
+                <text x="22" y="190" fontSize="8.5" fill="#78593c" fontFamily="Georgia, serif">Roots: Karachi</text>
+                <text x="278" y="190" fontSize="8.5" textAnchor="end" fill="#78593c" fontFamily="Georgia, serif">Long Island, NY</text>
               </svg>
               <figcaption>Fig. 1 — Growth diagram: roots to flowering branches</figcaption>
             </figure>
