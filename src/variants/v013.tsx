@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { earlierProjects, experience, lifeHappenings, profile, recentProjects, type ProfileLink, type Project } from '../data/profile';
 import './v013.css';
@@ -65,6 +65,7 @@ export default function WindowsDesktop() {
   const [windows, setWindows] = useState<ProgramId[]>(['about']);
   const [minimized, setMinimized] = useState<ProgramId[]>([]);
   const [start, setStart] = useState(false);
+  const startButton = useRef<HTMLButtonElement>(null);
   const [time, setTime] = useState(() => new Date());
   const active = windows.filter((id) => !minimized.includes(id)).at(-1);
 
@@ -88,7 +89,11 @@ export default function WindowsDesktop() {
     setMinimized((previous) => previous.filter((item) => item !== id));
   }
 
-  return <main className="v013-root" onKeyDown={(event) => { if (event.key === 'Escape') setStart(false); }}>
+  return <main className="v013-root" onKeyDown={(event) => {
+    if (event.key !== 'Escape' || !start) return;
+    setStart(false);
+    startButton.current?.focus();
+  }}>
     <div className="v013-desktop">
       <div className="v013-platform" aria-hidden="true"><Icon name="start" /><span>PERSONAL DESKTOP <b>95</b></span></div>
       <nav className="v013-shortcuts" aria-label="Desktop shortcuts">{programs.map(({ id, name, icon }) => (
@@ -112,7 +117,7 @@ export default function WindowsDesktop() {
     </div>
     <footer className="v013-taskbar">
       <div className="v013-start">
-        <button className="v013-bevel v013-start-button" type="button" onClick={() => setStart(!start)} aria-expanded={start} aria-controls={start ? 'v013-start-menu' : undefined}><Icon name="start" />Start</button>
+        <button className="v013-bevel v013-start-button" ref={startButton} type="button" onClick={() => setStart(!start)} aria-expanded={start} aria-controls={start ? 'v013-start-menu' : undefined}><Icon name="start" />Start</button>
         {start && <nav className="v013-start-menu v013-bevel" id="v013-start-menu" aria-label="Start menu">
           <p className="v013-brand">Windows<b>95</b></p>
           <div>{programs.map(({ id, name, icon }) => <button type="button" key={id} onClick={() => launch(id)}><Icon name={icon} />{name}</button>)}</div>

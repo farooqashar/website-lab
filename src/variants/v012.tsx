@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { activities, coursework, earlierProjects, education, experience, profile, recentProjects, skills, type Project } from '../data/profile';
 import './v012.css';
@@ -64,6 +64,7 @@ export default function ClassicMac() {
   const [windows, setWindows] = useState<AppId[]>(['about']);
   const [collapsed, setCollapsed] = useState<AppId[]>([]);
   const [menu, setMenu] = useState<Menu | null>(null);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
   const [time, setTime] = useState(() => new Date());
   const active = windows.at(-1);
 
@@ -84,12 +85,19 @@ export default function ClassicMac() {
     setMenu(null);
   }
 
-  return <main className="v012-root" onKeyDown={(event) => { if (event.key === 'Escape') setMenu(null); }}>
+  return <main className="v012-root" onKeyDown={(event) => {
+    if (event.key !== 'Escape' || !menu) return;
+    setMenu(null);
+    menuTrigger.current?.focus();
+  }}>
     <header className="v012-menubar">
       <nav aria-label="Mac OS menu bar">
         {([{ id: 'finder', label: 'Apple menu' }, { id: 'file', label: 'File' }, { id: 'window', label: 'Window' }] as const).map(({ id, label }) => (
           <div className="v012-menu" key={id}>
-            <button type="button" aria-label={label} aria-expanded={menu === id} onClick={() => setMenu(menu === id ? null : id)}>
+            <button type="button" aria-label={label} aria-expanded={menu === id} onClick={(event) => {
+              menuTrigger.current = event.currentTarget;
+              setMenu(menu === id ? null : id);
+            }}>
               {id === 'finder' ? <svg className="v012-apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1c0 3-2 5-5 5 0-3 3-5 5-5ZM7 6c2 0 3 1 5 1 1 0 3-1 5-1 2 0 4 1 5 3-4 2-4 7 0 8-1 3-3 6-5 6-2 0-3-1-5-1s-3 1-5 1c-3 0-6-6-6-10 0-4 3-7 6-7Z" /></svg> : label}
             </button>
             {menu === id && <div className="v012-menu-list">
