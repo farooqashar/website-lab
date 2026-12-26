@@ -1,0 +1,43 @@
+.v092-root { color-scheme: dark; background: #06060a; color: #f7f6fd; font-family: system-ui, sans-serif; min-height: 100svh; padding: 0 max(1rem, calc((100% - 82rem) / 2)) 6rem; }
+.v092-root :is(h1, h2, p, ul) { margin: 0; }
+.v092-root .v092-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.v092-root .v092-mast, .v092-root .v092-mast nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; }
+.v092-root .v092-mast { justify-content: space-between; font-size: .78rem; padding: 1rem 0; min-height: 4.25rem; }
+.v092-root .v092-mast span, .v092-root .v092-caption { font: 650 .72rem/1.5 ui-monospace, monospace; letter-spacing: .16em; color: #c0b8f3; text-transform: uppercase; }
+.v092-root a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.v092-root .v092-screen { border: 1px solid #302b3d; border-radius: 1.25rem; overflow: hidden; background: radial-gradient(ellipse at 50% 85%, #242046, #0c0b11 76%); }
+.v092-root .v092-screen[data-chapter="1"] { background: radial-gradient(ellipse at 50% 95%, #2b283a, #0c0b11 68%); }
+.v092-root .v092-screen[data-chapter="2"] { background: radial-gradient(ellipse at 50% 95%, #3b202b, #0c0b11 70%); }
+.v092-root .v092-screen[data-chapter="4"] { background: radial-gradient(ellipse at 50% 25%, #31204e, #0c0b11 76%); }
+.v092-root .v092-screen section { text-align: center; min-height: clamp(27rem, 68svh, 48rem); display: flex; align-items: center; flex-direction: column; justify-content: center; gap: 1rem; padding: clamp(1.3rem, 4vw, 3.5rem); animation: v092-reveal .45s ease-out both; }
+.v092-root h2 { font-weight: 760; font-size: clamp(2.9rem, 9vw, 8rem); line-height: .9; letter-spacing: -.085em; }
+.v092-root h2 em { font-style: normal; color: #c0b8f3; }
+.v092-root section > p:not(.v092-caption) { max-width: 54ch; color: #d1cdda; line-height: 1.5; }
+.v092-root .v092-screen img { width: clamp(8rem, 17vw, 15rem); height: clamp(8rem, 17vw, 15rem); object-fit: cover; border: 1px solid #5a506b; border-radius: 1rem; box-shadow: 0 10px 44px #0009; }
+.v092-root .v092-screen[data-chapter="2"] img { width: clamp(12rem, 30vw, 24rem); }
+.v092-root .v092-stat { font-size: clamp(4rem, 15vw, 12rem); color: #dfd7ff; letter-spacing: -.08em; line-height: 1; font-weight: 760; }
+.v092-root .v092-degrees { list-style: none; padding: 0; color: #d1cdda; }
+.v092-root .v092-degrees li { margin: .35rem 0; }
+.v092-root .v092-degrees time { color: #ffaabe; margin-right: .4rem; }
+.v092-root .v092-projects { display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; gap: .6rem; }
+.v092-root .v092-projects a { padding: .7rem 1rem; border: 1px solid #5a506b; border-radius: .65rem; background: #ffffff0a; }
+.v092-root .v092-projects b { display: block; font-size: 2rem; }
+.v092-root .v092-console { display: flex; justify-content: space-between; align-items: center; gap: .25rem; margin-top: 1rem; }
+.v092-root .v092-console button { cursor: pointer; color: inherit; }
+.v092-root .v092-step { padding: .55rem .7rem; border: 1px solid #433c52; border-radius: 1.5rem; background: #181421; white-space: nowrap; font-size: .8rem; }
+.v092-root .v092-step:hover, .v092-root .v092-projects a:hover { background: #362d46; }
+.v092-root .v092-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+.v092-root .v092-dots button { min-width: 1.75rem; height: 2.2rem; display: grid; place-items: center; background: transparent; border: 0; }
+.v092-root .v092-dots span { width: .45rem; height: .45rem; border-radius: 50%; background: #7d748e; }
+.v092-root .v092-dots button[aria-current] span { background: #e0d9ff; box-shadow: 0 0 0 3px #a092e05c; }
+@keyframes v092-reveal {
+  from { opacity: 0; transform: translateY(.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 460px) {
+  .v092-root .v092-step span { display: none; }
+  .v092-root .v092-step { min-width: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v092-root .v092-screen section { animation: none; }
+}
