@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import {
   education,
@@ -20,10 +20,53 @@ type Spotlight =
 
 type Speed = 'slow' | 'normal' | 'fast';
 
+function captureBandPosition(band: HTMLElement) {
+  const track = band.querySelector<HTMLElement>('.v85-track');
+  const loop = track?.firstElementChild;
+  if (!track || !loop) return;
+
+  const { left, width } = loop.getBoundingClientRect();
+  if (!width) return;
+  const transform = getComputedStyle(track).transform;
+  const translateX = transform === 'none' ? 0 : new DOMMatrix(transform).m41;
+  const offset = ((band.scrollLeft - translateX) % width + width) % width;
+  const headlines = Array.from(loop.children);
+  const starts = headlines.map((headline) => headline.getBoundingClientRect().left - left);
+  const index = starts.reduce((current, start, i) => start <= offset ? i : current, 0);
+  const start = starts[index];
+  const end = starts[index + 1] ?? width;
+  const progress = (offset - start) / (end - start);
+
+  return () => {
+    const pausedLoop = loop.getBoundingClientRect();
+    const pausedStart = headlines[index].getBoundingClientRect().left - pausedLoop.left;
+    const next = headlines[index + 1]?.getBoundingClientRect();
+    const pausedEnd = next ? next.left - pausedLoop.left : pausedLoop.width;
+    const scroll = pausedStart + progress * (pausedEnd - pausedStart);
+    band.scrollLeft = Math.max(0, Math.min(scroll, band.scrollWidth - band.clientWidth));
+  };
+}
+
 export default function KineticMarqueeTicker() {
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState<Speed>('normal');
   const [spotlight, setSpotlight] = useState<Spotlight>({ kind: 'project', index: 0 });
+  const bands = useRef<HTMLElement>(null);
+  const restorePositions = useRef<Array<() => void>>([]);
+
+  useLayoutEffect(() => {
+    if (!paused) return;
+    restorePositions.current.forEach((restore) => restore());
+    restorePositions.current = [];
+  }, [paused]);
+
+  function togglePause() {
+    if (!paused) {
+      restorePositions.current = Array.from(bands.current?.querySelectorAll<HTMLElement>('.v85-band') ?? [])
+        .flatMap((band) => captureBandPosition(band) ?? []);
+    }
+    setPaused(!paused);
+  }
 
   function selectAndHold(next: Spotlight) {
     setSpotlight(next);
@@ -43,7 +86,7 @@ export default function KineticMarqueeTicker() {
             type="button"
             className="v85-ctrl-btn v85-ctrl-primary"
             aria-pressed={paused}
-            onClick={() => setPaused((p) => !p)}
+            onClick={togglePause}
           >
             {paused ? '▶ Play Bands' : '⏸ Pause Bands'}
           </button>
@@ -82,7 +125,7 @@ export default function KineticMarqueeTicker() {
         </div>
       </header>
 
-      <section className="v85-bands" aria-label="Moving headline bands">
+      <section className="v85-bands" aria-label="Moving headline bands" ref={bands}>
         <div className="v85-band v85-band-dark">
           <div className="v85-track">
             {[0, 1].map((dup) => (
