@@ -12,8 +12,9 @@ const folders = [
   { id: 'sent', label: 'Sent / Now', icon: '➤' },
 ] as const;
 type Folder = typeof folders[number]['id'];
-type Message = { id: string; folder: Folder; sender: string; subject: string; date: string; preview: string; body: ReactNode; pinned?: boolean; attachment?: boolean };
+type Message = { id: string; folder: Folder; sender: string; subject: string; date: string; preview: string; body: ReactNode; bodyText: readonly string[]; pinned?: boolean; attachment?: boolean };
 const external = { target: '_blank', rel: 'noopener noreferrer' };
+const featured = recentProjects.slice(0, 2);
 
 function ProjectLink({ project }: { project: Project }) {
   return <GoalLink variantId={variantId} goal="project" label={project.title} href={project.href} {...external}>{project.title} ↗</GoalLink>;
@@ -22,31 +23,38 @@ function ProjectLink({ project }: { project: Project }) {
 const messages: readonly Message[] = [
   {
     id: 'welcome', folder: 'inbox', sender: profile.name, subject: 'Welcome to my portfolio inbox', date: 'Pinned', preview: profile.subtitle, pinned: true, attachment: true,
-    body: <><h3>Two projects to start with</h3><ul>{recentProjects.slice(0, 2).map((project) => <li key={project.id}><ProjectLink project={project} /> — {project.description}</li>)}</ul><h3>About me</h3><p>{profile.about}</p></>,
+    body: <><h3>Two projects to start with</h3><ul>{featured.map((project) => <li key={project.id}><ProjectLink project={project} /> — {project.description}</li>)}</ul><h3>About me</h3><p>{profile.about}</p></>,
+    bodyText: [profile.about, ...featured.flatMap(({ title, description }) => [title, description])],
   },
   ...recentProjects.map((project): Message => ({
     id: project.id, folder: 'projects', sender: profile.name, subject: `Project: ${project.title}`, date: 'Recent', preview: project.description,
     body: <><p>{project.description}</p><p><strong>Built with:</strong> {project.tags.join(' · ')}</p><ProjectLink project={project} /></>,
+    bodyText: project.tags,
   })),
   {
     id: 'archive', folder: 'projects', sender: profile.name, subject: 'From the project archives', date: 'Archive', preview: 'A collection of earlier side projects, demos, and code.',
     body: <ul>{earlierProjects.map((project) => <li key={project.title}><ProjectLink project={project} /> — {project.description}</li>)}</ul>,
+    bodyText: earlierProjects.flatMap(({ title, description }) => [title, description]),
   },
   ...experience.map(({ company, title, dates, location, highlights }, index): Message => ({
     id: `job-${index}`, folder: 'experience', sender: profile.name, subject: `${title} at ${company}`, date: dates, preview: highlights[0],
     body: <><p><strong>{company}</strong> · {location}</p><ul>{highlights.map((point) => <li key={point}>{point}</li>)}</ul></>,
+    bodyText: [location, ...highlights],
   })),
   ...education.map(({ degree, school, dates }, index): Message => ({
     id: `school-${index}`, folder: 'education', sender: profile.name, subject: degree, date: dates, preview: school,
     body: <><p>{school}</p>{school.startsWith('Massachusetts Institute') && <><h3>Selected MIT coursework</h3><ul>{coursework.map((course) => <li key={course}>{course}</li>)}</ul></>}</>,
+    bodyText: school.startsWith('Massachusetts Institute') ? coursework : [],
   })),
   ...lifeHappenings.map(({ chapter, events }, index): Message => ({
     id: `life-${index}`, folder: 'education', sender: profile.name, subject: `Life chapter: ${chapter}`, date: 'Life notes', preview: events[0],
     body: <ul>{events.map((event) => <li key={event}>{event}</li>)}</ul>,
+    bodyText: events,
   })),
   {
     id: 'now', folder: 'sent', sender: profile.name, subject: 'What I’m up to now', date: profile.nowUpdate.lastUpdated, preview: profile.nowUpdate.intro,
     body: <><p>{profile.nowUpdate.intro}</p><ul>{profile.nowUpdate.items.map(({ text }) => <li key={text}>{text}</li>)}</ul><p>{profile.nowUpdate.contactPrompt}</p></>,
+    bodyText: [...profile.nowUpdate.items.map(({ text }) => text), profile.nowUpdate.contactPrompt],
   },
 ];
 
@@ -71,7 +79,7 @@ export default function PortfolioInbox() {
   const reading = useRef<HTMLElement>(null);
   const filter = query.trim().toLowerCase();
   const inFolder = (message: Message, id: Folder) => id === 'inbox' || message.folder === id;
-  const shown = messages.filter((message) => inFolder(message, folder) && [message.sender, message.subject, message.preview, message.date].some((text) => text.toLowerCase().includes(filter)));
+  const shown = messages.filter((message) => inFolder(message, folder) && [message.sender, message.subject, message.preview, message.date, ...message.bodyText].some((text) => text.toLowerCase().includes(filter)));
   const active = shown.find(({ id }) => id === selected);
 
   function open(id: string) {
