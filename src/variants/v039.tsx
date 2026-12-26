@@ -33,7 +33,12 @@ export default function KnowledgeGraph() {
   const outer = ring(second, 340, 265, 0.5);
 
   const canvas = useRef<HTMLDivElement>(null);
+  const refocus = useRef(false);
   useEffect(() => centerScroll(canvas.current, CX / 800), [center]);
+  useEffect(() => {
+    if (refocus.current) canvas.current?.querySelector<SVGGElement>('.v39-center')?.focus({ preventScroll: true });
+    refocus.current = false;
+  }, [center]);
 
   function visit(key: string) {
     setTrail((old) => old[old.length - 1] === key ? old : [...old.slice(-5), key]);
@@ -44,7 +49,7 @@ export default function KnowledgeGraph() {
     return (
       <g key={key} className={`v39-node v39-${size} ${projectByTitle.has(key) ? 'v39-project' : 'v39-tech'}`} style={{ transform: `translate(${x}px, ${y}px)` }}
         role="button" tabIndex={0} aria-label={`Explore ${key}`} onClick={() => visit(key)}
-        onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); visit(key); } }}>
+        onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); refocus.current = key !== center; visit(key); } }}>
         <circle r={radius} />
         <text y={size === 'center' ? radius + 20 : size === 'near' ? radius + 15 : radius + 12}>{key}</text>
       </g>
