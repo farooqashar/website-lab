@@ -61,7 +61,7 @@ export const profile = {
     },
     {
       "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/ashar-f-415249131/"
+      "href": "https://www.linkedin.com/in/farooqashar/"
     },
     {
       "label": "X",
