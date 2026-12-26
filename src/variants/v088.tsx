@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import {
   coursework,
@@ -32,6 +32,25 @@ const PANES: readonly {
 
 export default function StainedGlassMosaic() {
   const [active, setActive] = useState<PaneId>('projects');
+
+  function navigateTabs(event: KeyboardEvent<HTMLElement>) {
+    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const index = tabs.findIndex((tab) => tab === event.target);
+    if (index < 0) return;
+
+    let next: number;
+    switch (event.key) {
+      case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+      case 'ArrowRight': next = (index + 1) % tabs.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = tabs.length - 1; break;
+      default: return;
+    }
+
+    event.preventDefault();
+    setActive(PANES[next].id);
+    tabs[next].focus();
+  }
 
   return (
     <main className="v88-glass">
@@ -74,7 +93,7 @@ export default function StainedGlassMosaic() {
           </div>
         </header>
 
-        <section className="v88-window-grid" role="tablist" aria-label="Stained glass panes">
+        <section className="v88-window-grid" role="tablist" aria-label="Stained glass panes" onKeyDown={navigateTabs}>
           {PANES.map((pane) => {
             const isSelected = active === pane.id;
             return (
@@ -83,6 +102,9 @@ export default function StainedGlassMosaic() {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
+                id={`v088-tab-${pane.id}`}
+                aria-controls="v088-panel"
+                tabIndex={isSelected ? 0 : -1}
                 className={`v88-pane v88-tone-${pane.tone}${isSelected ? ' is-lit' : ''}`}
                 onClick={() => setActive(pane.id)}
               >
@@ -94,7 +116,7 @@ export default function StainedGlassMosaic() {
           })}
         </section>
 
-        <section className="v88-inscription" role="tabpanel" aria-live="polite">
+        <section className="v88-inscription" id="v088-panel" role="tabpanel" aria-labelledby={`v088-tab-${active}`} aria-live="polite" tabIndex={0}>
           {active === 'projects' && (
             <div className="v88-panel">
               <div className="v88-panel-head">

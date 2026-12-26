@@ -19,7 +19,7 @@
 .v091-root .v091-preview { background: radial-gradient(ellipse at top right, #345244, #14241d 60%); color: #f4f9ef; padding: 1.1rem; border: 1px solid #596b62; border-radius: 1.35rem; box-shadow: 0 2rem 6rem -3rem #254d36a0; }
 .v091-root .v091-preview-bar, .v091-root .v091-terminal { font: .72rem/1.5 ui-monospace, monospace; color: #bfcec7; padding: .4rem .4rem 1rem; }
 .v091-root .v091-preview-bar > span, .v091-root .v091-terminal > span { color: var(--green); }
-.v091-root .v091-preview-bar small { float: right; }
+.v091-root .v091-preview-bar small { float: right; font-size: inherit; color: #d5e6da; }
 .v091-root .v091-profile, .v091-root .v091-proof > div { background: #ffffff0c; border: 1px solid #ffffff26; border-radius: .65rem; padding: clamp(.75rem, 2vw, 1.2rem); }
 .v091-root .v091-profile { display: flex; align-items: center; gap: 1rem; }
 .v091-root .v091-profile img { width: 3.4rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
@@ -27,7 +27,7 @@
 .v091-root .v091-proof, .v091-root .v091-use, .v091-root .v091-grid { display: grid; gap: 1rem; }
 .v091-root .v091-proof { grid-template-columns: 1fr 1fr; margin-top: 1rem; }
 .v091-root .v091-proof strong { display: block; color: var(--green); font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.07em; line-height: 1; margin-bottom: .6rem; }
-.v091-root .v091-proof span { display: block; font-size: .84rem; }
+.v091-root .v091-proof span { display: block; color: #e1ebe5; font-size: .9rem; font-weight: 550; }
 .v091-root .v091-terminal { padding: 1rem .4rem .25rem; }
 .v091-root .v091-use { grid-template-columns: 1fr 1fr; padding: clamp(1.25rem, 4vw, 3rem); background: #edf4ea; border: 1px solid var(--line); border-radius: 1.2rem; }
 .v091-root h2 { font-size: clamp(1.85rem, 4vw, 3.2rem); letter-spacing: -.06em; margin: .35rem 0 .8rem; line-height: 1.08; }
@@ -43,5 +43,23 @@
 .v091-root .v091-glyph { background: #e3f2d8; font-weight: 800; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; margin-bottom: .75rem; }
 @media (max-width: 760px) {
   .v091-root :is(.v091-hero, .v091-use, .v091-grid) { grid-template-columns: 1fr; }
+  .v091-root .v091-nav, .v091-root .v091-nav nav { gap: .3rem .8rem; }
+  .v091-root .v091-nav .v091-cta { padding: .55rem .75rem; }
+  .v091-root .v091-hero { gap: .8rem; padding: 1.25rem 0 .85rem; }
+  .v091-root h1 { max-width: none; margin: .55rem 0; }
+  .v091-root .v091-intro > p:not(.v091-kicker) { max-width: none; font-size: 1rem; line-height: 1.4; margin-bottom: .65rem; }
+  .v091-root .v091-intro .v091-cta { padding-inline: .65rem; font-size: .9rem; }
+  .v091-root .v091-text-link { margin: .45rem 0 .1rem .55rem; }
+  .v091-root .v091-preview { padding: .75rem; }
+  .v091-root .v091-preview-bar { padding: 0 .15rem .45rem; }
+  .v091-root :is(.v091-profile, .v091-proof > div) { padding: .5rem .6rem; }
+  .v091-root .v091-profile { gap: .6rem; }
+  .v091-root .v091-profile img { width: 2.4rem; }
+  .v091-root .v091-proof { margin-top: .45rem; gap: .45rem; }
+  .v091-root .v091-proof strong { margin-bottom: .2rem; }
+  .v091-root .v091-proof span { line-height: 1.25; }
+  .v091-root .v091-terminal { padding: .45rem .15rem 0; }
+  .v091-root .v091-use { padding: .9rem; }
+  .v091-root .v091-switch button { min-height: 2.75rem; }
   .v091-root .v091-panel { border-left: 0; border-top: 1px solid #a3b3a8; padding: 1rem 0 0; }
 }

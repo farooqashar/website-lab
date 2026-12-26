@@ -24,6 +24,9 @@
 .v097-root .v097-roles li, .v097-root .v097-projects li { border-bottom: 1px solid var(--line); padding: .45rem 0; font-size: .85rem; }
 .v097-root .v097-roles li p:first-child, .v097-root .v097-projects li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
 .v097-root :is(.v097-roles, .v097-projects) small { margin-left: auto; color: #48627a; }
+.v097-root .v097-roles li { padding-block: .65rem; }
+.v097-root .v097-roles li p:first-child { gap: .3rem .9rem; margin-bottom: .18rem; }
+.v097-root .v097-roles small { color: #284963; font-size: .82rem; font-weight: 650; }
 .v097-root .v097-projects { margin-bottom: .85rem; }
 .v097-root .v097-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
 .v097-root .v097-tags li { font-size: .74rem; background: #f3f6f8; border: 1px solid var(--line); padding: .22rem .4rem; border-radius: .2rem; }
@@ -36,7 +39,9 @@
 }
 @media (max-width: 650px) {
   .v097-root .v097-columns { grid-template-columns: 1fr; }
-  .v097-root .v097-metrics { gap: .3rem; }
-  .v097-root .v097-metrics > div { padding: .45rem .35rem; }
-  .v097-root .v097-metrics dt { font-size: .72rem; }
+  .v097-root .v097-metrics { grid-template-columns: 1fr; gap: .4rem; }
+  .v097-root .v097-metrics > div { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); align-items: center; gap: .65rem; padding: .5rem .65rem; }
+  .v097-root .v097-metrics dd { grid-column: 1; grid-row: 1; }
+  .v097-root .v097-metrics dt { grid-column: 2; grid-row: 1; overflow-wrap: normal; }
+  .v097-root .v097-roles small { margin-left: 0; }
 }

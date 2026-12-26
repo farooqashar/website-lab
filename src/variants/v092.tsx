@@ -55,13 +55,14 @@ export default function KeynoteLaunch() {
         </section>
       </div>
       <nav className="v092-console" aria-label="Keynote controls">
-<button className="v092-step" type="button" aria-label="Previous act" onClick={() => move(-1)}>← <span>Previous</span></button>
+        <button className="v092-step" type="button" aria-label="Previous act" onClick={() => move(-1)}>← <span>Previous</span></button>
+        <p className="v092-count" aria-live="polite">Act {chapter + 1} of {chapters.length}</p>
+        <button className="v092-step" type="button" aria-label="Next act" onClick={() => move(1)}><span>Next act</span> →</button>
         <div className="v092-dots">
           {chapters.map((title, index) => (
             <button key={title} type="button" aria-label={title} aria-current={chapter === index ? 'step' : undefined} title={title} onClick={() => setChapter(index)}><span /></button>
           ))}
         </div>
-<button className="v092-step" type="button" aria-label="Next act" onClick={() => move(1)}><span>Next act</span> →</button>
       </nav>
     </main>
   );

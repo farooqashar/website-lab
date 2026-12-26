@@ -64,6 +64,7 @@
 }
 
 .v83-sheet-controls button {
+  min-height: 2.75rem;
   padding: 0.4rem 0.85rem;
   border: 1px solid var(--v83-ink);
   background: var(--v83-paper);
@@ -285,6 +286,11 @@
 .v83-footer p { font-size: 0.92rem; color: var(--v83-ink); max-width: 44ch; }
 
 @media (max-width: 760px) {
+  .v83-cover { padding: 1.15rem; }
+  .v83-cover-top { gap: 0.55rem; margin-bottom: 0.85rem; }
+  .v83-cover-grid { gap: 1rem; }
+  .v83-cover-links { margin-top: 0.8rem; }
+  .v83-portrait-plane { width: min(100%, 13rem); justify-self: center; }
   .v83-cover-grid,
   .v83-two-col {
     grid-template-columns: 1fr;

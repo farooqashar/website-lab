@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import {
   coursework,
@@ -26,6 +26,25 @@ const OBJECTS: readonly { id: DeskObject; name: string; hint: string }[] = [
 
 export default function IsometricDesk() {
   const [selected, setSelected] = useState<DeskObject>('laptop');
+
+  function navigateTabs(event: KeyboardEvent<HTMLElement>) {
+    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const index = tabs.findIndex((tab) => tab === event.target);
+    if (index < 0) return;
+
+    let next: number;
+    switch (event.key) {
+      case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+      case 'ArrowRight': next = (index + 1) % tabs.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = tabs.length - 1; break;
+      default: return;
+    }
+
+    event.preventDefault();
+    setSelected(OBJECTS[next].id);
+    tabs[next].focus();
+  }
 
   return (
     <main className="v86-isodesk">
@@ -73,12 +92,15 @@ export default function IsometricDesk() {
         <section className="v86-workspace">
           <div className="v86-scene-wrap">
             <p className="v86-scene-hint">Select any object on the isometric desk to inspect it.</p>
-            <div className="v86-desk-surface" role="tablist" aria-label="Desk objects">
+            <div className="v86-desk-surface" role="tablist" aria-label="Desk objects" onKeyDown={navigateTabs}>
               <div className="v86-desk-plane">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={selected === 'laptop'}
+                  id="v086-tab-laptop"
+                  aria-controls="v086-panel"
+                  tabIndex={selected === 'laptop' ? 0 : -1}
                   className={`v86-obj v86-obj-laptop${selected === 'laptop' ? ' is-active' : ''}`}
                   onClick={() => setSelected('laptop')}
                 >
@@ -90,6 +112,9 @@ export default function IsometricDesk() {
                   type="button"
                   role="tab"
                   aria-selected={selected === 'folder'}
+                  id="v086-tab-folder"
+                  aria-controls="v086-panel"
+                  tabIndex={selected === 'folder' ? 0 : -1}
                   className={`v86-obj v86-obj-folder${selected === 'folder' ? ' is-active' : ''}`}
                   onClick={() => setSelected('folder')}
                 >
@@ -101,6 +126,9 @@ export default function IsometricDesk() {
                   type="button"
                   role="tab"
                   aria-selected={selected === 'diploma'}
+                  id="v086-tab-diploma"
+                  aria-controls="v086-panel"
+                  tabIndex={selected === 'diploma' ? 0 : -1}
                   className={`v86-obj v86-obj-diploma${selected === 'diploma' ? ' is-active' : ''}`}
                   onClick={() => setSelected('diploma')}
                 >
@@ -112,6 +140,9 @@ export default function IsometricDesk() {
                   type="button"
                   role="tab"
                   aria-selected={selected === 'passport'}
+                  id="v086-tab-passport"
+                  aria-controls="v086-panel"
+                  tabIndex={selected === 'passport' ? 0 : -1}
                   className={`v86-obj v86-obj-passport${selected === 'passport' ? ' is-active' : ''}`}
                   onClick={() => setSelected('passport')}
                 >
@@ -123,6 +154,9 @@ export default function IsometricDesk() {
                   type="button"
                   role="tab"
                   aria-selected={selected === 'note'}
+                  id="v086-tab-note"
+                  aria-controls="v086-panel"
+                  tabIndex={selected === 'note' ? 0 : -1}
                   className={`v86-obj v86-obj-note${selected === 'note' ? ' is-active' : ''}`}
                   onClick={() => setSelected('note')}
                 >
@@ -134,6 +168,9 @@ export default function IsometricDesk() {
                   type="button"
                   role="tab"
                   aria-selected={selected === 'phone'}
+                  id="v086-tab-phone"
+                  aria-controls="v086-panel"
+                  tabIndex={selected === 'phone' ? 0 : -1}
                   className={`v86-obj v86-obj-phone${selected === 'phone' ? ' is-active' : ''}`}
                   onClick={() => setSelected('phone')}
                 >
@@ -158,7 +195,7 @@ export default function IsometricDesk() {
             </div>
           </div>
 
-          <div className="v86-inspector" role="tabpanel">
+          <div className="v86-inspector" id="v086-panel" role="tabpanel" aria-labelledby={`v086-tab-${selected}`} tabIndex={0}>
             {selected === 'laptop' && (
               <div className="v86-panel">
                 <span className="v86-kicker">INSPECTING // LAPTOP SCREEN</span>

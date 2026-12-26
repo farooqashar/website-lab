@@ -86,7 +86,7 @@
 .v85-bands { border-bottom: 3px solid var(--v85-black); }
 
 .v85-band {
-  overflow: hidden;
+  overflow: clip;
   border-bottom: 2px solid var(--v85-black);
   padding: 0.65rem 0;
 }
@@ -106,9 +106,7 @@
   animation-direction: reverse;
 }
 
-.v85-band:hover .v85-track,
-.v85-band:focus-within .v85-track,
-.v85-paused .v85-track {
+.v85-band:hover .v85-track {
   animation-play-state: paused;
 }
 
@@ -117,10 +115,19 @@
   to { transform: translateX(-50%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .v85-band { overflow-x: auto; }
-  .v85-track { animation: none; }
-  .v85-track-half[aria-hidden='true'] { display: none; }
+.v85-paused .v85-band,
+.v85-band:has(button:focus-visible) {
+  overflow-x: auto;
+}
+
+.v85-paused .v85-track,
+.v85-band:has(button:focus-visible) .v85-track {
+  animation: none;
+}
+
+.v85-paused .v85-track-half[aria-hidden='true'],
+.v85-band:has(button:focus-visible) .v85-track-half[aria-hidden='true'] {
+  display: none;
 }
 
 .v85-track-half {
@@ -149,6 +156,24 @@
 .v85-track-half button:hover,
 .v85-track-half button.is-selected {
   border-color: currentColor;
+}
+
+.v85-track-half button:focus-visible { outline: 2px dashed currentColor; outline-offset: -5px; }
+
+.v85-paused .v85-track-half button,
+.v85-band:has(button:focus-visible) .v85-track-half button {
+  max-width: calc(100vw - 1rem);
+  min-height: 2.75rem;
+  white-space: normal;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v85-band { overflow-x: auto; }
+  .v85-track { animation: none; }
+  .v85-track-half[aria-hidden='true'] { display: none; }
+  .v85-track-half button { max-width: calc(100vw - 1rem); min-height: 2.75rem; white-space: normal; text-align: left; }
+  .v85-ctrl-primary, .v85-speed-group { display: none; }
 }
 
 .v85-tag {
@@ -295,6 +320,10 @@
 .v85-footer-links .v85-accent-link { background: var(--v85-accent); border-color: var(--v85-accent); color: #fff; }
 
 @media (max-width: 820px) {
+  .v85-ctrl-btn,
+  .v85-ctrl-link,
+  .v85-speed-group button { min-height: 2.75rem; }
+  .v85-ctrl-link { display: inline-flex; align-items: center; }
   .v85-reader,
   .v85-static-index {
     grid-template-columns: 1fr;
