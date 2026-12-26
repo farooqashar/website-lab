@@ -63,6 +63,7 @@ export default function GanttTimeline() {
   }, [playing, position]);
 
   function scrub(event: MouseEvent<HTMLDivElement>) {
+    setPlaying(false);
     const box = event.currentTarget.getBoundingClientRect();
     setCursor(Math.min(NOW, from + Math.floor(((event.clientX - box.left) / box.width) * total)));
   }
