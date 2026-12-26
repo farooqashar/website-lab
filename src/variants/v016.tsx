@@ -108,6 +108,8 @@ export default function CodeWorkspace() {
     if (!match) return;
     const row = document.querySelector(`.v016-root .v016-line[data-row="${match.row}"]`);
     if (row instanceof HTMLElement) {
+      const highlights = match.file === 'experience' ? row.querySelector('details') : null;
+      if (highlights) highlights.open = true;
       row.scrollIntoView({ block: 'nearest' });
       row.focus({ preventScroll: true });
     }
