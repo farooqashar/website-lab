@@ -15,10 +15,12 @@
 .v027 .mix-window span { flex: 1; height: .74rem; background: #935365; border-block: 2px solid #d7829e; }
 .v027 .mix-head { position: absolute; inset: auto 24% 0; color: #f4b3ac; background: #8e4b6e80; border: 2px solid #e4a8c26e; border-radius: 18px 18px 0 0; font-size: .73rem; }
 .v027 button { cursor: pointer; }
-.v027 .mix-flip { margin-top: .9rem; border: 1px solid #f0aaac; padding: .4rem .65rem; color: #ffddd2; font-weight: 700; }
+.v027 .mix-flip { margin-top: 1.1rem; min-height: 2.75rem; border: 2px outset #ffddab; padding: .4rem 1.05rem; background: #ffbf87; color: #40253b; font-weight: 800; box-shadow: 0 3px #1a1226; }
+.v027 .mix-flip:hover { background: #ffd6ab; }
+.v027 .mix-flip:active { border-style: inset; }
 .v027 .mix-caption { color: #efc4d1; font: .78rem/1.5 monospace; margin-top: .55rem; }
 .v027 .mix-card { color: #3b2733; background: #fff0d1; border: 2px solid #cda67b; box-shadow: 5px 6px #a75e6b, 0 13px 18px #13091970; }
-.v027 .mix-fold { width: 100%; text-align: left; padding: .55rem .8rem; background: #ebae83; font: 800 .86rem monospace; }
+.v027 .mix-fold { width: 100%; min-height: 2.75rem; text-align: left; padding: .55rem .8rem; background: #ebae83; font: 800 .86rem monospace; }
 .v027 .mix-insert { padding: .8rem; background: repeating-linear-gradient(0deg, transparent 0 26px, #ddb99048 26px 27px); }
 .v027 h2, .v027 h3 { font: italic bold 1.22rem/1.2 "Segoe Print", "Comic Sans MS", Georgia, cursive; }
 .v027 ol { margin: .45rem 0 .7rem; }
@@ -29,4 +31,9 @@
 .v027 .mix-playing > p, .v027 .mix-playing h3 { margin-bottom: .35rem; }
 .v027 .mix-pocket { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: 1.15rem; }
 .v027 a { text-decoration: underline; font-weight: 700; }
+.v027 .mix-pocket a, .v027 .mix-playing a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .18em; }
 @media (max-width: 670px) { .v027 .mix-workspace { grid-template-columns: minmax(0, 1fr); } .v027 .mix-tape-area { width: min(100%, 440px); margin: auto; } }
+@media (max-width: 580px) {
+  .v027 { padding-bottom: 134px; }
+  .v027 ol button { min-height: 2.75rem; align-items: center; }
+}

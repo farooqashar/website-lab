@@ -4,12 +4,12 @@
 .v024 .dmg-bezel { position: relative; border-radius: 13px 13px 42px 13px; background: #5c586e; color: #f4f0f9; padding: 12px clamp(18px, 10vw, 57px) 18px; box-shadow: inset 2px 2px 4px #393747, 0 2px 1px #e9e8ea; }
 .v024 .dmg-bezel-label { display: flex; align-items: center; gap: .45rem; justify-content: end; margin-bottom: 8px; font: 700 .58rem/1.2 monospace; text-align: right; }
 .v024 .dmg-bezel-label span { flex: 1; height: 8px; border-block: 2px solid #ec91ba; }
-.v024 .dmg-lcd { min-height: 211px; background-color: #a4b35b; background-image: radial-gradient(#344c2a40 .65px, transparent .9px); background-size: 4px 4px; color: #1d331a; box-shadow: inset 0 0 13px #2b421c, 0 0 0 4px #454052; padding: 10px clamp(7px, 2.7vw, 16px); font: 700 .83rem/1.32 "Courier New", monospace; }
+.v024 .dmg-lcd { min-height: 211px; background-color: #aab966; background-image: radial-gradient(#344c2a40 .65px, transparent .9px); background-size: 4px 4px; color: #192e16; box-shadow: inset 0 0 13px #2b421c, 0 0 0 4px #454052; padding: 10px clamp(7px, 2.7vw, 16px); font: 700 .9rem/1.32 "Courier New", monospace; }
 .v024 .dmg-power { position: absolute; left: 7px; top: 38%; display: grid; gap: 4px; justify-items: center; font: bold .45rem monospace; }
 .v024 .dmg-power i { width: .47rem; height: .47rem; border-radius: 50%; background: #ff638b; box-shadow: 0 0 6px #ff638b; }
 .v024 .dmg-lcd-brand { font-size: .68rem; letter-spacing: .09em; }
 .v024 h1 { font: 900 clamp(1rem, 4vw, 1.4rem)/1.13 "Courier New", monospace; text-transform: uppercase; border-bottom: 2px solid currentColor; padding-block: .24rem .4rem; margin-bottom: .45rem; }
-.v024 .dmg-menu button { display: flex; gap: .4rem; width: 100%; text-align: left; padding: .18rem .2rem; }
+.v024 .dmg-menu button { display: flex; align-items: center; gap: .4rem; width: 100%; min-height: 2rem; text-align: left; padding: .18rem .35rem; }
 .v024 button { cursor: pointer; }
 .v024 .dmg-menu button[data-cursor="true"], .v024 .dmg-menu button:hover { background: #263d1f; color: #d4e58b; }
 .v024 .dmg-page p + p, .v024 .dmg-page li + li { margin-top: .45rem; }
@@ -18,7 +18,7 @@
 .v024 .dmg-logo strong { font-size: clamp(1.2rem, 5vw, 1.7rem); letter-spacing: -.045em; }
 .v024 .dmg-logo span { font-size: .72rem; margin-left: .2em; }
 .v024 .dmg-controls { display: flex; align-items: center; justify-content: space-between; padding-inline: clamp(1px, 3vw, 14px); }
-.v024 .dmg-dpad { position: relative; display: grid; grid-template: repeat(3, 35px) / repeat(3, 35px); filter: drop-shadow(0 4px 1px #777585); }
+.v024 .dmg-dpad { position: relative; display: grid; grid-template: repeat(3, 44px) / repeat(3, 44px); filter: drop-shadow(0 4px 1px #777585); }
 .v024 .dmg-dpad::before { content: ""; grid-area: 2 / 2; background: #282830; box-shadow: inset 0 0 0 7px #282830; border-radius: 50%; }
 .v024 .dmg-dpad button { background: #282830; color: #edebf5; }
 .v024 .dmg-dpad button[data-direction="up"] { grid-area: 1 / 2; border-radius: 5px 5px 0 0; }
@@ -27,11 +27,17 @@
 .v024 .dmg-dpad button[data-direction="down"] { grid-area: 3 / 2; border-radius: 0 0 5px 5px; }
 .v024 .dmg-dpad button:hover { background: #464652; }
 .v024 .dmg-actions { display: flex; gap: clamp(3px, 2vw, 10px); border-radius: 999px; transform: rotate(-23deg); background: #adabb9; padding: 6px; box-shadow: inset 0 1px 3px #8d8b98; }
-.v024 .dmg-actions button { width: clamp(30px, 12vw, 50px); aspect-ratio: 1; transform: rotate(23deg); background: #962344; color: white; font-weight: 800; border-radius: 50%; box-shadow: inset 2px 2px 2px #d44f76, 2px 3px 2px #5b2035; }
+.v024 .dmg-actions button { width: clamp(44px, 12vw, 50px); aspect-ratio: 1; transform: rotate(23deg); background: #962344; color: white; font-weight: 800; border-radius: 50%; box-shadow: inset 2px 2px 2px #d44f76, 2px 3px 2px #5b2035; }
 .v024 .dmg-actions button:hover { background: #77213f; }
 .v024 .dmg-controls button:active { filter: brightness(.76); }
 .v024 .dmg-manual { text-align: center; margin-top: 16px; font-size: .73rem; }
 .v024 .dmg-ports { display: flex; flex-wrap: wrap; justify-content: center; gap: .38rem .8rem; margin-top: .55rem; }
 .v024 .dmg-speaker { position: absolute; bottom: 23px; right: 28px; display: flex; gap: 7px; transform: rotate(-25deg); z-index: -1; }
 .v024 .dmg-speaker i { width: 3px; height: 32px; border-radius: 4px; background: #777682; box-shadow: 1px 1px #e3e2e7; }
+@media (max-width: 520px) {
+  .v024 { padding-bottom: 136px; }
+  .v024 .dmg-menu button, .v024 .dmg-ports a { min-height: 2.75rem; }
+  .v024 .dmg-ports a { display: inline-flex; align-items: center; }
+  .v024 .dmg-controls { padding-inline: 0; }
+}
 @media (max-width: 365px) { .v024 .dmg-power span { display: none; } }

@@ -15,6 +15,7 @@
 .v34-tag.v34-layer1 { background: #7bdff2; }
 .v34-tag.v34-layer2 { background: #b2f7a8; }
 .v34-scroll { overflow-x: auto; padding: 1rem 0; margin-top: .5rem; }
+.v34-navigator { display: none; }
 .v34-columns { position: relative; height: 2rem; margin-inline: auto; }
 .v34-columns h2 { position: absolute; font: 700 .75rem ui-monospace, monospace; text-transform: uppercase; color: #52627d; }
 .v34-canvas { position: relative; margin-inline: auto; }
@@ -38,3 +39,11 @@
 .v34-manifest span { font: .72rem ui-monospace, monospace; color: #52627d; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .v34-canvas path.v34-hot { animation: none; } }
 @media (max-width: 650px) { .v34-inspector { position: static; } }
+@media (max-width: 1000px) {
+  .v34-navigator { display: grid; gap: .35rem; margin-top: .75rem; padding: .5rem .7rem; border: 1px solid #aabbd6; border-left: .35rem solid #2563eb; background: #f8fbff; font: .875rem/1.4 ui-monospace, monospace; }
+  .v34-navigator p { color: #1d4c93; }
+  .v34-navigator label { display: flex; align-items: center; gap: .5rem; }
+  .v34-navigator select { min-width: 0; flex: 1; min-height: 2.75rem; background: #fff; border: 1px solid #aabbd6; padding: .3rem; }
+  .v34-scroll { border-inline: 1px solid #c0cce1; }
+  .v34-inspector button { min-height: 2.75rem; }
+}

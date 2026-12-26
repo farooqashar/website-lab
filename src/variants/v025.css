@@ -17,7 +17,7 @@
 .v025 tr > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .v025 .arc-run { border-left: 1px dashed #5f4675; padding-left: clamp(10px, 3vw, 20px); min-width: 0; }
 .v025 .arc-tags { color: #74fce1; margin-top: .45rem; font-size: .78rem; }
-.v025 .arc-run a { display: inline-block; background: #74fce1; color: #161128; margin-top: .65rem; padding: .23rem .42rem; font-weight: 900; text-decoration: underline; }
+.v025 .arc-run a { display: inline-flex; align-items: center; min-height: 2.75rem; background: #74fce1; color: #161128; margin-top: .65rem; padding: .23rem .62rem; font-weight: 900; text-decoration: underline; }
 .v025 .arc-control-panel { display: flex; align-items: center; gap: clamp(.55rem, 3vw, 1.6rem); padding: .7rem clamp(.6rem, 3vw, 1.6rem) 1rem; border-block: 3px solid #7a467c; background: linear-gradient(158deg, #50355d, #251b3a); }
 .v025 .arc-stick { position: relative; flex: 0 0 50px; align-self: flex-start; margin-top: 34px; height: 25px; border-radius: 50%; background: #221b29; border: 2px solid #745a79; }
 .v025 .arc-stick i { position: absolute; top: -21px; left: 20px; width: 7px; height: 29px; background: #a99ab8; transform: rotate(12deg); }
@@ -25,7 +25,7 @@
 .v025 fieldset { min-width: 0; }
 .v025 legend { font-size: .82rem; color: #ffe0f5; text-transform: uppercase; margin-bottom: .5rem; }
 .v025 .arc-buttons { display: flex; flex-wrap: wrap; gap: .7rem .95rem; }
-.v025 .arc-buttons label { position: relative; display: grid; justify-items: center; align-content: start; gap: .35rem; width: 4.35rem; text-align: center; font-size: .74rem; line-height: 1.2; cursor: pointer; }
+.v025 .arc-buttons label { position: relative; display: grid; justify-items: center; align-content: start; gap: .4rem; width: 4.35rem; text-align: center; font-size: .8rem; line-height: 1.25; cursor: pointer; }
 .v025 .arc-buttons input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .v025 .arc-push { display: grid; place-items: center; width: 1.95rem; height: 1.95rem; background: radial-gradient(circle at 30% 24%, #ffcae7, #e16eaf 50%, #a04281); color: #261130; font-weight: bold; border-radius: 50%; box-shadow: 0 4px #181220; }
 .v025 .arc-buttons input:checked + .arc-push { background: #ffd663; box-shadow: 0 2px #181220, 0 0 9px #ffc54791; }
@@ -34,7 +34,16 @@
 .v025 .arc-coin-door span { color: #f6a4dc; }
 .v025 .arc-coin-door a { color: #74fce1; text-decoration: underline; }
 @media (max-width: 650px) {
+  .v025 { padding-bottom: 134px; }
+  .v025 .arc-cabinet { display: flex; flex-direction: column; }
+  .v025 .arc-control-panel { order: -1; }
+  .v025 .arc-marquee { order: -2; }
   .v025 .arc-screen { grid-template-columns: minmax(0, 1fr); }
-  .v025 .arc-run { border-left: none; border-top: 1px dashed #5f4675; padding: .75rem 0 0; }
+  .v025 .arc-run { order: -1; border-left: none; border-bottom: 1px dashed #5f4675; padding: 0 0 .85rem; }
+  .v025 fieldset { width: 100%; }
+  .v025 .arc-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem .4rem; }
+  .v025 .arc-buttons label { width: auto; min-height: 2.75rem; overflow-wrap: anywhere; }
+  .v025 .arc-push { width: 2.25rem; height: 2.25rem; }
+  .v025 .arc-coin-door a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
 @media (max-width: 430px) { .v025 .arc-stick { display: none; } }

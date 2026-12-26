@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { earlierProjects, profile, recentProjects, type Project } from '../data/profile';
-import { centerScroll, neighbors, type Edge } from './data-systems';
+import { neighbors, type Edge } from './data-systems';
 import './v039.css';
 
 const id = 39;
@@ -34,7 +34,6 @@ export default function KnowledgeGraph() {
 
   const canvas = useRef<HTMLDivElement>(null);
   const refocus = useRef(false);
-  useEffect(() => centerScroll(canvas.current, CX / 800), [center]);
   useEffect(() => {
     if (refocus.current) canvas.current?.querySelector<SVGGElement>('.v39-center')?.focus({ preventScroll: true });
     refocus.current = false;
@@ -50,8 +49,9 @@ export default function KnowledgeGraph() {
       <g key={key} className={`v39-node v39-${size} ${projectByTitle.has(key) ? 'v39-project' : 'v39-tech'}`} style={{ transform: `translate(${x}px, ${y}px)` }}
         role="button" tabIndex={0} aria-label={`Explore ${key}`} onClick={() => visit(key)}
         onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); refocus.current = key !== center; visit(key); } }}>
-        <circle r={radius} />
-        <text y={size === 'center' ? radius + 20 : size === 'near' ? radius + 15 : radius + 12}>{key}</text>
+        <circle className="v39-hit" r={Math.max(radius, 27)} />
+        <circle className="v39-dot" r={radius} />
+        <text data-edge={x < 150 ? 'left' : x > 650 ? 'right' : undefined} y={size === 'center' ? radius + 20 : size === 'near' ? radius + 15 : radius + 12}>{key}</text>
       </g>
     );
   }

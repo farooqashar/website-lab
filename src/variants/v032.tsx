@@ -118,7 +118,13 @@ export default function TravelAtlas() {
             ))}
             <output>{cursor ? `${coordinate(cursor[0], 'N', 'S')}, ${coordinate(cursor[1], 'E', 'W')}` : 'Move over the chart to take a bearing'}</output>
           </div>
-          <div className="v32-map" ref={chart}>
+          <div className="v32-field-guide">
+            <p>↔ Swipe the chart to pan</p>
+            <label>Find a pin <select value={selected} onChange={(event) => choose(Number(event.target.value))}>
+              {places.map((item, index) => <option key={item.key} value={index}>{index + 1} · {item.name}</option>)}
+            </select></label>
+          </div>
+          <div className="v32-map" ref={chart} role="region" aria-label="Navigable chart" tabIndex={0}>
             <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Map: ${view.name}`} onPointerMove={track}>
               {meridians.map((lon) => <g key={lon}><line x1={point(lon, 0)[0]} x2={point(lon, 0)[0]} y1="0" y2={H} /><text x={point(lon, 0)[0] + 4} y="14">{coordinate(lon, 'E', 'W')}</text></g>)}
               {parallels.map((lat) => <g key={lat}><line y1={point(0, lat)[1]} y2={point(0, lat)[1]} x1="0" x2={W} /><text x="4" y={point(0, lat)[1] - 4}>{coordinate(lat, 'N', 'S')}</text></g>)}
@@ -136,8 +142,9 @@ export default function TravelAtlas() {
                 <g key={item.key} className="v32-marker" role="button" tabIndex={0} aria-label={item.name} aria-pressed={selected === item.index}
                   onClick={() => choose(item.index)}
                   onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(item.index); } }}>
-                  <circle cx={item.xy[0]} cy={item.xy[1]} r="14" />
-                  <text x={item.xy[0]} y={item.xy[1] + 5}>{item.index + 1}</text>
+                  <circle className="v32-hit" cx={item.xy[0]} cy={item.xy[1]} r="28" />
+                  <circle className="v32-pin" cx={item.xy[0]} cy={item.xy[1]} r="14" />
+                  <text x={item.xy[0]} y={item.xy[1]} dominantBaseline="central">{item.index + 1}</text>
                 </g>
               ))}
             </svg>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { experience, profile, recentProjects } from '../data/profile';
 import { lineage, type Edge } from './data-systems';
@@ -75,6 +75,14 @@ export default function ArchitectureDag() {
   const active = selected ? lineage(edges, selected) : null;
   const node = nodes.find((item) => item.key === selected);
   const connected = nodes.filter((item) => item.key !== selected && active?.has(item.key));
+  const viewport = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const item = selected ? positions.get(selected) : undefined;
+    const graph = viewport.current;
+    if (item && graph?.clientWidth && graph.scrollWidth > graph.clientWidth) {
+      graph.scrollLeft = item.x - (graph.clientWidth - NODE_W) / 2;
+    }
+  }, [selected]);
 
   return (
     <main className="v34">
@@ -103,7 +111,18 @@ export default function ArchitectureDag() {
         ) : <p>No trace active. Pick a node in the graph.</p>}
       </div>
 
-      <div className="v34-scroll" role="region" aria-label="Dependency graph" tabIndex={0}>
+      <div className="v34-navigator">
+        <p>↔ Swipe to pan from skills to roles to systems.</p>
+        <label>Find a node <select value={selected ?? ''} onChange={(event) => setSelected(event.target.value || null)}>
+          <option value="">Choose a node</option>
+          {['Skills', 'Roles', 'Systems'].map((label, layer) => (
+            <optgroup key={label} label={label}>
+              {nodes.filter((item) => item.layer === layer).map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
+            </optgroup>
+          ))}
+        </select></label>
+      </div>
+      <div className="v34-scroll" ref={viewport} role="region" aria-label="Dependency graph" tabIndex={0}>
         <div className="v34-columns" style={{ width: WIDTH }}>
           {['Layer 0 · Skills', 'Layer 1 · Roles', 'Layer 2 · Systems shipped'].map((title, index) => <h2 key={title} style={{ left: columns[index] }}>{title}</h2>)}
         </div>

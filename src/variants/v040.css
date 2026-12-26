@@ -5,7 +5,9 @@
 .v40-head a { background: #fff; border-radius: 99px; padding: .25rem .8rem; }
 .v40-now { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; align-items: center; padding: 2rem 0; }
 .v40-now h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
-.v40-temp { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 300; color: #fff; text-shadow: 0 2px 10px #10324f66; line-height: 1.3; }
+.v40-temp { display: flex; align-items: center; gap: .3em; font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 400; color: #10324f; line-height: 1.3; }
+.v40-weather-icon { display: block; width: 1.8rem; height: 1.8rem; flex: none; }
+.v40-temp .v40-weather-icon { width: 1.25em; height: 1.25em; }
 .v40-dials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; text-align: center; }
 .v40-dials li { background: #ffffffd0; border-radius: 1rem; padding: .7rem .4rem; }
 .v40-dials strong { display: block; font-size: .8rem; line-height: 1.2; }
@@ -21,17 +23,16 @@
 .v40-forecast { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin-bottom: .7rem; }
 .v40-forecast button { display: flex; flex-direction: column; align-items: center; padding: .7rem .3rem; border-radius: .8rem; background: #e5f2fb; cursor: pointer; border: 2px solid transparent; }
 .v40-forecast button[aria-pressed="true"] { border-color: #ff7a3d; background: #fff3e6; }
-.v40-forecast span { font-size: 1.8rem; }
+.v40-forecast .v40-weather-icon { width: 2rem; height: 2rem; margin: 0 auto .25rem; }
 .v40-forecast small { font-size: .7rem; }
 .v40-panel label { display: block; }
 .v40-panel label b { font-size: 1.6rem; margin-left: .4rem; }
 .v40-panel input { width: 100%; accent-color: #ff7a3d; }
-.v40-strip { display: flex; gap: .3rem; overflow-x: auto; padding: .4rem 0; }
-.v40-strip button { flex: 1 0 3.6rem; border-radius: .6rem; padding: .3rem; font-size: .8rem; background: #e5f2fb; cursor: pointer; }
-.v40-strip button span { display: block; font-size: 1.3rem; }
+.v40-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr)); gap: .35rem; padding: .4rem 0 .65rem; }
+.v40-strip button { display: grid; justify-items: center; align-content: center; min-height: 3.25rem; border-radius: .6rem; padding: .25rem; font-size: .8rem; background: #e5f2fb; cursor: pointer; }
 .v40-strip button[aria-pressed="true"] { background: #10324f; color: #fff; }
 .v40-reading { border-top: 2px dashed #10324f33; padding-top: .7rem; min-height: 8rem; }
-.v40-reading > p { font-size: 1.2rem; font-weight: 700; }
+.v40-reading > p { display: flex; align-items: center; gap: .4rem; font-size: 1.2rem; font-weight: 700; }
 .v40-reading li { padding: .2rem 0; }
 .v40-reading small { opacity: .7; }
 .v40-stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: .6rem; }
@@ -40,3 +41,4 @@
 .v40-stations p { font-size: .82rem; }
 @media (prefers-reduced-motion: reduce) { .v40-dial i { animation: none; } }
 @media (max-width: 800px) { .v40-now { grid-template-columns: minmax(0, 1fr); } .v40-dials, .v40-forecast { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .v40-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
