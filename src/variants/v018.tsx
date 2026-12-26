@@ -41,9 +41,13 @@ function Drawer({ record, close }: { record: Record; close: () => void }) {
     if (element && !element.open) element.showModal();
     return () => element?.close();
   }, []);
-  return <dialog className="v018-drawer" ref={dialog} aria-labelledby="v018-record-title" onCancel={(event) => { event.preventDefault(); close(); }} onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
+  function dismiss() {
+    dialog.current?.close();
+    close();
+  }
+  return <dialog className="v018-drawer" ref={dialog} aria-labelledby="v018-record-title" onCancel={(event) => { event.preventDefault(); dismiss(); }} onClick={(event) => { if (event.target === event.currentTarget) dismiss(); }}>
     <article>
-      <header><span>RECORD DETAILS</span><button type="button" aria-label="Close record" onClick={close}>×</button></header>
+      <header><span>RECORD DETAILS</span><button type="button" aria-label="Close record" onClick={dismiss}>×</button></header>
       <h2 id="v018-record-title">{record.name}</h2>
       <dl><dt>Category</dt><dd>{record.category}</dd><dt>Summary</dt><dd>{record.description}</dd>{record.tags.length > 0 && <><dt>Tags</dt><dd><Tags values={record.tags} /></dd></>}</dl>
       {record.details && <ul>{record.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
@@ -89,7 +93,11 @@ export default function AirtablePortfolio() {
         <table>
           <caption className="v018-sr">{view}</caption>
           <thead><tr>{columns.map(({ key, label }) => <th scope="col" key={key} aria-sort={sort?.column === key ? sort.direction : undefined}><button type="button" onClick={() => order(key)}>{label} <span aria-hidden="true">{sort?.column === key ? sort.direction === 'ascending' ? '↑' : '↓' : '↕'}</span></button></th>)}<th scope="col">Tags</th></tr></thead>
-          <tbody>{shown.map((row, index) => <tr key={row.id} onClick={(event) => { if (!(event.target instanceof Element) || !event.target.closest('a, button')) setSelected(row); }}>
+          <tbody>{shown.map((row, index) => <tr key={row.id} onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest('a, button')) return;
+            event.currentTarget.querySelector('button')?.focus({ preventScroll: true });
+            setSelected(row);
+          }}>
             <th scope="row"><div><span aria-hidden="true">{index + 1}</span><button type="button" onClick={() => setSelected(row)}>{row.name}</button>{row.project && <ProjectLink project={row.project} />}</div></th><td>{row.category}</td><td>{row.description}</td><td>{row.tags.length ? <Tags values={row.tags.slice(0, 4)} /> : '—'}</td>
           </tr>)}</tbody>
         </table>
