@@ -28,7 +28,7 @@ const slot = (index: number) => `${index < 5 ? 'A' : 'B'}${index % 5 + 1}`;
 
 function advance(player: Player): Player {
   const [record, ...queue] = player.queue;
-  return record ? { record, queue, playing: true, elapsed: 0 } : { ...player, playing: false };
+  return record ? { record, queue, playing: player.playing, elapsed: 0 } : { ...player, playing: false };
 }
 
 export default function VinylRecordJukebox() {
@@ -58,7 +58,7 @@ export default function VinylRecordJukebox() {
   function togglePlay() {
     setPlayer((current) => {
       if (current.playing) return { ...current, playing: false };
-      if (!current.record || (current.elapsed === duration && current.queue.length)) return advance(current);
+      if (!current.record || (current.elapsed === duration && current.queue.length)) return advance({ ...current, playing: true });
       return { ...current, playing: true, elapsed: current.elapsed === duration ? 0 : current.elapsed };
     });
   }
