@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
 import { education, experience, profile, recentProjects } from '../data/profile';
 import './v071.css';
@@ -13,6 +13,11 @@ const topics = [
 const tapbacks = [['❤️', 'Love'], ['👍', 'Like'], ['‼️', 'Emphasize']] as const;
 type Topic = typeof topics[number]['id'];
 type Tapback = typeof tapbacks[number][0];
+
+function focusReply(reply: HTMLElement | null) {
+  reply?.scrollIntoView({ block: 'nearest' });
+  reply?.focus({ preventScroll: true });
+}
 
 function Reply({ topic }: { topic: Topic }) {
   switch (topic) {
@@ -45,14 +50,17 @@ export default function IMessage() {
   const lastReply = useRef<HTMLElement>(null);
   const featured = recentProjects[0];
 
+  useEffect(() => {
+    if (conversation.length) focusReply(lastReply.current);
+  }, [conversation.length]);
+
   function send(topic: Topic) {
     if (conversation.includes(topic)) {
-      document.getElementById(`imsg71-${topic}`)?.scrollIntoView({ block: 'nearest' });
+      focusReply(document.getElementById(`imsg71-${topic}`));
       return;
     }
     setConversation([...conversation, topic]);
     setMenu(undefined);
-    requestAnimationFrame(() => lastReply.current?.scrollIntoView({ block: 'nearest' }));
   }
 
   function reaction(id: string) {
@@ -108,7 +116,7 @@ export default function IMessage() {
             <p className="bubble outgoing">Good thing I have questions.</p>
             {!conversation.length && <p className="receipt">Delivered</p>}
             {conversation.map((id, index) => (
-              <section key={id} id={`imsg71-${id}`} ref={index === conversation.length - 1 ? lastReply : undefined}>
+              <section key={id} id={`imsg71-${id}`} tabIndex={-1} ref={index === conversation.length - 1 ? lastReply : undefined}>
                 {index === 0 && <p className="date-label">Just now</p>}
                 <p className="bubble outgoing">{topics.find((topic) => topic.id === id)?.question}</p>
                 <div className="incoming"><div className="bubble"><Reply topic={id} /></div>{reaction(id)}</div>
