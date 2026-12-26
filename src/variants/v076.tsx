@@ -5,6 +5,10 @@ import './v076.css';
 
 const tracks = recentProjects.slice(0, 6);
 
+function SkipIcon({ previous = false }: { previous?: boolean }) {
+  return <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path d={previous ? 'M4 4h2v12H4zm12 0v12L7 10z' : 'M14 4h2v12h-2zM4 4l9 6-9 6z'} /></svg>;
+}
+
 export default function ArtistProfile() {
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -35,6 +39,12 @@ export default function ArtistProfile() {
             <GoalLink variantId={76} goal="contact" label="Email" href={profile.contactLinks[0].href}>Email</GoalLink>
             <span>PORTFOLIO IN TRACKS</span>
           </div>
+          <section className="player" aria-label="Project player">
+            <span className="art" style={{ backgroundColor: track.color }} aria-hidden="true">{track.glyph}</span>
+            <div className="now" aria-live="polite"><strong>{track.title}</strong><small>{playing ? 'Now featuring' : 'Ready to explore'} · Project preview, no audio</small></div>
+            <div className="controls"><button type="button" aria-label="Previous track" onClick={() => skip(-1)}><SkipIcon previous /></button><button className="play" type="button" aria-label={playing ? 'Pause' : 'Play'} onClick={() => play(selected)}>{playing ? 'Ⅱ' : '▶'}</button><button type="button" aria-label="Next track" onClick={() => skip(1)}><SkipIcon /></button></div>
+            <GoalLink variantId={76} goal="project" label={track.title} href={track.href}>Open ↗</GoalLink>
+          </section>
           <section id="spot76-popular">
             <h2>Popular</h2>
             <ol className="tracks">{tracks.map((item, index) => (
@@ -61,12 +71,6 @@ export default function ArtistProfile() {
           </section>
         </div>
       </div>
-      <section className="player" aria-label="Project player">
-        <span className="art" style={{ backgroundColor: track.color }} aria-hidden="true">{track.glyph}</span>
-        <div className="now" aria-live="polite"><strong>{track.title}</strong><small>{playing ? 'Now featuring' : 'Ready to explore'} · Project preview, no audio</small></div>
-        <div className="controls"><button type="button" aria-label="Previous track" onClick={() => skip(-1)}>⏮</button><button className="play" type="button" aria-label={playing ? 'Pause' : 'Play'} onClick={() => play(selected)}>{playing ? 'Ⅱ' : '▶'}</button><button type="button" aria-label="Next track" onClick={() => skip(1)}>⏭</button></div>
-        <GoalLink variantId={76} goal="project" label={track.title} href={track.href}>Open ↗</GoalLink>
-      </section>
     </main>
   );
 }

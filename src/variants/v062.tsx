@@ -33,17 +33,25 @@ export default function TastingMenu() {
             <GoalLink variantId={62} goal="contact" label={profile.contactLinks[0].label} href={profile.contactLinks[0].href}>Email ↗</GoalLink>
           </nav>
         </header>
+        <nav className="menu-course-index" aria-label="Jump to a course">
+          <a href="#v062-chef">01 · About</a>
+          <a href="#v062-education">02 · Education</a>
+          <a href="#v062-experience">03 · Experience</a>
+          <a href="#v062-projects">04 · Projects</a>
+          <a href="#v062-archive">05 · Archive</a>
+          <a href="#v062-skills">06 · Skills</a>
+        </nav>
         <div className="menu-courses">
-          <section className="menu-course">
+          <section className="menu-course" id="v062-chef">
             <p className="menu-caption">01 · Amuse-bouche</p><h2>From the chef</h2>
             <p>{profile.about}</p>
             <p className="menu-note">{profile.nowUpdate.items[0].text} <a href={profile.nowUpdate.href}>Read /now ↗</a></p>
           </section>
-          <section className="menu-course">
+          <section className="menu-course" id="v062-education">
             <p className="menu-caption">02 · First course</p><h2>Cambridge beginnings</h2>
             <ul className="menu-dishes">{education.map(({ degree, school, dates }) => <li key={degree}><h3>{degree}</h3><p>{school} · {dates}</p></li>)}</ul>
           </section>
-          <section className="menu-course">
+          <section className="menu-course" id="v062-experience">
             <p className="menu-caption">03 · Main course</p><h2>Time in the kitchen</h2>
             <ul className="menu-dishes">{experience.map(({ company, title, dates }) => <li key={company}><h3>{company}</h3><p>{title} · {dates}</p></li>)}</ul>
           </section>
@@ -55,12 +63,12 @@ export default function TastingMenu() {
             </div>
             <ProjectCourse projects={recentProjects} showStack={showStack} />
           </section>
-          <section className="menu-course">
+          <section className="menu-course" id="v062-archive">
             <p className="menu-caption">05 · Dessert</p><h2>House classics</h2>
             <ProjectCourse projects={earlierProjects.slice(0, 4)} showStack={showStack} />
             <details><summary>More from the archive</summary><ProjectCourse projects={earlierProjects.slice(4)} showStack={showStack} /></details>
           </section>
-          <section className="menu-course">
+          <section className="menu-course" id="v062-skills">
             <p className="menu-caption">06 · Digestif</p><h2>The pantry</h2>
             <dl className="menu-dishes">{skills.map(({ group, tags }) => <div key={group}><dt>{group}</dt><dd>{tags.join(' · ')}</dd></div>)}</dl>
           </section>

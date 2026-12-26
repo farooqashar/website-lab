@@ -31,7 +31,12 @@
 .v062-menu details > ul { margin-top: .65rem; }
 .v062-menu .menu-check { margin-top: 1.8rem; padding-top: 1.5rem; border-top: 3px double var(--rule); text-align: center; }
 .v062-menu .menu-signature { color: var(--wine); font: italic 1.35rem Georgia, serif; }
+.v062-menu .menu-course-index { display: none; }
 @media (max-width: 44rem) {
+  .v062-menu .menu-course-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; margin-top: .8rem; }
+  .v062-menu .menu-course-index a { display: flex; align-items: center; min-height: 2.75rem; padding: .25rem .45rem; border: 1px solid var(--rule); font: 700 .78rem system-ui, sans-serif; }
+  .v062-menu .menu-course { scroll-margin-top: .85rem; }
+  .v062-menu .menu-pairing button { min-height: 2.75rem; }
   .v062-menu .menu-courses { grid-template-columns: minmax(0, 1fr); }
   .v062-menu .menu-course:nth-child(2) { border-top: 1px solid var(--rule); }
 }

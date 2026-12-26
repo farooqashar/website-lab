@@ -40,6 +40,15 @@
 .spot76 .player { position: fixed; z-index: 3; bottom: max(5.45rem, calc(env(safe-area-inset-bottom) + 4.75rem)); inset-inline: max(.6rem, calc((100% - 78rem) / 2)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: .4rem .75rem; padding: .56rem .7rem; border: 1px solid #434343; border-radius: .55rem; background: #1e1e1e; box-shadow: 0 5px 24px #0008; }
 .spot76 .controls { display: flex; align-items: center; gap: .35rem; }
 .spot76 .player .play { width: 1.85rem; font-size: .76rem; }
-.spot76 .controls button:not(.play) { min-width: 1.25rem; }
+.spot76 .controls button:not(.play) { display: grid; place-items: center; min-width: 1.25rem; }
 .spot76 .now strong { display: block; overflow-wrap: anywhere; font-size: .85rem; }
-@media (max-width: 490px) { .spot76 .player { gap: .35rem; padding: .45rem; } .spot76 .player .art { width: 1.85rem; } .spot76 .player small { font-size: .65rem; } }
+@media (max-width: 600px) {
+  .spot76 { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+  .spot76 .player { position: static; grid-template-columns: auto minmax(0, 1fr) auto; gap: .4rem .65rem; padding: .65rem; }
+  .spot76 .player .art { width: 2rem; }
+  .spot76 .player > a { display: grid; align-items: center; min-height: 2.75rem; }
+  .spot76 .controls { grid-row: 2; grid-column: 1 / -1; justify-content: center; }
+  .spot76 .controls button, .spot76 .controls button:not(.play) { min-width: 2.75rem; min-height: 2.75rem; }
+  .spot76 .tracks li { grid-template-columns: 2.5rem 2.55rem minmax(0, 1fr) auto; }
+  .spot76 .track-select { min-height: 2.5rem; }
+}

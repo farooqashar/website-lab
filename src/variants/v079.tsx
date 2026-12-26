@@ -80,13 +80,15 @@ export default function GitHubPortfolio() {
           {(tab === 'Overview' || tab === 'Timeline') && <>
             <section className="activity"><h2>{milestones.length} milestones in this portfolio</h2>
               <div className="graph-box">
-                <div className="years" aria-hidden="true"><span>2019</span><span>2021</span><span>2023</span><span>2025</span></div>
-                <div className="graph" role="group" aria-label="Career milestone activity grid">{Array.from({ length: 91 }, (_, index) => {
-                  const cell = cells.get(index);
-                  return cell
-                    ? <button key={index} type="button" title={`${cell.date}: ${cell.title}`} aria-label={`${cell.date}: ${cell.title}`} aria-pressed={selected === index} onPointerEnter={() => setPreview(index)} onPointerLeave={() => setPreview(undefined)} onFocus={() => setPreview(index)} onBlur={() => setPreview(undefined)} onClick={() => setSelected(selected === index ? undefined : index)} />
-                    : <span key={index} aria-hidden="true" />;
-                })}</div>
+                <div className="graph-scroll">
+                  <div className="years" aria-hidden="true"><span>2019</span><span>2021</span><span>2023</span><span>2025</span></div>
+                  <div className="graph" role="group" aria-label="Career milestone activity grid">{Array.from({ length: 91 }, (_, index) => {
+                    const cell = cells.get(index);
+                    return cell
+                      ? <button key={index} type="button" title={`${cell.date}: ${cell.title}`} aria-label={`${cell.date}: ${cell.title}`} aria-pressed={selected === index} onPointerEnter={() => setPreview(index)} onPointerLeave={() => setPreview(undefined)} onFocus={() => setPreview(index)} onBlur={() => setPreview(undefined)} onClick={() => setSelected(selected === index ? undefined : index)} />
+                      : <span key={index} aria-hidden="true" />;
+                  })}</div>
+                </div>
                 <p className="graph-detail" aria-live="polite">{featured ? <><b>{featured.date} · {featured.title}</b> — {featured.detail}</> : 'Hover over or select a green square to inspect a milestone.'}</p>
               </div>
             </section>

@@ -20,9 +20,9 @@
 .v063-cafe .cafe-sign em { color: #ffdaa0; }
 .v063-cafe .cafe-order { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem 1.1rem; padding: .7rem .45rem; margin: 1.4rem 0; border-block: 3px double #dfd7b481; }
 .v063-cafe a { color: #ffdc9c; text-decoration: underline; text-underline-offset: .17em; }
-.v063-cafe .cafe-board h2 { margin: .55rem 0; font: italic 700 clamp(1.85rem, 6vw, 3.25rem)/1.1 Georgia, serif; }
+.v063-cafe .cafe-board h2 { margin: .9rem 0 .55rem; color: #fff5db; font: italic 700 clamp(1.85rem, 6vw, 3.25rem)/1.1 Georgia, serif; }
 .v063-cafe .cafe-filter { display: flex; flex-wrap: wrap; gap: .45rem; }
-.v063-cafe .cafe-filter button { border: 1px dashed #eee2b9a0; padding: .45rem .65rem; border-radius: .25rem .1rem; cursor: pointer; }
+.v063-cafe .cafe-filter button { border: 1px dashed #eee2b9c9; padding: .45rem .65rem; border-radius: .25rem .1rem; cursor: pointer; }
 .v063-cafe .cafe-filter button:hover { border-style: solid; }
 .v063-cafe .cafe-filter button[aria-pressed="true"] { background: #ffdc9c; border-color: #ffdc9c; color: #24332a; font-weight: 700; }
 .v063-cafe .cafe-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1rem, 4vw, 2.6rem); }
@@ -33,5 +33,6 @@
 .v063-cafe .cafe-loyalty h2 { font: italic 700 1.5rem Georgia, serif; }
 .v063-cafe .cafe-links { display: flex; flex-wrap: wrap; gap: .45rem .9rem; }
 @media (max-width: 40rem) {
+  .v063-cafe .cafe-filter button { min-height: 2.75rem; }
   .v063-cafe .cafe-items { grid-template-columns: minmax(0, 1fr); }
 }

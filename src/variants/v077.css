@@ -48,3 +48,10 @@
 .lbox77 .notes h2 { font: 750 1.8rem Georgia, serif; margin: .3rem 0; }
 .lbox77 .notes ul { display: flex; flex-wrap: wrap; gap: .3rem; margin: .65rem 0; }
 .lbox77 .notes li { padding: .2rem .4rem; background: #354453; border-radius: .2rem; font-size: .75rem; }
+.lbox77 .catalog-toggle { display: none; }
+@media (max-width: 650px) {
+  .lbox77 { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+  .lbox77 .filters :is(button, select), .lbox77 .notes form button { min-width: 2.75rem; min-height: 2.75rem; }
+  .lbox77 .posters[data-expanded="false"] article[data-extra="true"] { display: none; }
+  .lbox77 .catalog-toggle { display: block; width: 100%; min-height: 2.75rem; margin-top: .85rem; padding: .5rem .75rem; border: 1px solid #60717d; border-radius: .3rem; background: #202a34; color: #eaf1f7; font-weight: 750; cursor: pointer; }
+}

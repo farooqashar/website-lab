@@ -20,8 +20,11 @@ export default function SwipeDeck() {
   const [decisions, setDecisions] = useState<Record<number, 'Saved' | 'Passed'>>({});
   const [offset, setOffset] = useState(0);
   const gesture = useRef<{ pointer: number; x: number; y: number } | null>(null);
+  const passButton = useRef<HTMLButtonElement>(null);
   const card = cards[index];
   const saved = Object.values(decisions).filter((decision) => decision === 'Saved').length;
+  const last = index === cards.length - 1;
+  const finished = last && Boolean(decisions[index]);
 
   function move(step: number) {
     setIndex((current) => Math.min(cards.length - 1, Math.max(0, current + step)));
@@ -42,6 +45,14 @@ export default function SwipeDeck() {
   function decide(decision: 'Saved' | 'Passed') {
     setDecisions((previous) => ({ ...previous, [index]: decision }));
     move(1);
+  }
+
+  function reset() {
+    gesture.current = null;
+    setOffset(0);
+    setDecisions({});
+    setIndex(0);
+    passButton.current?.focus();
   }
 
   function start(event: PointerEvent<HTMLElement>) {
@@ -87,11 +98,15 @@ export default function SwipeDeck() {
           </div>
           <nav className="actions" aria-label="Deck controls">
             <button type="button" aria-disabled={index === 0} onClick={() => move(-1)}>← Prev</button>
-            <button type="button" className="pass" onClick={() => decide('Passed')}>× Pass</button>
+            <button ref={passButton} type="button" className="pass" onClick={() => decide('Passed')}>× Pass</button>
             <button type="button" className="save" onClick={() => decide('Saved')}>♥ Save</button>
-            <button type="button" aria-disabled={index === cards.length - 1} onClick={() => move(1)}>Next →</button>
+            <button type="button" aria-disabled={last} onClick={() => move(1)}>Next →</button>
           </nav>
           <p className="hint">Swipe left to pass or right to save. Arrow keys browse.</p>
+          {(index > 0 || Object.keys(decisions).length > 0) && <div className="deck-footer">
+            <p>{finished ? 'End of deck. Review cards or start over.' : 'Saved and passed choices stay in this deck.'}</p>
+            <button type="button" onClick={reset}>Reset deck</button>
+          </div>}
           <p className="status" role="status">Card {index + 1} of {cards.length}: {card.topic}. {decisions[index] ?? 'Not saved or passed'}. {saved} saved total.</p>
         </div>
       </div>

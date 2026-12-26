@@ -28,11 +28,15 @@
 .wiki78 .references ol { list-style: decimal; font-size: .83rem; }
 .wiki78 .references li:target { background: #e6ecf5; }
 @media (max-width: 720px) {
+  .wiki78 { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
   .wiki78 .layout { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
-  .wiki78 .contents { position: static; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .6rem; padding: .55rem; border: 1px solid #c8ccd1; background: #f8f9fa; }
-  .wiki78 .contents strong { border: 0; padding: 0; }
+  .wiki78 .contents { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .65rem; padding: .55rem .75rem; border: 1px solid #c8ccd1; background: #f8f9fa; }
+  .wiki78 .contents strong { grid-column: 1 / -1; }
+  .wiki78 .contents a { display: flex; align-items: center; min-height: 2.5rem; }
 }
 @media (max-width: 525px) {
-  .wiki78 .infobox { float: none; width: min(100%, 19rem); margin: .55rem auto; }
+  .wiki78 .infobox { float: none; width: min(100%, 22rem); margin: .75rem auto; padding: .5rem; font-size: .85rem; }
   .wiki78 .infobox img { height: 12rem; }
+  .wiki78 .infobox dl { column-gap: .55rem; }
+  .wiki78 .infobox dd a { display: inline-flex; align-items: center; min-height: 2.5rem; }
 }

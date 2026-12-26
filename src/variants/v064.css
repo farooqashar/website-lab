@@ -49,3 +49,7 @@
 .v064-receipt .receipt-totals > div { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
 .v064-receipt .receipt-totals dd { font-size: 1.3rem; font-weight: 900; }
 .v064-receipt .receipt-barcode { height: 2.8rem; width: min(100%, 14rem); margin: 1.3rem auto .2rem; background: repeating-linear-gradient(90deg, #24231e 0 2px, transparent 2px 3px, #24231e 3px 4px, transparent 4px 7px, #24231e 7px 12px, transparent 12px 14px, #24231e 14px 16px, transparent 16px 19px, #24231e 19px 20px, transparent 20px 25px, #24231e 25px 28px, transparent 28px 31px); }
+@media (max-width: 40rem) {
+  .v064-receipt .receipt-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .v064-receipt .receipt-filter button { min-height: 2.75rem; text-align: left; }
+}

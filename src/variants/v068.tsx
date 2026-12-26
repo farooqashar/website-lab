@@ -47,17 +47,22 @@ export default function ConcertTourPoster() {
           {lineups.map((option) => <button key={option} type="button" aria-pressed={lineup === option} onClick={() => setLineup(option)}>{option}</button>)}
         </div>
         <p className="tour-kicker" role="status">On the bill: {lineup}</p>
-        {shows('Headliners') && <section className="tour-stop">
+        {lineup === 'All Stops' && <nav className="tour-index" aria-label="Jump to a tour stop">
+          <a href="#v068-headliners">01 · Headliners</a>
+          <a href="#v068-dates">02 · Tour Dates</a>
+          <a href="#v068-opening">03 · Opening Acts</a>
+        </nav>}
+        {shows('Headliners') && <section className="tour-stop" id="v068-headliners">
           <p className="tour-kicker">Main stage / Recent projects</p><h2>Headliners</h2><SetList projects={recentProjects} />
         </section>}
-        {shows('Tour Dates') && <section className="tour-stop">
+        {shows('Tour Dates') && <section className="tour-stop" id="v068-dates">
           <p className="tour-kicker">Live appearances / Work &amp; study</p><h2>Tour Dates</h2>
           <ul className="tour-dates">
             {experience.map(({ company, title, location, dates }) => <li key={company}><span>{dates}</span><div><h3>{company}</h3><p>{title} · {location}</p></div></li>)}
             {education.map(({ degree, school, dates }) => <li key={degree}><span>{dates}</span><div><h3>{degree}</h3><p>{school}</p></div></li>)}
           </ul>
         </section>}
-        {shows('Opening Acts') && <section className="tour-stop">
+        {shows('Opening Acts') && <section className="tour-stop" id="v068-opening">
           <p className="tour-kicker">From the archives / Earlier projects</p><h2>Opening Acts</h2><SetList projects={earlierProjects} />
         </section>}
         <footer className="tour-end"><span aria-hidden="true">✦ ★ ✦</span><p>End of set · AF / 068</p></footer>

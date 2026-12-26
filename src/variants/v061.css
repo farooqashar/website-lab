@@ -40,7 +40,13 @@
 .v061-passport .passport-pages button:hover { border-color: #31594f; }
 .v061-passport .passport-pages button[aria-pressed="true"] { background: #173f40; color: #fff1cd; }
 .v061-passport .passport-pages strong { margin-right: .4rem; font: 700 .78rem ui-monospace, monospace; }
+.v061-passport .passport-index { margin: 1rem 1rem 0; box-shadow: none; }
+.v061-passport .passport-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem; }
+.v061-passport .passport-pages button { min-height: 2.75rem; }
 @media (max-width: 46rem) {
+  .v061-passport { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
   .v061-passport .passport-desk { grid-template-columns: minmax(0, 1fr); }
+  .v061-passport .passport-index { margin: .75rem .65rem 0; padding: .65rem; }
+  .v061-passport .passport-pages strong { display: block; }
   .v061-passport .passport-tickets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 }

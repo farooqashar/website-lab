@@ -25,9 +25,9 @@
 .imsg71 .date-label { margin-bottom: 1rem; color: #526078; text-align: center; font-size: .73rem; }
 .imsg71 .transcript section { margin-top: .9rem; }
 .imsg71 .bubble { width: fit-content; max-width: min(93%, 30rem); padding: .63rem .93rem; border-radius: 1.15rem; font-size: .95rem; overflow-wrap: anywhere; }
-.imsg71 .outgoing { margin: .6rem 0 .6rem auto; background: #1269da; color: white; border-bottom-right-radius: .3rem; }
-.imsg71 .incoming { display: flex; align-items: end; gap: .3rem; margin: .37rem 0; }
-.imsg71 .incoming .bubble { background: #e9ecf2; border-bottom-left-radius: .3rem; }
+.imsg71 .outgoing { margin: .65rem 0 .65rem auto; background: #075fc8; color: white; border-bottom-right-radius: .3rem; }
+.imsg71 .incoming { display: flex; align-items: end; gap: .4rem; margin: .5rem 0; }
+.imsg71 .incoming .bubble { background: #e8edf5; color: #202a3a; border-bottom-left-radius: .3rem; }
 .imsg71 .bubble ul { padding-left: 1rem; margin: .35rem 0; list-style: disc; }
 .imsg71 .bubble li + li { margin-top: .32rem; }
 .imsg71 .receipt { color: #526078; text-align: right; font-size: .7rem; }
@@ -48,5 +48,9 @@
 @media (max-width: 640px) {
   .imsg71 .inbox { display: none; }
   .imsg71 .window { grid-template-columns: minmax(0, 1fr); }
-  .imsg71 .incoming .bubble { max-width: calc(100% - 2.1rem); }
+  .imsg71 .incoming { position: relative; }
+  .imsg71 .incoming .bubble { max-width: calc(100% - 3.2rem); }
+  .imsg71 .tapbacks { position: static; }
+  .imsg71 .tapback-menu { bottom: 2.9rem; max-width: 100%; flex-wrap: wrap; }
+  .imsg71 :is(.tapback-trigger, .tapback-menu button, .composer button) { min-width: 2.5rem; min-height: 2.5rem; }
 }

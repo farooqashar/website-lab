@@ -37,7 +37,11 @@
 .coupon-basket li { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .25rem 0; border-top: 1px solid #a68a54; font-size: .85rem; }
 .coupon-basket li button { cursor: pointer; min-width: 1.5rem; border: 1px solid #a68a54; font-weight: 900; }
 .coupon-service { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1rem; padding: 1rem clamp(.75rem, 3vw, 2rem); border-top: 2px solid #271712; background: #ffe858; }
+.coupon-flyer .coupon-basket-shortcut { display: none; }
 @media (max-width: 670px) {
   .coupon-cover, .coupon-layout { grid-template-columns: 1fr; }
   .coupon-owner { width: fit-content; transform: none; }
+  .coupon-flyer .coupon-basket-shortcut { position: sticky; top: max(.45rem, env(safe-area-inset-top)); z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; margin-top: .5rem; padding: .45rem .75rem; border: 2px solid #271712; background: #ffe858; box-shadow: 0 .22rem 0 #271712; }
+  .coupon-flyer .coupon-basket { scroll-margin-top: .85rem; }
+  .coupon-flyer :is(.coupon-actions, .coupon-basket) button { min-width: 2.75rem; min-height: 2.75rem; }
 }

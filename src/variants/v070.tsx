@@ -63,7 +63,12 @@ export default function ArchitecturalBlueprint() {
           {layers.map((option) => <button key={option} type="button" aria-pressed={layer === option} onClick={() => setLayer(option)}>{option}</button>)}
         </div>
         <p className="blueprint-label" role="status">Visible layers: {layer}</p>
-        {shows('Foundation') && <section className="blueprint-layer">
+        {layer === 'All Layers' && <nav className="blueprint-index" aria-label="Jump to a drawing layer">
+          <a href="#v070-foundation">A · Foundation</a>
+          <a href="#v070-structural">B · Structural</a>
+          <a href="#v070-works">C · Delivered Works</a>
+        </nav>}
+        {shows('Foundation') && <section className="blueprint-layer" id="v070-foundation">
           <h2><span>A</span> Foundation</h2>
           <div className="blueprint-foundation">
             <div>
@@ -79,13 +84,13 @@ export default function ArchitecturalBlueprint() {
             </div>
           </div>
         </section>}
-        {shows('Structural') && <section className="blueprint-layer">
+        {shows('Structural') && <section className="blueprint-layer" id="v070-structural">
           <h2><span>B</span> Structural</h2>
           <ol className="blueprint-works">{experience.map(({ company, dates, title, highlights }, index) => (
             <li key={company}><p className="blueprint-label">B-{String(index + 1).padStart(2, '0')} · {dates}</p><h3>{company}</h3><p>{title}</p><p>{highlights[0]}</p></li>
           ))}</ol>
         </section>}
-        {shows('Delivered Works') && <section className="blueprint-layer">
+        {shows('Delivered Works') && <section className="blueprint-layer" id="v070-works">
           <h2><span>C</span> Delivered Works</h2>
           <p className="blueprint-note"><span aria-hidden="true">↗ </span>Callouts identify where a project’s tags match a skill in the foundation schedule.</p>
           <WorkSchedule works={currentWorks} prefix="C" />

@@ -22,9 +22,10 @@
 .ama74 .quick-links { display: flex; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .7rem; font-size: .79rem; font-weight: 720; }
 .ama74 a { color: #145c97; text-decoration: underline; text-underline-offset: .12em; }
 .ama74 .comments { margin-top: .65rem; }
-.ama74 .comments header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem; padding: .72rem .8rem; border-bottom: 1px solid #e1e6ea; }
+.ama74 .comments header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem; padding: .72rem .8rem; border-bottom: 1px solid #e1e6ea; }
 .ama74 .comments h2 { font-size: .9rem; font-weight: 750; }
-.ama74 .comments header span { color: #626b73; font-size: .77rem; }
+.ama74 .comments header label { color: #4c5966; font-size: .79rem; }
+.ama74 .comments select { padding: .25rem .35rem; border: 1px solid #c0cad2; border-radius: .35rem; background: #f4f6f8; cursor: pointer; }
 .ama74 .comment { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); padding: .1rem .45rem; }
 .ama74 .comment + .comment { border-top: 1px solid #f0f1f3; }
 .ama74 .question summary, .ama74 .followup summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: .58rem .45rem .58rem .28rem; cursor: pointer; list-style: none; }
@@ -47,6 +48,10 @@
 .ama74 .community-body p { margin: .25rem 0; }
 .ama74 .community-body hr { margin: .65rem 0; border-color: #dde4eb; }
 @media (max-width: 720px) {
+  .ama74 { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
   .ama74 .layout { grid-template-columns: minmax(0, 42rem); }
   .ama74 .community { display: none; }
+  .ama74 :is(.post, .comment) { grid-template-columns: 2.85rem minmax(0, 1fr); }
+  .ama74 .vote button { width: 2.5rem; min-height: 2.5rem; }
+  .ama74 :is(.comments select, .question summary) { min-height: 2.75rem; }
 }
