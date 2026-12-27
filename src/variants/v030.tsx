@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import { departureFilters, filterDepartures, type DepartureFilter } from './v030-board';
 import './v030.css';
 
@@ -37,7 +37,7 @@ export default function AirportDepartures() {
   const activeRows = filterDepartures(departures, filter);
   const [gate, setGate] = useState(departures[0].gate);
   const current = activeRows.find((row) => row.gate === gate) ?? activeRows[0];
-  const project = recentProjects[0];
+  const project = projectById('lirr-live');
   const email = profile.contactLinks[0];
 
   return (

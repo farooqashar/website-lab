@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, education, experience, profile, recentProjects, skills } from '../data/profile';
+import { earlierProjects, education, experience, profile, projectById, recentProjects, skills } from '../data/profile';
 import './v095.css';
 
 const endpoints = [
@@ -78,7 +78,7 @@ export default function ProfileApiDocs() {
       <header className="v095-header">
         <div><b>af</b><span>Farooq <strong>Developers</strong></span></div>
         <nav aria-label="Profile shortcuts">
-          <GoalLink variantId={95} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Live project ↗</GoalLink>
+          <GoalLink variantId={95} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Live project ↗</GoalLink>
           <GoalLink variantId={95} goal="resume" label="View résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           <GoalLink variantId={95} goal="contact" label="Email Ashar" href={email.href}>Contact ↗</GoalLink>
         </nav>

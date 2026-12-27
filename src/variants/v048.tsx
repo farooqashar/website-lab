@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { profile, recentProjects } from '../data/profile';
+import { profile, projectById } from '../data/profile';
 import './v048.css';
 
 type Mark = 'exact' | 'present' | 'absent';
@@ -8,10 +8,10 @@ type Round = { guesses: string[]; hinted: boolean; revealed: boolean };
 
 const variantId = 48;
 const puzzles = [
-  { answer: 'AGENT', topic: 'AI', clue: 'An AI system Ashar builds at SantAI that can use tools and carry out tasks.', project: recentProjects[3] },
-  { answer: 'REACT', topic: 'UI', clue: 'JavaScript UI library used in the Ashar Things timeline.', project: recentProjects[6] },
-  { answer: 'LINUX', topic: 'Servers', clue: 'Open-source operating system behind some of the servers Ashar manages.', project: recentProjects[5] },
-  { answer: 'CLOUD', topic: 'Infra', clue: 'AWS and Cloudflare are providers in this category of infrastructure.', project: recentProjects[0] },
+  { answer: 'AGENT', topic: 'AI', clue: 'An AI system Ashar builds at SantAI that can use tools and carry out tasks.', project: projectById('ashar-mcp') },
+  { answer: 'REACT', topic: 'UI', clue: 'JavaScript UI library used in the Ashar Things timeline.', project: projectById('ashar-things') },
+  { answer: 'LINUX', topic: 'Servers', clue: 'Open-source operating system behind some of the servers Ashar manages.', project: projectById('ashar-cli') },
+  { answer: 'CLOUD', topic: 'Infra', clue: 'AWS and Cloudflare are providers in this category of infrastructure.', project: projectById('lirr-live') },
 ] as const;
 const limit = 6;
 const emptyRound: Round = { guesses: [], hinted: false, revealed: false };

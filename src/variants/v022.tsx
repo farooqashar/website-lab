@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import { broadcastPages, tuneBroadcast, type BroadcastPage } from './v022-pages';
 import './v022.css';
 
@@ -48,7 +48,7 @@ export default function CeefaxBroadcast() {
   const [page, setPage] = useState<BroadcastPage>('100');
   const [input, setInput] = useState('');
   const [error, setError] = useState('');
-  const project = recentProjects[0];
+  const project = projectById('lirr-live');
   const email = profile.contactLinks[0];
 
   function tune(next: BroadcastPage) {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, experience, profile, recentProjects, skills } from '../data/profile';
+import { earlierProjects, experience, profile, projectById, recentProjects, skills } from '../data/profile';
 import './v096.css';
 
 const filters = ['All', 'Projects', 'Experience', 'Skills', 'Contact', 'Resume'] as const;
@@ -69,7 +69,7 @@ export default function CommandPalette() {
       <header className="v096-header">
         <span><i /> {profile.name} / Workspace</span>
         <nav aria-label="Quick links">
-          <GoalLink variantId={96} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Live project ↗</GoalLink>
+          <GoalLink variantId={96} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Live project ↗</GoalLink>
           <GoalLink variantId={96} goal="resume" label="View résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           <GoalLink variantId={96} goal="contact" label="Email Ashar" href={profile.contactLinks[0].href}>Contact ↗</GoalLink>
         </nav>

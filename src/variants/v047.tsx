@@ -20,7 +20,7 @@ const moves: readonly Move[] = [
   { san: 'e5', from: 'e7', to: 'e5', title: 'Across the board', note: lifeHappenings[1].events[0] + '.' },
   { san: 'Nf3', from: 'g1', to: 'f3', title: 'Huntington Station', note: 'Delivered the high school valedictorian speech at Walt Whitman High School.' },
   { san: 'Nc6', from: 'b8', to: 'c6', title: 'Cambridge opening', note: `${lifeHappenings[2].events[0]}. The next phase was MIT EECS.` },
-  { san: 'Bb5', from: 'f1', to: 'b5', title: 'Research at MIT', note: experience[5].highlights[2] + '.' },
+  { san: 'Bb5', from: 'f1', to: 'b5', title: 'Research at MIT', note: experience[5].highlights[0] + '.' },
   { san: 'a6', from: 'a7', to: 'a6', title: 'The first MIT degree', note: `${education[1].degree} · ${education[1].dates}.` },
   { san: 'Ba4', from: 'b5', to: 'a4', title: experience[2].company, note: `${experience[2].location} · ${experience[2].highlights[0]}.` },
   { san: 'Nf6', from: 'g8', to: 'f6', title: experience[1].company, note: `${experience[1].title} · ${experience[1].dates}.` },

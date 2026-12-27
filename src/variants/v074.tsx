@@ -1,15 +1,15 @@
 import { useState, type ReactNode } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { activities, education, experience, profile, recentProjects } from '../data/profile';
+import { activities, education, experience, profile, projectById } from '../data/profile';
 import './v074.css';
 
-const featured = recentProjects[0];
-const haul = recentProjects[7];
-const travel = recentProjects[8];
+const featured = projectById('lirr-live');
+const haul = projectById('birthday-haul');
+const travel = projectById('ashar-travel');
 const questions: { user: string; question: string; answer: ReactNode; followUp: string; reply: ReactNode; votes: number }[] = [
   {
     user: 'corpus_curious', question: 'How did you get into research?',
-    answer: <>I joined the {experience[5].company} as an undergrad. {experience[5].highlights[0]}.</>,
+    answer: <>I joined the {experience[5].company} as an undergrad. I built features for a toolkit that analyzes gendered language in historical texts.</>,
     followUp: 'Did any of that turn into something you could hear?',
     reply: 'Yes! We made a Django and React app that turned text into sound.', votes: 28,
   },
@@ -23,7 +23,7 @@ const questions: { user: string; question: string; answer: ReactNode; followUp: 
     user: 'platform_waiter', question: 'What’s a side project you use yourself?',
     answer: <>{featured.description} <GoalLink variantId={74} goal="project" label={featured.title} href={featured.href}>Try {featured.title} ↗</GoalLink></>,
     followUp: 'What about when you’re not commuting?',
-    reply: <>{recentProjects[1].description} <GoalLink variantId={74} goal="project" label={recentProjects[1].title} href={recentProjects[1].href}>Browse the shelf ↗</GoalLink></>, votes: 19,
+    reply: <>{projectById('reading-shelf').description} <GoalLink variantId={74} goal="project" label={projectById('reading-shelf').title} href={projectById('reading-shelf').href}>Browse the shelf ↗</GoalLink></>, votes: 19,
   },
   {
     user: 'office_hours', question: 'What did you study at MIT?',

@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import { cartridgeMenu, moveCursor, type CartridgePage } from './v024-cartridge';
 import './v024.css';
 
@@ -35,7 +35,7 @@ export default function PocketCartridge() {
   const menuButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const pageContent = useRef<HTMLDivElement>(null);
   const email = profile.contactLinks[0];
-  const project = recentProjects[0];
+  const project = projectById('lirr-live');
 
   function move(direction: -1 | 1, fromKeyboard = false) {
     const next = moveCursor(cursor, direction);

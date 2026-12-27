@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects, skills } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects, skillGroup } from '../data/profile';
 import './v043.css';
 
 type RoomId = 'karachi' | 'long-island' | 'mit' | 'santai' | 'workshop' | 'travel';
@@ -16,7 +16,7 @@ interface Room {
 
 const variantId = 43;
 const opening = 'You open a notebook. A page marked Karachi is already turned down.';
-const featured = recentProjects[0];
+const featured = projectById('lirr-live');
 const travel = recentProjects.find(({ id }) => id === 'ashar-travel');
 const email = profile.contactLinks[0];
 const rooms: Record<RoomId, Room> = {
@@ -44,14 +44,14 @@ const rooms: Record<RoomId, Room> = {
   santai: {
     title: experience[0].company,
     scene: 'The office lights give way to a constellation of dashboards. One terminal still has a retrieval pipeline running.',
-    clue: `${experience[0].title} · ${experience[0].location}. ${experience[0].highlights[6]}.`,
+    clue: `${experience[0].title} · ${experience[0].location}. ${experience[0].highlights[8]}.`,
     artifact: 'Retrieval toolkit',
     exits: [{ to: 'workshop', verb: 'Open the workshop door' }, { to: 'mit', verb: 'Return to MIT' }],
   },
   workshop: {
     title: 'Project Workshop',
     scene: 'A departure board flickers beside an ever-growing bookshelf. There’s a folded map beneath the workbench.',
-    clue: `${featured.title}: ${featured.description} The workbench is stocked with ${skills[0].tags.slice(0, 3).join(', ')}.`,
+    clue: `${featured.title}: ${featured.description} The workbench is stocked with ${skillGroup('Languages').tags.slice(0, 3).join(', ')}.`,
     artifact: 'Workshop plans',
     project: featured,
     exits: [{ to: 'travel', verb: 'Unfold the travel map' }, { to: 'santai', verb: 'Return to SantAI' }],

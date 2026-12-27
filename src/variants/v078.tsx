@@ -1,18 +1,18 @@
 import { GoalLink } from '../components/GoalLink';
-import { activities, education, experience, profile, recentProjects } from '../data/profile';
+import { activities, education, experience, profile, projectById } from '../data/profile';
 import './v078.css';
 
 const sections = [
   ['early-life', 'Early life and education'], ['career', 'Career'], ['projects', 'Selected projects'],
   ['activities', 'Activities'], ['references', 'References'], ['external', 'External links'],
 ] as const;
-const featured = recentProjects[0];
-const travel = recentProjects[8];
+const featured = projectById('lirr-live');
+const travel = projectById('ashar-travel');
 const sources = [
   { title: 'Ashar Farooq — personal website', href: profile.siteUrl },
   { title: 'Farooq, Ashar — résumé', href: profile.resumeUrl },
   { title: featured.title, href: featured.href },
-  { title: recentProjects[1].title, href: recentProjects[1].href },
+  { title: projectById('reading-shelf').title, href: projectById('reading-shelf').href },
   { title: travel.title, href: travel.href },
 ] as const;
 
@@ -36,14 +36,14 @@ export default function Biography() {
               <dt>Born</dt><dd><time dateTime={profile.facts.birthDate}>{profile.facts.birthday}, {profile.facts.birthDate.slice(0, 4)}</time></dd>
               <dt>Birthplace</dt><dd>{profile.facts.birthplace}</dd>
               <dt>Alma mater</dt><dd>Massachusetts Institute of Technology (BS, MEng)</dd>
-              <dt>Occupation</dt><dd>Software engineer</dd>
+              <dt>Occupation</dt><dd>AI software engineer</dd>
               <dt>Known for</dt><dd>{featured.title}; AI agent infrastructure</dd>
               <dt>Website</dt><dd><a href={profile.siteUrl}>{new URL(profile.siteUrl).hostname} ↗</a></dd>
               <dt>Résumé</dt><dd><GoalLink variantId={78} goal="resume" label="Résumé" href={profile.resumeUrl}>PDF ↗</GoalLink></dd>
               <dt>Contact</dt><dd><GoalLink variantId={78} goal="contact" label="Email" href={profile.contactLinks[0].href}>Email ↗</GoalLink></dd>
             </dl>
           </aside>
-          <p><b>{profile.name}</b> is a software engineer from {profile.facts.birthplace} and {profile.facts.location}. He works at {experience[0].company} and has developed several public-facing web tools, including <GoalLink variantId={78} goal="project" label={featured.title} href={featured.href}>{featured.title}</GoalLink>.<Citation number={1} /><Citation number={3} /></p>
+          <p><b>{profile.name}</b> is an AI software engineer from {profile.facts.birthplace} and {profile.facts.location}. He works at {experience[0].company} and has developed several public-facing web tools, including <GoalLink variantId={78} goal="project" label={featured.title} href={featured.href}>{featured.title}</GoalLink>.<Citation number={1} /><Citation number={3} /></p>
           <section id="wiki78-early-life">
             <h2>Early life and education</h2>
             <p>Farooq was born in {profile.facts.birthplace} and grew up in {profile.facts.hometown}. He attended Walt Whitman High School before studying at the Massachusetts Institute of Technology.<Citation number={1} /></p>
@@ -56,7 +56,7 @@ export default function Biography() {
           </section>
           <section id="wiki78-projects">
             <h2>Selected projects</h2>
-            <ul>{[featured, recentProjects[1], travel].map((item, index) => <li key={item.id}><GoalLink variantId={78} goal="project" label={item.title} href={item.href}>{item.title}</GoalLink> — {item.description}<Citation number={index + 3} /></li>)}</ul>
+            <ul>{[featured, projectById('reading-shelf'), travel].map((item, index) => <li key={item.id}><GoalLink variantId={78} goal="project" label={item.title} href={item.href}>{item.title}</GoalLink> — {item.description}<Citation number={index + 3} /></li>)}</ul>
           </section>
           <section id="wiki78-activities">
             <h2>Activities</h2>

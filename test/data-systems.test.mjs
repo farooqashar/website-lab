@@ -6,6 +6,7 @@ test('date ranges read month, present and year-only forms', () => {
   const present = monthIndex(2026, 11);
   assert.deepEqual(parseDateRange('June 2023 - August 2023', present), { start: monthIndex(2023, 5), end: monthIndex(2023, 7), approximate: false });
   assert.equal(parseDateRange('September 2025 - Present', present).end, present);
+  assert.deepEqual(parseDateRange('January 2021', present), { start: monthIndex(2021, 0), end: monthIndex(2021, 0), approximate: false });
   assert.deepEqual(parseDateRange('2019 - 2023', present), { start: monthIndex(2019, 8), end: monthIndex(2023, 5), approximate: true });
   assert.equal(formatMonth(monthIndex(2025, 8)), 'Sep 2025');
 });

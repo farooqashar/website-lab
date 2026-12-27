@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, earlierProjects, experience, profile, recentProjects } from '../data/profile';
+import { earlierProjects, education, experience, profile, projectById, recentProjects } from '../data/profile';
 import './v027.css';
 
 type Track = { title: string; subtitle: string; note: string; href?: string };
@@ -20,7 +20,7 @@ export default function CassetteMixtape() {
   const current = sides[side].tracks[track];
   const letter = side === 0 ? 'A' : 'B';
   const email = profile.contactLinks[0];
-  const project = recentProjects[0];
+  const project = projectById('lirr-live');
 
   function flip() {
     setSide((previous) => 1 - previous);

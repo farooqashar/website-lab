@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import './v044.css';
 
 interface Stop {
@@ -13,7 +13,7 @@ interface Stop {
 }
 
 const variantId = 44;
-const train = recentProjects[0];
+const train = projectById('lirr-live');
 const travel = recentProjects.find(({ id }) => id === 'ashar-travel');
 const email = profile.contactLinks[0];
 const stops: readonly Stop[] = [

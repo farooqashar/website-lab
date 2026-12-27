@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById, recentProjects } from '../data/profile';
 import './v071.css';
 
 const topics = [
@@ -48,7 +48,7 @@ export default function IMessage() {
   const [menu, setMenu] = useState<string>();
   const [reactions, setReactions] = useState<Record<string, Tapback | undefined>>({});
   const lastReply = useRef<HTMLElement>(null);
-  const featured = recentProjects[0];
+  const featured = projectById('lirr-live');
 
   useEffect(() => {
     if (conversation.length) focusReply(lastReply.current);

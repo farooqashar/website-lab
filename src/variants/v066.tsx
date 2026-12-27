@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { coursework, earlierProjects, education, experience, profile, recentProjects, skills, type Project } from '../data/profile';
+import { coursework, earlierProjects, education, experience, profile, projectById, recentProjects, skills, type Project } from '../data/profile';
 import './v066.css';
 
 const views = ['All', 'Observations', 'Experiments', 'Apparatus & Methods'] as const;
@@ -29,7 +29,7 @@ function ExperimentList({ projects, prefix }: { projects: readonly Project[]; pr
 export default function LabReport() {
   const [view, setView] = useState<(typeof views)[number]>('All');
   const shows = (section: (typeof views)[number]) => view === 'All' || section === view;
-  const firstProject = recentProjects[0];
+  const firstProject = projectById('lirr-live');
 
   return (
     <main className="v066-report">

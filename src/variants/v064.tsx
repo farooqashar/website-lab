@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects, skills } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects, skills } from '../data/profile';
 import './v064.css';
 
 const views = ['All', 'Projects', 'Experience', 'Skills'] as const;
@@ -20,7 +20,7 @@ export default function ThermalReceipt() {
         </header>
         <div className="receipt-meta"><span>TXN NO. 000064</span><span>ORIGINAL COPY</span></div>
         <nav className="receipt-links" aria-label="Register shortcuts">
-          <GoalLink variantId={64} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>{recentProjects[0].title} ↗</GoalLink>
+          <GoalLink variantId={64} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>{projectById('lirr-live').title} ↗</GoalLink>
           <GoalLink variantId={64} goal="resume" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           <GoalLink variantId={64} goal="contact" label={profile.contactLinks[0].label} href={profile.contactLinks[0].href}>Email ↗</GoalLink>
         </nav>

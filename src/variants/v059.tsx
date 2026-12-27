@@ -1,5 +1,5 @@
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects } from '../data/profile';
+import { experience, profile, projectById, recentProjects } from '../data/profile';
 import './v059.css';
 
 const variantId = 59;
@@ -40,7 +40,7 @@ export default function QuietSerif() {
           <p className="v059-label">A short list</p>
           <h2 id="v059-work-title">Selected work</h2>
           <ul>
-            {[...recentProjects.slice(0, 2), recentProjects[8]].map(({ id, title, description, href }) => (
+            {[...recentProjects.slice(0, 2), projectById('ashar-travel')].map(({ id, title, description, href }) => (
               <li key={id}>
                 <GoalLink variantId={variantId} goal="project" label={title} href={href}>{title}</GoalLink>
                 <p>{description}</p>

@@ -84,7 +84,7 @@ export default function WeatherStation() {
             <button type="button" key={link.href} aria-pressed={forecast === index} onClick={() => setForecast(index)}>
               <WeatherIcon sky={(['storm', 'cloudy', 'showers', 'clear'] as const)[index % 4]} />
               <strong>{link.label}</strong>
-              <small>{['Near certain', 'Likely', 'Likely', 'When possible'][index] ?? 'Possible'}</small>
+              <small>{['Near certain', 'Likely', 'Likely', 'When possible', 'Near certain'][index] ?? 'Possible'}</small>
             </button>
           ))}
         </div>

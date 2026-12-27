@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects, skills } from '../data/profile';
+import { education, experience, profile, projectById, recentProjects, skillGroup } from '../data/profile';
 import './v093.css';
 
 const slides = ['The pitch', 'Traction', 'What shipped', 'The stack', 'The backstory', 'The ask'];
@@ -56,7 +56,7 @@ export default function DemoDayDeck() {
       <header className="v093-header">
         <div><b>AF</b> DEMO DAY <span> / PERSONAL PITCH</span></div>
         <nav aria-label="Quick links">
-          <GoalLink variantId={93} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Live demo ↗</GoalLink>
+          <GoalLink variantId={93} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Live demo ↗</GoalLink>
           <GoalLink variantId={93} goal="resume" label="View résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           <GoalLink variantId={93} goal="contact" label="Email Ashar" href={profile.contactLinks[0].href}>Contact ↗</GoalLink>
         </nav>
@@ -94,7 +94,7 @@ export default function DemoDayDeck() {
           </>}
           {slide === 3 && <>
             <h2>How I build.</h2>
-            <dl className="v093-stack">{[skills[0], skills[3], skills[5]].map(({ group, tags }) => <div key={group}><dt>{group}</dt><dd>{tags.join(' · ')}</dd></div>)}</dl>
+            <dl className="v093-stack">{[skillGroup('Languages'), skillGroup('AI'), skillGroup('Cloud')].map(({ group, tags }) => <div key={group}><dt>{group}</dt><dd>{tags.join(' · ')}</dd></div>)}</dl>
           </>}
           {slide === 4 && <>
             <h2>Trained at MIT.</h2>

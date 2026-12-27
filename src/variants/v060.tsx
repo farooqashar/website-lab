@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById } from '../data/profile';
 import './v060.css';
 
 const variantId = 60;
 const [email, , linkedin] = profile.contactLinks;
 const [current, previous] = experience;
-const [train, shelf] = recentProjects;
-const travel = recentProjects[8];
+const train = projectById('lirr-live');
+const shelf = projectById('reading-shelf');
+const travel = projectById('ashar-travel');
 type Reference = { label: string; description?: string; href?: string; goal?: 'project' | 'resume' | 'contact' };
 type Chapter = { id: string; title: string; heading: string; narrative: string; reference: string; items: Reference[] };
 

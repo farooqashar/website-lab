@@ -1,5 +1,5 @@
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, education, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { earlierProjects, education, lifeHappenings, profile, projectById } from '../data/profile';
 import './v028.css';
 
 const snapshots = [
@@ -10,7 +10,7 @@ const snapshots = [
 ];
 
 export default function PolaroidCorkboard() {
-  const project = recentProjects[0];
+  const project = projectById('lirr-live');
   const email = profile.contactLinks[0];
 
   return (

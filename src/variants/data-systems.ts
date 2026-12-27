@@ -10,11 +10,11 @@ export function formatMonth(index: number): string {
 }
 
 /**
- * Reads "June 2023 - August 2023", "September 2025 - Present" or the year-only "2019 - 2023".
+ * Reads "June 2023 - August 2023", "September 2025 - Present" the single month "January 2021", or the year-only "2019 - 2023".
  * Year-only ranges are drawn as an academic year: September through June.
  */
 export function parseDateRange(dates: string, present: number) {
-  const [from, to] = dates.split(' - ');
+  const [from, to = from] = dates.split(' - ');
   const read = (part: string, fallbackMonth: number) => {
     if (part === 'Present') return present;
     const [first, second] = part.split(' ');

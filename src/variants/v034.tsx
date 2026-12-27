@@ -14,15 +14,16 @@ interface Node {
   href?: string;
 }
 
-const skillNodes = ['Python', 'React', 'Next.js', 'Django', 'NLP / deep learning', 'RAG', 'MCP servers', 'AWS', 'Cloudflare', 'Docker', 'LiteLLM', 'Vercel', 'GitHub Actions', 'Regression testing'];
+const skillNodes = ['Python', 'React', 'Next.js', 'Node.js', 'Django', 'NLP / deep learning', 'RAG', 'MCP servers', 'AWS', 'Cloudflare', 'Docker', 'Kubernetes', 'Terraform', 'LiteLLM', 'Vercel', 'GitHub Actions', 'Regression testing'];
 
 const roles = [
-  { key: 'santai', company: 'SantAI', uses: ['RAG', 'MCP servers', 'AWS', 'Cloudflare', 'Docker', 'LiteLLM'] },
+  { key: 'santai', company: 'SantAI', uses: ['RAG', 'MCP servers', 'AWS', 'Cloudflare', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'LiteLLM'] },
   { key: 'dispel', company: 'Dispel', uses: ['Regression testing'] },
   { key: 'uliza', company: 'Uliza', uses: ['Python', 'NLP / deep learning'] },
   { key: 'flowcode', company: 'Flowcode', uses: ['React', 'Next.js'] },
   { key: 'memorang', company: 'Memorang', uses: ['React', 'Next.js'] },
   { key: 'dhlab', company: 'MIT Digital Humanities Lab', uses: ['React', 'Django'] },
+  { key: 'elphi', company: 'elphi', uses: ['React', 'Node.js'] },
 ];
 
 const systems = [
@@ -33,11 +34,12 @@ const systems = [
   { key: 'lang', role: 'uliza', label: 'Language detection models', detail: '24 LSTM and CNN models for African languages; best test accuracy 99.7%.' },
   { key: 'print', role: 'flowcode', label: 'Print-store finder', detail: 'Shows the nearest print stores during Flowcode QR checkout.' },
   { key: 'cms', role: 'memorang', label: 'Admin CMS + plans', detail: 'Content management system and a display of plans and bundles.' },
+  { key: 'mortgage', role: 'elphi', label: 'Mortgage application UI', detail: 'Drag-and-drop questions, category filters and an application form connected to Cloud Firestore.' },
   { key: 'gender', role: 'dhlab', label: 'Text analysis apps', detail: 'Gender analysis pipeline and a text sonification web app.' },
 ];
 
 // Side-project tags that name one of the skill nodes.
-const tagSkills: Record<string, string> = { Python: 'Python', FastMCP: 'MCP servers', React: 'React', Vercel: 'Vercel', 'Cloudflare Workers': 'Cloudflare', 'Cloudflare D1': 'Cloudflare', 'GitHub Actions': 'GitHub Actions' };
+const tagSkills: Record<string, string> = { Python: 'Python', 'Node.js': 'Node.js', Docker: 'Docker', FastMCP: 'MCP servers', React: 'React', Vercel: 'Vercel', 'Cloudflare Workers': 'Cloudflare', 'Cloudflare D1': 'Cloudflare', 'GitHub Actions': 'GitHub Actions' };
 
 const nodes: readonly Node[] = [
   ...skillNodes.map((label): Node => ({ key: label, layer: 0, label, detail: 'A skill. The highlighted path shows where it was put to work.' })),

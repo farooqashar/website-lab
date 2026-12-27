@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById } from '../data/profile';
 import './v051.css';
 
 const variantId = 51;
 const [email] = profile.contactLinks;
-const [train, shelf] = recentProjects;
-const travel = recentProjects[8];
+const train = projectById('lirr-live');
+const shelf = projectById('reading-shelf');
+const travel = projectById('ashar-travel');
 
 const chapters = [
   { word: 'Thinker', note: profile.about },
@@ -15,7 +16,7 @@ const chapters = [
   { word: 'Traveler', note: `${profile.facts.countriesTraveled} countries and ${profile.facts.usStatesAndTerritoriesVisited} U.S. states and territories, with a map that grows after each trip.`, project: travel },
   { word: 'Graduate', note: education.slice(0, 2).map(({ degree, dates }) => `${degree} (${dates})`).join(' · ') },
   { word: 'Engineer', note: profile.nowUpdate.items[0].text },
-  { word: 'Couponer', note: recentProjects[7].description, project: recentProjects[7] },
+  { word: 'Couponer', note: projectById('birthday-haul').description, project: projectById('birthday-haul') },
 ];
 
 export default function KineticTypePoster() {

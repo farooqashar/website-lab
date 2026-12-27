@@ -24,7 +24,9 @@ const tracks: readonly Track[] = [
   { title: experience[0].company, detail: experience[0].highlights[0] + '.', sleeve: `${experience[0].title} · ${experience[0].location}` },
 ];
 const initial: Player = { record: null, queue: [], playing: false, elapsed: 0 };
-const slot = (index: number) => `${index < 5 ? 'A' : 'B'}${index % 5 + 1}`;
+/** Records per side: the selector always has two columns, A and B. */
+const perSide = Math.ceil(tracks.length / 2);
+const slot = (index: number) => `${index < perSide ? 'A' : 'B'}${index % perSide + 1}`;
 
 function advance(player: Player): Player {
   const [record, ...queue] = player.queue;
@@ -96,7 +98,7 @@ export default function VinylRecordJukebox() {
           <div className="v050-console">
             <section className="v050-selector" aria-labelledby="v050-selector-title">
               <h2 id="v050-selector-title">Make a selection</h2>
-              <div className="v050-grid">
+              <div className="v050-grid" style={{ gridTemplateRows: `repeat(${perSide}, minmax(2.6rem, auto))` }}>
                 {tracks.map(({ title }, index) => <button key={title} type="button" onClick={() => enqueue(index)} aria-label={`Queue ${slot(index)}: ${title}`}><b>{slot(index)}</b><span>{title}</span></button>)}
               </div>
               <p className="v050-status" role="status">{message}</p>

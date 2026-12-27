@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { activities, experience, profile, recentProjects } from '../data/profile';
+import { activities, experience, profile, projectById, recentProjects } from '../data/profile';
 import './v072.css';
 
 const channels = ['general', 'projects', 'experience', 'travel', 'now', 'contact'] as const;
 type Channel = typeof channels[number];
 type Message = { id: string; title: string; copy: ReactNode; detail?: ReactNode; emoji: string };
-const travel = recentProjects[8];
+const travel = projectById('ashar-travel');
 
 const messages: Record<Channel, readonly Message[]> = {
   general: [
@@ -80,7 +80,7 @@ export default function SlackWorkspace() {
                 <h1># {channel}</h1><div className="member"><img src={profile.photos.avatar} alt="" /> 1</div>
               </header>
               <nav className="links" aria-label="Profile links">
-                <GoalLink variantId={72} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>{recentProjects[0].title} ↗</GoalLink>
+                <GoalLink variantId={72} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>{projectById('lirr-live').title} ↗</GoalLink>
                 <GoalLink variantId={72} goal="resume" label="Résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
                 <GoalLink variantId={72} goal="contact" label="Email" href={profile.contactLinks[0].href}>Email ↗</GoalLink>
               </nav>

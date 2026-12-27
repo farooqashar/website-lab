@@ -88,7 +88,7 @@ export default function BotanicalSketchbook() {
                 <circle cx="104" cy="42" r="6.5" fill="#efe2b8" stroke="#78593c" strokeWidth="1.5" />
                 <circle cx="150" cy="40" r="9.5" fill="#e9c8ba" stroke="#a24838" strokeWidth="1.6" />
                 <text x="150" y="18" fontSize="9.5" textAnchor="middle" fill="#2d2b26" fontFamily="Georgia, serif">SantAI · AI Agents</text>
-                <text x="16" y="68" fontSize="9" fill="#2d2b26" fontFamily="Georgia, serif">9 Shipped Builds</text>
+                <text x="16" y="68" fontSize="9" fill="#2d2b26" fontFamily="Georgia, serif">{recentProjects.length} Shipped Builds</text>
                 <text x="284" y="56" fontSize="9" textAnchor="end" fill="#2d2b26" fontFamily="Georgia, serif">60 Countries</text>
                 <text x="160" y="132" fontSize="9" fill="#466448" fontFamily="Georgia, serif">MIT EECS</text>
                 <text x="160" y="144" fontSize="8.5" fill="#466448" fontFamily="Georgia, serif">BS &apos;23 · MEng &apos;25</text>

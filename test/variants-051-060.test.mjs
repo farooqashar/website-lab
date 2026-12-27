@@ -8,7 +8,7 @@ test('variants 51–60 render the profile and direct goal links through the regi
   const server = await createServer({ server: { middlewareMode: true, watch: null, ws: false } });
   t.after(() => server.close());
   const { getVariantLoader } = await server.ssrLoadModule('/src/variants/registry.ts');
-  const { earlierProjects, education, experience, profile, recentProjects } = await server.ssrLoadModule('/src/data/profile.ts');
+  const { earlierProjects, education, experience, profile, projectById, recentProjects } = await server.ssrLoadModule('/src/data/profile.ts');
   const href = (value) => `href="${value.replaceAll('&', '&amp;')}"`;
   const signatures = [
     'Choose an identity', 'Life happenings', 'Note from the workbench',
@@ -25,9 +25,11 @@ test('variants 51–60 render the profile and direct goal links through the regi
       const html = renderToStaticMarkup(createElement(Page));
       assert.ok(html.includes(profile.name));
       assert.ok(html.includes(signature));
-      for (const goal of [profile.resumeUrl, profile.contactLinks[0].href, recentProjects[0].href]) {
+      for (const goal of [profile.resumeUrl, profile.contactLinks[0].href]) {
         assert.ok(html.includes(href(goal)), `missing link: ${goal}`);
       }
+      // Each design leads with either the first project or LIRR Live.
+      assert.ok([recentProjects[0], projectById('lirr-live')].some((project) => html.includes(href(project.href))), 'missing a lead project');
       if (id === 51) {
         assert.ok(html.includes('aria-pressed="true"'));
         assert.ok(html.includes('<h2>Thinker</h2>'));

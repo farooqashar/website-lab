@@ -22,12 +22,12 @@ const PANES: readonly {
   metric: string;
   tone: 'ruby' | 'sapphire' | 'amber' | 'emerald' | 'amethyst' | 'teal';
 }[] = [
-  { id: 'projects', roman: 'I', label: 'Shipped Projects', metric: '9 Builds', tone: 'ruby' },
+  { id: 'projects', roman: 'I', label: 'Shipped Projects', metric: `${recentProjects.length} Builds`, tone: 'ruby' },
   { id: 'career', roman: 'II', label: 'Experience', metric: 'SantAI · Dispel', tone: 'sapphire' },
   { id: 'portrait', roman: 'III', label: 'Portrait & Story', metric: 'Karachi → NY', tone: 'amber' },
   { id: 'mit', roman: 'IV', label: 'MIT & Craft', metric: 'BS & MEng', tone: 'emerald' },
-  { id: 'chapters', roman: 'V', label: 'World & Chapters', metric: '60 Countries', tone: 'amethyst' },
-  { id: 'contact', roman: 'VI', label: '/now & Contact', metric: '7 Channels', tone: 'teal' },
+  { id: 'chapters', roman: 'V', label: 'World & Chapters', metric: `${profile.facts.countriesTraveled} Countries`, tone: 'amethyst' },
+  { id: 'contact', roman: 'VI', label: '/now & Contact', metric: `${profile.contactLinks.length} Channels`, tone: 'teal' },
 ];
 
 export default function StainedGlassMosaic() {
