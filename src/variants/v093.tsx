@@ -81,8 +81,8 @@ export default function DemoDayDeck() {
           {slide === 1 && <>
             <h2>What moved.</h2>
             <div className="v093-stats">
-              <div><b>2×</b><h3>{experience[0].company}</h3><p>{experience[0].highlights[0]}</p></div>
-              <div><b>95+</b><h3>{experience[1].company}</h3><p>{experience[1].highlights[1]}</p></div>
+              <div><b>400+</b><h3>{experience[0].company}</h3><p>{experience[0].highlights[2]}</p></div>
+              <div><b>95+</b><h3>{experience[1].company}</h3><p>{experience[1].highlights[2]}</p></div>
             </div>
           </>}
           {slide === 2 && <>

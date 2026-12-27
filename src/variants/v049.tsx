@@ -18,7 +18,7 @@ const evidence = [
   { label: 'Digital Humanities', kind: 'Research', detail: `${experience[5].title}. Match this lab to the university where Ashar studied.` },
 ] as const;
 const files = [
-  { ends: [0, 5], title: 'The retrieval trail', note: experience[0].highlights[0] + '.' },
+  { ends: [0, 5], title: 'The retrieval trail', note: experience[0].highlights[6] + '.' },
   { ends: [1, 6], title: 'The commuter’s tool', note: train.description, project: train },
   { ends: [2, 7], title: 'The lab notebook', note: experience[5].highlights[2] + '.' },
   { ends: [3, 4], title: 'The annotated atlas', note: `The travel map records a personal tally across ${profile.facts.countriesTraveled} countries and ${profile.facts.usStatesAndTerritoriesVisited} U.S. states and territories.`, project: travel },

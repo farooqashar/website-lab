@@ -44,7 +44,7 @@ const rooms: Record<RoomId, Room> = {
   santai: {
     title: experience[0].company,
     scene: 'The office lights give way to a constellation of dashboards. One terminal still has a retrieval pipeline running.',
-    clue: `${experience[0].title} · ${experience[0].location}. ${experience[0].highlights[0]}.`,
+    clue: `${experience[0].title} · ${experience[0].location}. ${experience[0].highlights[6]}.`,
     artifact: 'Retrieval toolkit',
     exits: [{ to: 'workshop', verb: 'Open the workshop door' }, { to: 'mit', verb: 'Return to MIT' }],
   },

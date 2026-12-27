@@ -9,7 +9,7 @@ const evidence = [
   { role: dispel, summary: 'Scaled backend job queues and closed 95+ tickets across product and infrastructure.' },
   { role: uliza, summary: 'Built audio language classifiers and transcription tooling for language preservation.' },
 ];
-const intro = `${profile.name} is a ${current.title} at ${current.company}, building AI agents and cloud infrastructure. At SantAI, he improved RAG response speed and retrieval accuracy by 2×. He holds BS and MEng degrees from MIT EECS and is based on ${profile.facts.location}. Explore his work at ${profile.siteUrl}`;
+const intro = `${profile.name} is a ${current.title} at ${current.company}, building AI agents and cloud infrastructure. At SantAI, he built the hosting platform for users' AI-generated apps. He holds BS and MEng degrees from MIT EECS and is based on ${profile.facts.location}. Explore his work at ${profile.siteUrl}`;
 
 export default function RecruiterBrief() {
   const [status, setStatus] = useState<'idle' | 'copied' | 'unavailable'>('idle');
@@ -41,7 +41,7 @@ export default function RecruiterBrief() {
           </nav>
         </header>
         <dl className="v097-metrics" aria-label="Outcomes and credentials">
-          <div><dt>RAG response speed and retrieval accuracy</dt><dd>2×</dd></div>
+          <div><dt>MCP servers listed in the directory he built at {current.company}</dt><dd>560+</dd></div>
           <div><dt>Tickets closed at {dispel.company}</dt><dd>95+</dd></div>
           <div><dt>Best test accuracy on language detection at {uliza.company}</dt><dd>99.7%</dd></div>
         </dl>

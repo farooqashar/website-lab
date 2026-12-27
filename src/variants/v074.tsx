@@ -17,7 +17,7 @@ const questions: { user: string; question: string; answer: ReactNode; followUp: 
     user: 'agent_builder', question: 'What does your day job actually involve?',
     answer: <>I’m a {experience[0].title} at {experience[0].company}. {profile.nowUpdate.items[0].text}</>,
     followUp: 'What’s a concrete thing you shipped?',
-    reply: experience[0].highlights[1], votes: 23,
+    reply: `${experience[0].highlights[0]}.`, votes: 23,
   },
   {
     user: 'platform_waiter', question: 'What’s a side project you use yourself?',

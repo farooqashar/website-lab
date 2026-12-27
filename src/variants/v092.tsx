@@ -30,8 +30,8 @@ export default function KeynoteLaunch() {
           </>}
           {chapter === 1 && <>
             <h2>Meet <em>{experience[0].company}.</em></h2>
-            <div className="v092-stat">2×</div>
-            <p>{experience[0].highlights[0]}</p>
+            <div className="v092-stat">400+</div>
+            <p>{experience[0].highlights[2]}</p>
           </>}
           {chapter === 2 && <>
             <h2>Built at <em>MIT.</em></h2>

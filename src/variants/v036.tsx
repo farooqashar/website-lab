@@ -28,8 +28,8 @@ const roleSignal = (company: string, sector: Sector, range: number, line: number
 });
 
 const signals: readonly Signal[] = [
-  roleSignal('SantAI', 'AI', 0.18, 0, 'RAG for LLM agents'),
-  roleSignal('SantAI', 'Infra', 0.18, 2, 'Cloud infrastructure'),
+  roleSignal('SantAI', 'AI', 0.18, 6, 'RAG for LLM agents'),
+  roleSignal('SantAI', 'Infra', 0.18, 1, 'Cloud infrastructure'),
   roleSignal('Dispel', 'Infra', 0.45, 0),
   roleSignal('Uliza', 'Research', 0.62, 0),
   roleSignal('Flowcode', 'Web', 0.75, 1),
@@ -121,7 +121,7 @@ export default function RadarDashboard() {
             </section>
           )}
           <dl className="v36-gauges">
-            <div><dt>RAG speed & accuracy</dt><dd>2×</dd></div>
+            <div><dt>MCP servers listed</dt><dd>560+</dd></div>
             <div><dt>Dispel tickets closed</dt><dd>95+</dd></div>
             <div><dt>Language ID accuracy</dt><dd>99.7%</dd></div>
           </dl>

@@ -14,7 +14,7 @@ const securities = recentProjects.map((project) => ({ ...project, ticker: symbol
 const tickers = securities.map(({ ticker }) => ticker);
 
 const quotes = [
-  ['RAG SPEED/ACC', '2.0x'], ['TICKETS CLOSED', '95+'], ['LANG DETECT ACC', '99.7%'], ['COUNTRIES', String(profile.facts.countriesTraveled)],
+  ['MCP SERVERS', '560+'], ['TICKETS CLOSED', '95+'], ['LANG DETECT ACC', '99.7%'], ['COUNTRIES', String(profile.facts.countriesTraveled)],
   ['US STATES+TERR', String(profile.facts.usStatesAndTerritoriesVisited)], ['LSTM MODELS', '10'], ['CNN MODELS', '14'], ['PROJECTS', String(recentProjects.length + earlierProjects.length)],
 ];
 
