@@ -15,7 +15,7 @@ const spans = [
 const events: Record<number, string> = { 2000: 'Born in Karachi on September 27', 2009: 'Moved to Long Island on January 15' };
 
 const dials = [
-  { label: 'RAG speed & accuracy', value: '2×', fill: 0.66, note: 'improvement at SantAI' },
+  { label: 'MCP servers listed', value: '560+', fill: 0.66, note: 'in the directory at SantAI' },
   { label: 'Language ID', value: '99.7%', fill: 0.997, note: 'best test accuracy, Uliza' },
   { label: 'Countries', value: String(profile.facts.countriesTraveled), fill: profile.facts.countriesTraveled / 195, note: 'of 195' },
   { label: 'US states + territories', value: String(profile.facts.usStatesAndTerritoriesVisited), fill: profile.facts.usStatesAndTerritoriesVisited / 56, note: 'of 56' },

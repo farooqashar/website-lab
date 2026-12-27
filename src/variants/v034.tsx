@@ -26,11 +26,11 @@ const roles = [
 ];
 
 const systems = [
-  { key: 'rag', role: 'santai', label: 'Agent RAG pipelines', detail: '2× improvement in response speed and retrieval accuracy.' },
-  { key: 'mcpdir', role: 'santai', label: 'MCP Directory', detail: 'Hosts hundreds of MCP servers with forums, automated deployments and live scripting.' },
+  { key: 'rag', role: 'santai', label: 'Agent RAG pipelines', detail: 'Chunks, embeds and searches user files for custom LLM agents.' },
+  { key: 'mcpdir', role: 'santai', label: 'MCP Directory', detail: 'Lists 560+ MCP servers, with community forums, automated deployments and live scripting.' },
   { key: 'gateway', role: 'santai', label: 'Cloud + model gateway', detail: 'AWS and Cloudflare infrastructure with a LiteLLM gateway routing agent traffic across providers.' },
   { key: 'remote', role: 'dispel', label: 'Remote access platform', detail: 'Job queue logic for tens of thousands of updates; 95+ tickets closed.' },
-  { key: 'lang', role: 'uliza', label: 'Language detection models', detail: '10 LSTM and 14 CNN models for local African languages; best test accuracy 99.7%.' },
+  { key: 'lang', role: 'uliza', label: 'Language detection models', detail: '24 LSTM and CNN models for African languages; best test accuracy 99.7%.' },
   { key: 'print', role: 'flowcode', label: 'Print-store finder', detail: 'Shows the nearest print stores during Flowcode QR checkout.' },
   { key: 'cms', role: 'memorang', label: 'Admin CMS + plans', detail: 'Content management system and a display of plans and bundles.' },
   { key: 'gender', role: 'dhlab', label: 'Text analysis apps', detail: 'Gender analysis pipeline and a text sonification web app.' },

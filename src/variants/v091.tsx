@@ -38,7 +38,7 @@ export default function SaaSLandingPage() {
             <div><strong>{profile.name}</strong><p>{experience[0].title} at {experience[0].company}</p></div>
           </div>
           <div className="v091-proof">
-            <div><strong>2×</strong><span>RAG response speed &amp; retrieval accuracy</span></div>
+            <div><strong>560+</strong><span>MCP servers listed in the SantAI directory</span></div>
             <div><strong>95+</strong><span>Tickets closed at {experience[1].company}</span></div>
           </div>
           <div className="v091-terminal"><span>✓</span> MIT EECS <span>·</span> {education[0].dates}</div>

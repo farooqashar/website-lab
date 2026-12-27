@@ -6,7 +6,7 @@ import './v066.css';
 const views = ['All', 'Observations', 'Experiments', 'Apparatus & Methods'] as const;
 const { facts, contactLinks } = profile;
 const degrees = education.filter(({ school }) => school.startsWith('Massachusetts Institute of Technology'));
-const measurementPattern = /2× improvement|more than 95 tickets|99\.7%/;
+const measurementPattern = /400\+ concurrent sessions|560\+ MCP servers|95\+ tickets|99\.7%/;
 const measurements = experience.flatMap(({ company, highlights }) => highlights.flatMap((highlight) => {
   const match = highlight.match(measurementPattern);
   return match ? [{ company, value: match[0], highlight }] : [];
