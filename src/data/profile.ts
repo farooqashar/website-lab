@@ -365,7 +365,7 @@ export const activities = [
   },
   {
     "title": "Teaching Assistant (TA)",
-    "description": "Guided students and conducted office hours in MIT’s introductory Python classes 6.100A, 6.100B, and 6.100L."
+    "description": "Guided students and conducted office hours in MIT’s introductory Python classes 6.100A, 6.100B, and 6.100L. Won the 2025 Harold L. Hazen Award for teaching excellence."
   },
   {
     "title": "Physics Mentor",
