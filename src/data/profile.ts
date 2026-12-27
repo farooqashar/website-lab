@@ -893,7 +893,7 @@ export const earlierProjects = [
     "imageAlt": "FireRoad053: MIT course roadmap planner"
   },
   {
-    "title": "Snespchat",
+    "title": "Snepschet",
     "description": "Local social platform mixing Pinterest and Snapchat, with tags for your street or state.",
     "href": "https://farooqashar.github.io/Ashar6.08FinalProjectWriteup/",
     "linkLabel": "Write-up",
@@ -902,7 +902,7 @@ export const earlierProjects = [
     ],
     "imageUrl": "https://asharfarooq.xyz/assets/img/portfolio/608-900.webp",
     "fullImageUrl": "https://asharfarooq.xyz/assets/img/portfolio/608.webp",
-    "imageAlt": "Snespchat: device screen showing local posts"
+    "imageAlt": "Snepschet: device screen showing local posts"
   },
   {
     "title": "ScanCan AR",
