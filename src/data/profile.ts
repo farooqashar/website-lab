@@ -28,7 +28,7 @@ export const profile = {
   "name": "Ashar Farooq",
   "siteUrl": "https://asharfarooq.xyz/",
   "headline": "AI Software Engineer at SantAI",
-  "subtitle": "MIT EECS (BS '23, MEng '25) · 2025 Harold L. Hazen Award for teaching",
+  "subtitle": "MIT EECS (BS '23, MEng '25)",
   "heroRoles": [
     "a Thinker",
     "a Developer",
@@ -38,7 +38,7 @@ export const profile = {
     "a Software Engineer",
     "an Extreme Couponer"
   ],
-  "about": "I'm Ashar Farooq, an AI software engineer at SantAI, where I build infrastructure for AI agents. I studied computer science at MIT (BS '23, MEng '25) and won MIT's 2025 Harold L. Hazen Award for teaching introductory Python. I was born in Karachi, raised on Long Island, and have been to 60 countries so far. I like building useful things, teaching, and exploring new places.",
+  "about": "I'm Ashar Farooq, an AI software engineer at SantAI, where I build infrastructure for AI agents. I studied computer science at MIT (BS '23, MEng '25). I was born in Karachi and raised on Long Island. I like building useful things, teaching, and traveling to new places.",
   "facts": {
     "birthday": "September 27",
     "birthDate": "2000-09-27",
@@ -412,7 +412,7 @@ export const activities = [
   },
   {
     "title": "Teaching Assistant (TA)",
-    "description": "Won MIT’s 2025 Harold L. Hazen Award for teaching. Taught recitations, ran office hours and wrote problem sets for MIT’s introductory Python courses 6.100A, 6.100B and 6.100L from February 2021 to May 2025."
+    "description": "Taught recitations, ran office hours and wrote problem sets for MIT’s introductory Python courses 6.100A, 6.100B and 6.100L from February 2021 to May 2025. Won MIT’s 2025 Harold L. Hazen Award for teaching."
   },
   {
     "title": "Physics Mentor",
