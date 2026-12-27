@@ -34,15 +34,15 @@ const roleNote = (company: string) => {
 const stations: readonly Station[] = [
   { key: 'karachi', name: 'Karachi', x: 70, y: 400, lines: ['H'], notes: ['Born September 27, 2000', 'Studied at Programmer’s School'] },
   { key: 'huntington', name: 'Huntington Station', x: 230, y: 400, lines: ['H', 'S'], notes: ['Moved to Long Island in January 2009', 'Walt Whitman High School, valedictorian speech'] },
-  { key: 'mit', name: 'MIT', x: 390, y: 240, lines: ['H', 'S', 'W'], notes: [...education.slice(0, 2).map(({ degree, dates }) => `${degree} (${dates})`), roleNote('MIT Digital Humanities Lab'), 'Teaching assistant for 6.100A, 6.100B and 6.100L'] },
-  { key: 'memorang', name: 'Memorang', x: 470, y: 130, lines: ['W'], notes: [roleNote('Memorang')] },
+  { key: 'mit', name: 'MIT', x: 390, y: 240, lines: ['H', 'S', 'W'], notes: [...education.slice(0, 2).map(({ degree, dates }) => `${degree} (${dates})`), roleNote('MIT Digital Humanities Lab'), 'Teaching assistant for 6.100A, 6.100B and 6.100L; 2025 Harold L. Hazen Award'], projects: ['otrace'] },
+  { key: 'memorang', name: 'Memorang · elphi', x: 470, y: 130, lines: ['W'], notes: [roleNote('Memorang'), roleNote('elphi')] },
   { key: 'flowcode', name: 'Flowcode', x: 590, y: 130, lines: ['W'], notes: [roleNote('Flowcode')], below: true },
   { key: 'capetown', name: 'Cape Town · Uliza', x: 690, y: 200, lines: ['W'], notes: [roleNote('Uliza')], anchor: 'start' },
   { key: 'dispel', name: 'Dispel', x: 690, y: 320, lines: ['W'], notes: [roleNote('Dispel')], anchor: 'start' },
   { key: 'santai', name: 'New York · SantAI', x: 690, y: 400, lines: ['H', 'W', 'P'], notes: [roleNote('SantAI')], anchor: 'start', below: true },
   { key: 'transit', name: 'LIRR Live', x: 590, y: 500, lines: ['P'], notes: ['Live Long Island Rail Road departures with track numbers.'], projects: ['lirr-live'], below: true },
   { key: 'reading', name: 'Reading Shelf', x: 470, y: 500, lines: ['P'], notes: ['A bookshelf of everything read, updated automatically.'], projects: ['reading-shelf', 'tried-stack-tools'] },
-  { key: 'agents', name: 'MCP & Bots', x: 350, y: 500, lines: ['P'], notes: ['Small tools for AI assistants, Discord and the terminal.'], projects: ['ashar-mcp', 'ashistant', 'ashar-cli'], below: true },
+  { key: 'agents', name: 'MCP & Bots', x: 350, y: 500, lines: ['P'], notes: ['Tools for AI assistants, chatbots, group decisions, Discord and the terminal.'], projects: ['ashar-mcp', 'ai-evals', 'decision-whiteboard', 'ashistant', 'bifrost-gateway', 'ashar-cli'], below: true },
   { key: 'life', name: 'Things & Travel', x: 230, y: 500, lines: ['P'], notes: [`${profile.facts.countriesTraveled} countries and ${profile.facts.usStatesAndTerritoriesVisited} US states and territories so far.`], projects: ['ashar-things', 'ashar-travel', 'birthday-haul'], anchor: 'end' },
 ];
 

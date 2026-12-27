@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { earlierProjects, education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import './v079.css';
 
 const tabs = ['Overview', 'Repositories', 'Experience', 'Timeline'] as const;
 type Tab = typeof tabs[number];
 const username = 'farooqashar';
 const pins = [
-  { project: recentProjects[0], language: 'TypeScript', color: '#3178c6' },
-  { project: recentProjects[1], language: 'JavaScript', color: '#f1e05a' },
-  { project: recentProjects[2], language: 'Astro', color: '#ff5a03' },
-  { project: recentProjects[3], language: 'Python', color: '#3572a5' },
-  { project: recentProjects[4], language: 'JavaScript', color: '#f1e05a' },
-  { project: recentProjects[5], language: 'Python', color: '#3572a5' },
+  { project: projectById('lirr-live'), language: 'TypeScript', color: '#3178c6' },
+  { project: projectById('reading-shelf'), language: 'JavaScript', color: '#f1e05a' },
+  { project: projectById('tried-stack-tools'), language: 'Astro', color: '#ff5a03' },
+  { project: projectById('ashar-mcp'), language: 'Python', color: '#3572a5' },
+  { project: projectById('ashistant'), language: 'JavaScript', color: '#f1e05a' },
+  { project: projectById('ashar-cli'), language: 'Python', color: '#3572a5' },
 ];
 const milestones = [
   { title: 'Arrived at MIT', date: '2019', detail: lifeHappenings[2].events[0] },
@@ -35,7 +35,7 @@ function Repositories({ all }: { all: boolean }) {
         <small><i style={{ background: color }} /> {language}</small>
       </article>
     ))}
-      {all && [...recentProjects.slice(pins.length), ...earlierProjects].map((project) => (
+      {all && [...recentProjects.filter(({ id }) => !pins.some(({ project }) => project.id === id)), ...earlierProjects].map((project) => (
         <article key={project.title}>
           <div className="repo-title">
             <span aria-hidden="true">▣</span>
@@ -64,7 +64,7 @@ export default function GitHubPortfolio() {
           <img src={profile.photos.avatar} alt="" /><h1>{profile.name}</h1><p className="handle">{username}</p><p>{profile.subtitle}</p>
           <ul><li>⌖ {profile.facts.location}</li><li>◇ {profile.facts.countriesTraveled} countries visited</li><li>▤ {profile.facts.highestDegree}</li></ul>
           <nav aria-label="Portfolio links">
-            <GoalLink variantId={79} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>LIRR Live ↗</GoalLink>
+            <GoalLink variantId={79} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>LIRR Live ↗</GoalLink>
             <GoalLink variantId={79} goal="resume" label="Résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
             {profile.contactLinks.slice(0, 3).map((link) => <GoalLink key={link.href} variantId={79} goal="contact" label={link.label} href={link.href}>{link.label} ↗</GoalLink>)}
           </nav>

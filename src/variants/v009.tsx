@@ -1,5 +1,5 @@
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects, skills } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, skills } from '../data/profile';
 import './v009.css';
 
 const index = [
@@ -10,10 +10,10 @@ const index = [
 ] as const;
 
 const specimens = [
-  { project: recentProjects[0], range: 'Long Island / NYC rail network', mark: 'Transit' },
-  { project: recentProjects[1], range: 'Personal library / web', mark: 'Archive' },
-  { project: recentProjects[3], range: 'AI assistants / personal data', mark: 'Agent tools' },
-  { project: recentProjects[8], range: 'Worldwide / web', mark: 'Travel' },
+  { project: projectById('lirr-live'), range: 'Long Island / NYC rail network', mark: 'Transit' },
+  { project: projectById('reading-shelf'), range: 'Personal library / web', mark: 'Archive' },
+  { project: projectById('ashar-mcp'), range: 'AI assistants / personal data', mark: 'Agent tools' },
+  { project: projectById('ashar-travel'), range: 'Worldwide / web', mark: 'Travel' },
 ];
 
 export default function PocketFieldGuide() {

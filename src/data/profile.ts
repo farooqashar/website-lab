@@ -27,8 +27,8 @@ export interface EarlierProject extends Project {
 export const profile = {
   "name": "Ashar Farooq",
   "siteUrl": "https://asharfarooq.xyz/",
-  "headline": "Software Engineer | MIT EECS (BS '23, MEng '25)",
-  "subtitle": "AI Software Engineer at SantAI · MIT EECS (BS '23, MEng '25)",
+  "headline": "AI Software Engineer at SantAI",
+  "subtitle": "MIT EECS (BS '23, MEng '25) · 2025 Harold L. Hazen Award for teaching",
   "heroRoles": [
     "a Thinker",
     "a Developer",
@@ -38,7 +38,7 @@ export const profile = {
     "a Software Engineer",
     "an Extreme Couponer"
   ],
-  "about": "I am Ashar Farooq, from Long Island, NY and from Karachi, Pakistan. Having lived half of my life in the United States as a Muslim immigrant, I have realized the age-old idea that education is something to fall back on. As a gratitude for my life, I have worked to explore as much as I can and create as many opportunities as I can. I love all things tech and am excited to engage with the intersection of computer science and impactful products/programs as a graduate of MIT Electrical Engineering and Computer Science Department (with Bachelor of Science and Master of Engineering degrees).",
+  "about": "I'm Ashar Farooq, an AI software engineer at SantAI, where I build infrastructure for AI agents. I studied computer science at MIT (BS '23, MEng '25) and won MIT's 2025 Harold L. Hazen Award for teaching introductory Python. I was born in Karachi, raised on Long Island, and have been to 60 countries so far. I like building useful things, teaching, and exploring new places.",
   "facts": {
     "birthday": "September 27",
     "birthDate": "2000-09-27",
@@ -136,6 +136,13 @@ export const profile = {
           "label": "travel map",
           "href": "https://ashar-travel.vercel.app/"
         }
+      },
+      {
+        "text": "Running my own AI agent on personal servers. See the live server status.",
+        "link": {
+          "label": "live server status",
+          "href": "https://servers.asharfarooq.xyz/"
+        }
       }
     ],
     "contactPrompt": "Building a small tool you use every day, or have a good read to share? I’d love to hear about it.",
@@ -150,14 +157,102 @@ export const profile = {
 
 export const skills = [
   {
+    "group": "AI",
+    "tags": [
+      "AI agents (building and deploying)",
+      "Model Context Protocol (MCP) servers",
+      "AI coding agents (Claude Code, Codex)",
+      "RAG",
+      "Large language models (LLMs)",
+      "LLM evaluation",
+      "Multi-agent orchestration",
+      "Vector search",
+      "Knowledge bases",
+      "NLP and deep learning (LSTM, CNN)",
+      "Prompt engineering",
+      "Agent workflow design"
+    ]
+  },
+  {
+    "group": "AI frameworks and models",
+    "tags": [
+      "LiteLLM",
+      "Claude API",
+      "OpenRouter",
+      "Claude Agent SDK",
+      "Multi-provider LLM integration",
+      "OpenAI Agents SDK",
+      "Google ADK",
+      "FastMCP",
+      "Hugging Face",
+      "Ollama"
+    ]
+  },
+  {
+    "group": "Cloud",
+    "tags": [
+      "AWS (EC2, S3, RDS, CloudWatch, Bedrock and more)",
+      "Microsoft Azure",
+      "Google Cloud",
+      "Heroku",
+      "Cloudflare (DNS, CDN, Workers, D1)",
+      "Oracle Cloud",
+      "Akamai (Linode)",
+      "Vercel",
+      "Netlify",
+      "Render"
+    ]
+  },
+  {
+    "group": "DevOps and monitoring",
+    "tags": [
+      "Docker",
+      "Kubernetes",
+      "Serverless functions",
+      "Terraform",
+      "GitHub Actions / CI/CD",
+      "OpenTelemetry",
+      "Grafana",
+      "Sentry",
+      "Linux servers (SSH, VPS)",
+      "Nginx",
+      "Helm",
+      "Ansible",
+      "Domains and DNS management"
+    ]
+  },
+  {
     "group": "Languages",
     "tags": [
       "Python",
       "TypeScript",
       "JavaScript",
-      "HTML/CSS",
       "SQL",
-      "Bash"
+      "Bash",
+      "Java",
+      "C++",
+      "HTML/CSS"
+    ]
+  },
+  {
+    "group": "Backend",
+    "tags": [
+      "Node.js",
+      "FastAPI",
+      "Express",
+      "Django",
+      "Flask",
+      "REST APIs",
+      "Socket.io / WebSockets"
+    ]
+  },
+  {
+    "group": "Databases",
+    "tags": [
+      "PostgreSQL",
+      "MongoDB",
+      "Supabase",
+      "Firebase"
     ]
   },
   {
@@ -171,71 +266,9 @@ export const skills = [
     ]
   },
   {
-    "group": "Backend",
-    "tags": [
-      "Node.js",
-      "Express",
-      "Socket.io / WebSockets",
-      "Flask",
-      "Django",
-      "REST APIs"
-    ]
-  },
-  {
-    "group": "AI",
-    "tags": [
-      "AI agents (building and deploying)",
-      "RAG",
-      "Knowledge bases",
-      "MCP servers",
-      "Prompt engineering",
-      "Agent workflow design",
-      "AI coding agents (Claude Code, Codex)",
-      "NLP and deep learning (LSTM, CNN)"
-    ]
-  },
-  {
-    "group": "AI frameworks and models",
-    "tags": [
-      "Claude API",
-      "Claude Agent SDK",
-      "OpenAI Agents SDK",
-      "Google ADK",
-      "FastMCP",
-      "Hugging Face",
-      "Ollama",
-      "OpenRouter",
-      "LiteLLM",
-      "Multi-provider LLM integration"
-    ]
-  },
-  {
-    "group": "Cloud",
-    "tags": [
-      "AWS",
-      "Cloudflare (DNS, CDN, Workers, D1)",
-      "Vercel",
-      "Netlify",
-      "Render",
-      "Heroku"
-    ]
-  },
-  {
-    "group": "DevOps and infra",
-    "tags": [
-      "Docker",
-      "Kubernetes",
-      "Terraform",
-      "Domains and DNS management",
-      "Serverless functions",
-      "Linux servers (SSH, VPS)"
-    ]
-  },
-  {
     "group": "Software engineering",
     "tags": [
       "Git",
-      "GitHub Actions / CI/CD",
       "Python packaging (uv, PyPI)",
       "Regression testing and QA",
       "Algorithms and data structures",
@@ -249,13 +282,18 @@ export const skills = [
     "tags": [
       "Leadership",
       "Communication",
+      "Event and program management",
       "Teaching",
       "Mentoring",
-      "Research",
-      "Event and program management"
+      "Research"
     ]
   }
 ] as const;
+
+/** Looks a skill group up by name, so a design keeps its pick when the groups are reordered. */
+export function skillGroup(name: (typeof skills)[number]['group']) {
+  return skills.find(({ group }) => group === name)!;
+}
 
 export const experience = [
   {
@@ -270,6 +308,8 @@ export const experience = [
       "Built OAuth authentication and onboarding for the company's remote MCP server, giving Claude, Cursor and ChatGPT users 50+ tools for working with agents and knowledge bases",
       "Designed and built a Model Context Protocol (MCP) directory platform listing 560+ MCP servers, with automated deployments, live scripting and community forums",
       "Expanded the LiteLLM gateway to text and image-generation models from 7 providers, with per-request cost tracking and separate keys for development and production",
+      "Built and operate cloud infrastructure on AWS and Cloudflare, including containerized services, DNS and domain management, and server performance improvements",
+      "Built platform features for knowledge bases, agentic workflows, codebases and agents",
       "Built retrieval-augmented generation (RAG) pipelines that chunk, embed and search user files for custom LLM agents"
     ]
   },
@@ -279,9 +319,9 @@ export const experience = [
     "location": "New York Metropolitan Area/Remote",
     "dates": "February 2024 - December 2024",
     "highlights": [
-      "Designed a divide-and-conquer algorithm to process tens of thousands of access control list (ACL) updates",
+      "Designed a divide-and-conquer algorithm to process tens of thousands of access control list (ACL) updates on the core remote access platform",
       "Integrated Okta authentication and synchronized Dispel and Okta groups to control user access",
-      "Resolved 95+ tickets across the Web, QA, Infrastructure and DevOps teams, improving IP networking, virtual desktops and bastion hosts"
+      "Resolved 95+ tickets across the Web, QA, Infrastructure and DevOps teams, improving IP networking, virtual desktops and bastion hosts, and helping with regression testing and integrations"
     ]
   },
   {
@@ -320,10 +360,17 @@ export const experience = [
     "location": "Remote",
     "dates": "June 2021 - August 2021",
     "highlights": [
-      "Collaborated with lab mentors and members in order to synthesize methods for conducting textual gender analysis on historical corpora",
-      "Implemented a frontend and backend pipeline for a web application for conducting gender analysis using a toolkit",
-      "Implemented a Django/React-based full stack web application for the sonification of text",
-      "Coordinated regularly with team members on the development and testing stages of the web application"
+      "Built features in Django and React for a web app that turns the sentiment of text into sound, and for a toolkit that analyzes gendered language in historical texts",
+      "Worked with the team on development and testing"
+    ]
+  },
+  {
+    "title": "Software Engineering Intern",
+    "company": "elphi",
+    "location": "Remote",
+    "dates": "January 2021",
+    "highlights": [
+      "Designed and built new interface components in React and Node.js for a mortgage origination platform, including drag-and-drop questions, category filters and an application form connected to Cloud Firestore"
     ]
   }
 ] as const;
@@ -365,7 +412,7 @@ export const activities = [
   },
   {
     "title": "Teaching Assistant (TA)",
-    "description": "Guided students and conducted office hours in MIT’s introductory Python classes 6.100A, 6.100B, and 6.100L. Won the 2025 Harold L. Hazen Award for teaching excellence."
+    "description": "Won MIT’s 2025 Harold L. Hazen Award for teaching. Taught recitations, ran office hours and wrote problem sets for MIT’s introductory Python courses 6.100A, 6.100B and 6.100L from February 2021 to May 2025."
   },
   {
     "title": "Physics Mentor",
@@ -398,6 +445,113 @@ export const activities = [
 ] as const;
 
 export const recentProjects = [
+  {
+    "id": "ashar-mcp",
+    "title": "My personal MCP server",
+    "description": "An MCP server that lets Claude, or any AI assistant, answer questions about my trips, travel trackers and Things Done timeline.",
+    "href": "https://github.com/farooqashar/ashar-mcp",
+    "linkLabel": "Code",
+    "tags": [
+      "Python",
+      "FastMCP",
+      "Vercel"
+    ],
+    "glyph": "M",
+    "color": "#1D3557",
+    "repoUrl": "https://github.com/farooqashar/ashar-mcp"
+  },
+  {
+    "id": "ai-evals",
+    "title": "AI-Evals",
+    "description": "An evaluation harness for AI chatbots that combines deterministic checks with a calibrated LLM judge and compares runs to catch regressions.",
+    "href": "https://github.com/farooqashar/AI-Evals",
+    "linkLabel": "Code",
+    "tags": [
+      "Node.js",
+      "Claude API",
+      "GitHub Actions"
+    ],
+    "glyph": "E",
+    "color": "#2A6F97",
+    "repoUrl": "https://github.com/farooqashar/AI-Evals"
+  },
+  {
+    "id": "otrace",
+    "title": "OTrace (MIT master's thesis)",
+    "description": "A protocol, API and web app for tracing how open banking data is shared, so consumers can see which companies hold their financial data and how it is used.",
+    "href": "https://hdl.handle.net/1721.1/162691",
+    "linkLabel": "Thesis",
+    "tags": [
+      "FastAPI",
+      "React",
+      "Firestore",
+      "OAuth 2.0"
+    ],
+    "glyph": "O",
+    "color": "#8A1538"
+  },
+  {
+    "id": "decision-whiteboard",
+    "title": "Decision Whiteboard",
+    "description": "A shared live board where a group posts thoughts and AI summarizes the agreement, disagreements, open questions and a suggested decision.",
+    "href": "https://thoughts-to-actions.asharfarooq.xyz",
+    "linkLabel": "Live",
+    "tags": [
+      "React",
+      "Supabase",
+      "DigitalOcean",
+      "Claude API"
+    ],
+    "glyph": "⊞",
+    "color": "#3ECF8E",
+    "repoUrl": "https://github.com/farooqashar/decision-whiteboard"
+  },
+  {
+    "id": "ashistant",
+    "title": "Ashistant Discord bot",
+    "description": "An AI bot for my Discord server with a dozen slash commands: /ask, /tldr, /research, /event, /remind, /food, /summarize, /vibe-check, /trivia and more.",
+    "href": "https://github.com/farooqashar/Discord-AI-General-Bot",
+    "linkLabel": "Code",
+    "tags": [
+      "Claude",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Discord"
+    ],
+    "glyph": "/",
+    "color": "#5865F2",
+    "repoUrl": "https://github.com/farooqashar/Discord-AI-General-Bot"
+  },
+  {
+    "id": "bifrost-gateway",
+    "title": "LLM Gateway Deployment",
+    "description": "Repeatable setup, backup and restore for a self-hosted Bifrost LLM gateway on any small Linux VM, with one endpoint in front of several model providers.",
+    "href": "https://github.com/farooqashar/bifrost-gateway",
+    "linkLabel": "Code",
+    "tags": [
+      "Docker",
+      "Bash",
+      "Python"
+    ],
+    "glyph": "G",
+    "color": "#3B7A57",
+    "repoUrl": "https://github.com/farooqashar/bifrost-gateway"
+  },
+  {
+    "id": "ashar-cli",
+    "title": "ashar CLI",
+    "description": "My personal command-line tool: ashar commute for transit directions on my saved route, and ashar trip for instant trip-planning links.",
+    "href": "https://github.com/farooqashar/ashar-cli",
+    "linkLabel": "Code",
+    "tags": [
+      "Python",
+      "uv",
+      "GitHub Actions"
+    ],
+    "glyph": ">",
+    "color": "#2B2D42",
+    "repoUrl": "https://github.com/farooqashar/ashar-cli"
+  },
   {
     "id": "lirr-live",
     "title": "LIRR Live",
@@ -446,50 +600,18 @@ export const recentProjects = [
     "repoUrl": "https://github.com/farooqashar/tried-stack-tools"
   },
   {
-    "id": "ashar-mcp",
-    "title": "My personal MCP server",
-    "description": "An MCP server that lets Claude, or any AI assistant, answer questions about my trips, travel trackers and Things Done timeline.",
-    "href": "https://github.com/farooqashar/ashar-mcp",
-    "linkLabel": "Code",
-    "tags": [
-      "Python",
-      "FastMCP",
-      "Vercel"
-    ],
-    "glyph": "M",
-    "color": "#1D3557",
-    "repoUrl": "https://github.com/farooqashar/ashar-mcp"
-  },
-  {
-    "id": "ashistant",
-    "title": "Ashistant Discord bot",
-    "description": "An AI bot for my Discord server with a dozen slash commands: /ask, /tldr, /research, /event, /remind, /food, /summarize, /vibe-check, /trivia and more.",
-    "href": "https://github.com/farooqashar/Discord-AI-General-Bot",
-    "linkLabel": "Code",
+    "id": "ashar-travel",
+    "title": "Ashar Travel",
+    "description": "My travel site, with a running map and list of every country I've visited. Updated after each trip.",
+    "href": "https://ashar-travel.vercel.app",
+    "linkLabel": "Live",
     "tags": [
       "Claude",
-      "Cloudflare Workers",
-      "Cloudflare D1",
-      "Discord"
+      "Vercel"
     ],
-    "glyph": "/",
-    "color": "#5865F2",
-    "repoUrl": "https://github.com/farooqashar/Discord-AI-General-Bot"
-  },
-  {
-    "id": "ashar-cli",
-    "title": "ashar CLI",
-    "description": "My personal command-line tool: ashar commute for transit directions on my saved route, and ashar trip for instant trip-planning links.",
-    "href": "https://github.com/farooqashar/ashar-cli",
-    "linkLabel": "Code",
-    "tags": [
-      "Python",
-      "uv",
-      "GitHub Actions"
-    ],
-    "glyph": ">",
-    "color": "#2B2D42",
-    "repoUrl": "https://github.com/farooqashar/ashar-cli"
+    "glyph": "T",
+    "color": "#1B998B",
+    "repoUrl": "https://github.com/farooqashar/ashar-travel"
   },
   {
     "id": "ashar-things",
@@ -518,22 +640,13 @@ export const recentProjects = [
     ],
     "glyph": "H",
     "color": "#E2366F"
-  },
-  {
-    "id": "ashar-travel",
-    "title": "Ashar Travel",
-    "description": "My travel site, with a running map and list of every country I've visited. Updated after each trip.",
-    "href": "https://ashar-travel.vercel.app",
-    "linkLabel": "Live",
-    "tags": [
-      "Claude",
-      "Vercel"
-    ],
-    "glyph": "T",
-    "color": "#1B998B",
-    "repoUrl": "https://github.com/farooqashar/ashar-travel"
   }
 ] as const satisfies readonly RecentProject[];
+
+/** Looks a project up by id, so a design keeps its pick when the list is reordered. */
+export function projectById<Id extends (typeof recentProjects)[number]['id']>(id: Id) {
+  return recentProjects.find((project) => project.id === id) as Extract<(typeof recentProjects)[number], { id: Id }>;
+}
 
 export const earlierProjects = [
   {
@@ -850,7 +963,10 @@ export const lifeHappenings = [
     "events": [
       "Started first full-time software engineering job at Dispel",
       "Graduated MIT with MEng in Electrical Engineering and Computer Science",
-      "Started second full-time job as a Member of the Technical Staff at SantAI"
+      "Won MIT’s 2025 Harold L. Hazen Award for teaching",
+      "Traveled across Scandinavia, Central Asia, Southeast Asia and the Middle East in summer 2025",
+      "Started second full-time job as a Member of the Technical Staff at SantAI",
+      "Reached 60 countries visited in 2026"
     ]
   }
 ] as const;

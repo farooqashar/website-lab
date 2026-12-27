@@ -23,11 +23,11 @@ const SHAPES: readonly {
   sub: string;
   shape: 'circle' | 'square' | 'triangle' | 'bar' | 'diagonal';
 }[] = [
-  { key: 'projects', code: '01', label: 'Projects', sub: '9 Recent · 21 Archive', shape: 'triangle' },
+  { key: 'projects', code: '01', label: 'Projects', sub: `${recentProjects.length} Recent · ${earlierProjects.length} Archive`, shape: 'triangle' },
   { key: 'experience', code: '02', label: 'Experience', sub: 'SantAI · Dispel · MIT', shape: 'square' },
   { key: 'about', code: '03', label: 'Profile', sub: 'Karachi → NY · /now', shape: 'circle' },
-  { key: 'skills', code: '04', label: 'Systems & Craft', sub: '9 Technical Domains', shape: 'bar' },
-  { key: 'life', code: '05', label: 'Chapters', sub: '60 Countries · 33 States', shape: 'diagonal' },
+  { key: 'skills', code: '04', label: 'Systems & Craft', sub: `${skills.length} Skill Groups`, shape: 'bar' },
+  { key: 'life', code: '05', label: 'Chapters', sub: `${profile.facts.countriesTraveled} Countries · ${profile.facts.usStatesAndTerritoriesVisited} States`, shape: 'diagonal' },
 ];
 
 export default function BauhausGeometricPoster() {

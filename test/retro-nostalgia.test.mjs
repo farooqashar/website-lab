@@ -56,7 +56,7 @@ test('airport filters preserve board order and return no rows for a missing serv
 test('each retro variant starts with its own interface and direct portfolio links', async (t) => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
   t.after(() => server.close());
-  const { profile, recentProjects, experience, earlierProjects, lifeHappenings } = await server.ssrLoadModule('/src/data/profile.ts');
+  const { profile, projectById, recentProjects, experience, earlierProjects, lifeHappenings } = await server.ssrLoadModule('/src/data/profile.ts');
   const variants = {
     v021: ['in cyberspace', 'No signatures yet', 'Ring index'],
     v022: ['CEEFAX', 'P100', 'TUNE'],
@@ -75,8 +75,10 @@ test('each retro variant starts with its own interface and direct portfolio link
     const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Variant)));
     assert.ok(html.includes(`<main class="${id}">`), `${id} root`);
     for (const fragment of expected) assert.ok(html.includes(fragment), `${id} missing ${fragment}`);
-    for (const href of [profile.resumeUrl, profile.contactLinks[0].href, recentProjects[0].href]) {
+    for (const href of [profile.resumeUrl, profile.contactLinks[0].href]) {
       assert.ok(html.includes(`href="${href}"`), `${id} missing ${href}`);
     }
+    // Each design leads with either the first project or LIRR Live.
+    assert.ok([recentProjects[0], projectById('lirr-live')].some(({ href }) => html.includes(`href="${href}"`)), `${id} missing a lead project`);
   }
 });

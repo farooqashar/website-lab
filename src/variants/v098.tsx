@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, education, experience, profile, recentProjects } from '../data/profile';
+import { earlierProjects, education, experience, profile, projectById } from '../data/profile';
 import './v098.css';
 
 const chapters = [
@@ -56,7 +56,7 @@ export default function PodcastShowNotes() {
       <header className="v098-header">
         <span><b>◉</b> IN GOOD BUILDING / PERSONAL PODCAST</span>
         <nav aria-label="Episode links">
-          <GoalLink variantId={98} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Featured project ↗</GoalLink>
+          <GoalLink variantId={98} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Featured project ↗</GoalLink>
           <GoalLink variantId={98} goal="resume" label="View résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           <GoalLink variantId={98} goal="contact" label="Email Ashar" href={profile.contactLinks[0].href}>Contact ↗</GoalLink>
         </nav>
@@ -101,8 +101,8 @@ export default function PodcastShowNotes() {
               <p>{note}</p>
               {index === 1 && <GoalLink variantId={98} goal="resume" label="View résumé" href={profile.resumeUrl}>See education on the résumé ↗</GoalLink>}
               {index === 2 && <p>{experience[0].highlights[2]}</p>}
-              {index === 3 && <ul>{recentProjects.slice(0, 4).map((project) => <li key={project.id}><GoalLink variantId={98} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink></li>)}</ul>}
-              {index === 4 && <ul>{[...earlierProjects.slice(0, 2), recentProjects[8]].map((project) => <li key={project.href}><GoalLink variantId={98} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink></li>)}</ul>}
+              {index === 3 && <ul>{[projectById('lirr-live'), projectById('reading-shelf'), projectById('decision-whiteboard'), projectById('ashar-mcp')].map((project) => <li key={project.id}><GoalLink variantId={98} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink></li>)}</ul>}
+              {index === 4 && <ul>{[...earlierProjects.slice(0, 2), projectById('ashar-travel')].map((project) => <li key={project.href}><GoalLink variantId={98} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink></li>)}</ul>}
               {index === 5 && <ul>{[profile.contactLinks[0], profile.contactLinks[6]].map(({ label, href }) => <li key={label}><GoalLink variantId={98} goal="contact" label={label} href={href}>{label} ↗</GoalLink></li>)}</ul>}
               <button className="v098-return" type="button" onClick={returnToPlayer}>↑ Back to player</button>
             </section>

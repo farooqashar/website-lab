@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects, skills } from '../data/profile';
+import { experience, profile, projectById, recentProjects, skills } from '../data/profile';
 import './v063.css';
 
 const boards = ['Specials', 'Standing tech menu', 'Experience'] as const;
-const featuredProject = recentProjects[0];
+const featuredProject = projectById('lirr-live');
 
 export default function ChalkboardCafe() {
   const [board, setBoard] = useState<(typeof boards)[number]>('Specials');

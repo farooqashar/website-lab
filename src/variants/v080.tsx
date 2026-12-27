@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById } from '../data/profile';
 import './v080.css';
 
 const cards = [
@@ -11,8 +11,8 @@ const cards = [
   { title: `${profile.facts.countriesTraveled} countries and counting`, topic: 'Travel', image: 'hero', copy: `Plus ${profile.facts.usStatesAndTerritoriesVisited} U.S. states and territories. I keep a running map of where I’ve been.` },
   { title: 'Let’s connect', topic: 'Contact', image: 'avatar', copy: profile.nowUpdate.contactPrompt },
 ] as const;
-const topProjects = [recentProjects[0], recentProjects[1], recentProjects[7]];
-const travel = recentProjects[8];
+const topProjects = [projectById('lirr-live'), projectById('reading-shelf'), projectById('birthday-haul')];
+const travel = projectById('ashar-travel');
 const contacts = profile.contactLinks.slice(0, 3);
 
 export default function SwipeDeck() {

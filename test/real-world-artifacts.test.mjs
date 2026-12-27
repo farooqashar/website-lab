@@ -21,7 +21,7 @@ test('real-world artifact routes load and render with direct portfolio links', a
   t.after(() => server.close());
 
   const { IMPLEMENTED_IDS, getVariantLoader } = await server.ssrLoadModule('/src/variants/registry.ts');
-  const { profile, recentProjects } = await server.ssrLoadModule('/src/data/profile.ts');
+  const { profile, projectById } = await server.ssrLoadModule('/src/data/profile.ts');
 
   for (const [id, rootClass, ...labels] of artifacts) {
     await t.test(`variant ${id}: ${rootClass}`, async () => {
@@ -32,7 +32,7 @@ test('real-world artifact routes load and render with direct portfolio links', a
       for (const label of labels) assert.ok(html.includes(label), `Missing ${label}`);
 
       const available = html.replace(/<section\b[^>]*\bhidden=""[^>]*>[\s\S]*?<\/section>/g, '');
-      for (const href of [recentProjects[0].href, profile.resumeUrl, profile.contactLinks[0].href]) {
+      for (const href of [projectById('lirr-live').href, profile.resumeUrl, profile.contactLinks[0].href]) {
         assert.ok(available.includes(`href="${href}"`), `Missing direct link to ${href}`);
       }
     });

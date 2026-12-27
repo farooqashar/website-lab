@@ -20,6 +20,7 @@ interface Signal {
 const projectSector: Record<(typeof recentProjects)[number]['id'], Sector> = {
   'lirr-live': 'Travel', 'reading-shelf': 'Web', 'tried-stack-tools': 'AI', 'ashar-mcp': 'AI', ashistant: 'AI',
   'ashar-cli': 'Infra', 'ashar-things': 'Life', 'birthday-haul': 'Life', 'ashar-travel': 'Travel',
+  'ai-evals': 'AI', otrace: 'Research', 'decision-whiteboard': 'Web', 'bifrost-gateway': 'Infra',
 };
 
 const role = (company: string) => experience.find((item) => item.company === company)!;
@@ -28,18 +29,19 @@ const roleSignal = (company: string, sector: Sector, range: number, line: number
 });
 
 const signals: readonly Signal[] = [
-  roleSignal('SantAI', 'AI', 0.18, 6, 'RAG for LLM agents'),
+  roleSignal('SantAI', 'AI', 0.18, 8, 'RAG for LLM agents'),
   roleSignal('SantAI', 'Infra', 0.18, 1, 'Cloud infrastructure'),
   roleSignal('Dispel', 'Infra', 0.45, 0),
   roleSignal('Uliza', 'Research', 0.62, 0),
   roleSignal('Flowcode', 'Web', 0.75, 1),
   roleSignal('Memorang', 'Web', 0.9, 0),
   roleSignal('MIT Digital Humanities Lab', 'Research', 0.85, 0),
+  roleSignal('elphi', 'Web', 0.97, 0),
   { key: 'sloan', sector: 'Research', range: 0.72, title: 'MIT Sloan research assistant', detail: 'Synthesized analysis on the societal impact of AI and Big Data.' },
-  { key: 'teaching', sector: 'Life', range: 0.65, title: 'Teaching and mentoring', detail: 'TA for MIT’s intro Python classes, physics mentor, tour guide and advisor.' },
+  { key: 'teaching', sector: 'Life', range: 0.65, title: 'Teaching and mentoring', detail: 'Hazen Award-winning TA for MIT’s intro Python classes, physics mentor, tour guide and advisor.' },
   { key: 'countries', sector: 'Travel', range: 0.55, title: `${profile.facts.countriesTraveled} countries`, detail: `Plus ${profile.facts.usStatesAndTerritoriesVisited} US states and territories.` },
   ...recentProjects.map((project, index): Signal => ({
-    key: project.id, sector: projectSector[project.id], range: 0.3 + (index % 3) * 0.2, title: project.title, detail: project.description, href: project.href,
+    key: project.id, sector: projectSector[project.id], range: 0.35 + (recentProjects.slice(0, index).filter(({ id }) => projectSector[id] === projectSector[project.id]).length % 3) * 0.25, title: project.title, detail: project.description, href: project.href,
   })),
 ];
 

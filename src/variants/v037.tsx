@@ -30,15 +30,16 @@ const skill = (family: Family, group: (typeof skills)[number]['group'], pairs: [
 
 const projectSymbols: Record<(typeof recentProjects)[number]['id'], string> = {
   'lirr-live': 'Lr', 'reading-shelf': 'Rs', 'tried-stack-tools': 'Ra', 'ashar-mcp': 'Mc', ashistant: 'Ab', 'ashar-cli': 'Cl', 'ashar-things': 'Th', 'birthday-haul': 'Bh', 'ashar-travel': 'Tv',
+  'ai-evals': 'Ev', otrace: 'Ot', 'decision-whiteboard': 'Wb', 'bifrost-gateway': 'Gw',
 };
-const companySymbols: Record<(typeof experience)[number]['company'], string> = { SantAI: 'Sa', Dispel: 'Di', Uliza: 'Ul', Flowcode: 'Fc', Memorang: 'Me', 'MIT Digital Humanities Lab': 'Dh' };
+const companySymbols: Record<(typeof experience)[number]['company'], string> = { SantAI: 'Sa', Dispel: 'Di', Uliza: 'Ul', Flowcode: 'Fc', Memorang: 'Me', 'MIT Digital Humanities Lab': 'Dh', elphi: 'El' };
 
 const elements: readonly Element[] = [
-  ...skill('lang', 'Languages', [['Py', 'Python'], ['Ts', 'TypeScript'], ['Js', 'JavaScript'], ['Ht', 'HTML/CSS'], ['Sq', 'SQL'], ['Bs', 'Bash']]),
+  ...skill('lang', 'Languages', [['Py', 'Python'], ['Ts', 'TypeScript'], ['Js', 'JavaScript'], ['Ht', 'HTML/CSS'], ['Sq', 'SQL'], ['Bs', 'Bash'], ['Jv', 'Java'], ['C+', 'C++']]),
   ...skill('web', 'Frontend', [['Re', 'React'], ['Nx', 'Next.js'], ['Vu', 'Vue.js'], ['Sk', 'SvelteKit'], ['Vi', 'Vite']]),
   ...skill('web', 'Backend', [['No', 'Node.js'], ['Ex', 'Express'], ['Ws', 'WebSockets'], ['Fk', 'Flask'], ['Dj', 'Django'], ['Rt', 'REST APIs']]),
-  ...skill('ai', 'AI', [['Ag', 'AI agents'], ['Rg', 'RAG'], ['Kb', 'Knowledge bases'], ['Mp', 'MCP servers'], ['Pe', 'Prompt engineering'], ['Wf', 'Workflow design'], ['Ca', 'Coding agents'], ['Dl', 'Deep learning']]),
-  ...skill('cloud', 'Cloud', [['Aw', 'AWS'], ['Cf', 'Cloudflare'], ['Vc', 'Vercel'], ['Nf', 'Netlify'], ['Rd', 'Render'], ['Hk', 'Heroku']]),
+  ...skill('ai', 'AI', [['Ag', 'AI agents'], ['Rg', 'RAG'], ['Kb', 'Knowledge bases'], ['Mp', 'MCP servers'], ['Pe', 'Prompt engineering'], ['Wf', 'Workflow design'], ['Ca', 'Coding agents'], ['Dl', 'Deep learning'], ['Le', 'LLM evaluation']]),
+  ...skill('cloud', 'Cloud', [['Aw', 'AWS'], ['Az', 'Azure'], ['Gc', 'Google Cloud'], ['Oc', 'Oracle Cloud'], ['Ak', 'Akamai'], ['Cf', 'Cloudflare'], ['Vc', 'Vercel'], ['Nf', 'Netlify'], ['Rd', 'Render'], ['Hk', 'Heroku']]),
   ...recentProjects.map((project): Element => ({ symbol: projectSymbols[project.id], name: project.title, family: 'proj', detail: project.description, href: project.href })),
   ...[...experience].reverse().map((job): Element => ({ symbol: companySymbols[job.company], name: job.company, family: 'work', detail: `${job.title}, ${job.dates}. ${job.highlights[0]}.` })),
   ...[...education].reverse().map((item, index): Element => ({ symbol: ['Hs', 'Sb', 'Mg'][index], name: ['High school', 'MIT B.S.', 'MIT MEng'][index], family: 'edu', detail: `${item.degree}. ${item.school} (${item.dates}).` })),

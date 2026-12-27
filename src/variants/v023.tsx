@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import './v023.css';
 
 const records = ['Bio', 'Experience', 'Education', 'Projects', 'Life happenings'] as const;
@@ -25,7 +25,7 @@ export default function GreenMainframe() {
   const [index, setIndex] = useState(0);
   const record = records[index];
   const email = profile.contactLinks[0];
-  const project = recentProjects[0];
+  const project = projectById('lirr-live');
 
   function selectKey(event: KeyboardEvent<HTMLElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || !/^[1-5]$/.test(event.key)) return;

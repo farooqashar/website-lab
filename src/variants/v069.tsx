@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects, skills } from '../data/profile';
+import { experience, profile, recentProjects, skillGroup } from '../data/profile';
 import type { Goal } from '../lib/analytics';
 import './v069.css';
 
@@ -26,12 +26,12 @@ const coupons: readonly Coupon[] = [
   ...recentProjects.slice(0, 3).map((project, index): Coupon => ({
     id: project.id,
     kind: 'Project special',
-    headline: ['TRACK IT', 'READ IT', 'SCAN IT'][index],
+    headline: ['ASK IT', 'TEST IT', 'TRACE IT'][index],
     title: project.title,
     detail: project.description,
     offer: { href: project.href, goal: 'project', label: 'Visit project' },
   })),
-  ...[skills[3], skills[5], skills[8]].map(({ group, tags }, index): Coupon => ({
+  ...[skillGroup('AI'), skillGroup('Cloud'), skillGroup('Working style')].map(({ group, tags }, index): Coupon => ({
     id: group,
     kind: 'Skill bundle',
     headline: `${tags.length}-PACK`,

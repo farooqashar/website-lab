@@ -1,11 +1,12 @@
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById } from '../data/profile';
 import './v054.css';
 
 const variantId = 54;
 const [email] = profile.contactLinks;
 const [current, previous] = experience;
-const [train, shelf] = recentProjects;
+const train = projectById('lirr-live');
+const shelf = projectById('reading-shelf');
 
 export default function SingleColumnManifesto() {
   return (

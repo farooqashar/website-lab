@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import './v099.css';
 
 const filters = ['All', 'Role', 'Shipped', 'Education', 'Milestone'] as const;
@@ -9,7 +9,7 @@ type Entry = { date: string; dateTime: string; kind: Kind; badge: 'NEW' | 'SHIPP
 const releases: { version: string; label: string; entries: Entry[] }[] = [
   { version: 'v2026.x', label: 'Tools for everyday life', entries: [
     { date: profile.nowUpdate.lastUpdated, dateTime: profile.nowUpdate.date, kind: 'Shipped', badge: 'SHIPPED', title: 'Recent releases', detail: 'Projects featured in the December 2026 portfolio snapshot. Individual launch dates aren’t recorded here.', projects: recentProjects.slice(0, 4) },
-    { date: profile.nowUpdate.lastUpdated, dateTime: profile.nowUpdate.date, kind: 'Milestone', badge: 'UPGRADED', title: `${profile.facts.countriesTraveled} countries visited`, detail: profile.nowUpdate.items[3].text, projects: [recentProjects[8]] },
+    { date: profile.nowUpdate.lastUpdated, dateTime: profile.nowUpdate.date, kind: 'Milestone', badge: 'UPGRADED', title: `${profile.facts.countriesTraveled} countries visited`, detail: profile.nowUpdate.items[3].text, projects: [projectById('ashar-travel')] },
   ] },
   { version: 'v2025.x', label: 'Agents and infrastructure', entries: [
     { date: 'September 2025', dateTime: '2025-09', kind: 'Role', badge: 'NEW', title: `${experience[0].title} · ${experience[0].company}`, detail: experience[0].highlights[0], resume: true },
@@ -44,7 +44,7 @@ export default function ReleaseChangelog() {
       <header className="v099-header">
         <span><b>⎇</b> farooq / personal</span>
         <nav aria-label="Repository shortcuts">
-          <GoalLink variantId={99} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Live project ↗</GoalLink>
+          <GoalLink variantId={99} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Live project ↗</GoalLink>
           <GoalLink variantId={99} goal="resume" label="View résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           <GoalLink variantId={99} goal="contact" label="Email Ashar" href={profile.contactLinks[0].href}>Contact ↗</GoalLink>
         </nav>

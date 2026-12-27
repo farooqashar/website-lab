@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects, skills } from '../data/profile';
+import { experience, profile, recentProjects, skillGroup } from '../data/profile';
 import './v097.css';
 
 const [current, dispel, uliza] = experience;
@@ -64,7 +64,7 @@ export default function RecruiterBrief() {
               </li>)}
             </ul>
             <h2><span>03</span> Skills in use</h2>
-            <ul className="v097-tags">{[...skills[0].tags.slice(0, 3), ...skills[3].tags.slice(0, 3), 'AWS', 'Cloudflare', 'Docker'].map((tag) => <li key={tag}>{tag}</li>)}</ul>
+            <ul className="v097-tags">{[...skillGroup('Languages').tags.slice(0, 3), ...skillGroup('AI').tags.slice(0, 3), 'AWS', 'Cloudflare', 'Docker'].map((tag) => <li key={tag}>{tag}</li>)}</ul>
           </section>
         </div>
         <footer className="v097-forward">

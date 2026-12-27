@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, experience, profile, recentProjects } from '../data/profile';
+import { earlierProjects, experience, profile, projectById, recentProjects } from '../data/profile';
 import './v075.css';
 
 const sections = ['Show HN', 'Experience', 'Past'] as const;
@@ -24,7 +24,7 @@ const stories: Record<Section, readonly Story[]> = {
 export default function HackerNews() {
   const [section, setSection] = useState<Section>('Show HN');
   const [upvotes, setUpvotes] = useState<Record<string, boolean>>({});
-  const featured = recentProjects[0];
+  const featured = projectById('lirr-live');
 
   function toggleVote(id: string) {
     setUpvotes((old) => ({ ...old, [id]: !old[id] }));

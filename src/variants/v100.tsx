@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, profile, recentProjects } from '../data/profile';
+import { earlierProjects, profile, projectById } from '../data/profile';
 import './v100.css';
 
 const questions = [
@@ -29,10 +29,10 @@ const recommendations = [
   { heading: 'Make yourself at home.', note: 'Get to know Ashar through the things he builds, then say hello whenever you like.' },
 ];
 const collections = [
-  { name: 'AI Agents & LLMs', projects: [recentProjects[3], recentProjects[4]] },
-  { name: 'Full-Stack & Systems', projects: [recentProjects[0], earlierProjects[0]] },
-  { name: 'Data & Hardware', projects: [recentProjects[8], earlierProjects[earlierProjects.length - 1]] },
-  { name: 'A bit of everything', projects: [recentProjects[1], recentProjects[3]] },
+  { name: 'AI Agents & LLMs', projects: [projectById('ashar-mcp'), projectById('ashistant')] },
+  { name: 'Full-Stack & Systems', projects: [projectById('lirr-live'), earlierProjects[0]] },
+  { name: 'Data & Hardware', projects: [projectById('ashar-travel'), earlierProjects[earlierProjects.length - 1]] },
+  { name: 'A bit of everything', projects: [projectById('reading-shelf'), projectById('ashar-mcp')] },
 ];
 const email = profile.contactLinks[0];
 const meeting = profile.contactLinks[6];
@@ -85,7 +85,7 @@ export default function InteractiveFitQuiz() {
       <header className="v100-mast"><span>✳ &nbsp; ASHAR FAROOQ / FIELD GUIDE</span><span>THE FIT QUIZ &nbsp; No. 100</span></header>
       <nav className="v100-quick" aria-label="Skip quiz and use quick links">
         <b>Skip quiz / Quick links</b>
-        <GoalLink variantId={100} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Live project ↗</GoalLink>
+        <GoalLink variantId={100} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Live project ↗</GoalLink>
         <GoalLink variantId={100} goal="resume" label="View résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
         <GoalLink variantId={100} goal="contact" label="Email Ashar" href={email.href}>Contact ↗</GoalLink>
       </nav>

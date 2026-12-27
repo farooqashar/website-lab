@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects, skills } from '../data/profile';
+import { education, experience, profile, projectById, recentProjects, skills } from '../data/profile';
 import './v041.css';
 
 const variantId = 41;
@@ -10,7 +10,7 @@ const attributes = [
   { name: 'Lore', icon: '✦', bonus: 4, detail: 'Research and study' },
   { name: 'Wayfinding', icon: '✥', bonus: 3, detail: 'Exploring new places' },
 ] as const;
-const featured = recentProjects[0];
+const featured = projectById('lirr-live');
 const email = profile.contactLinks[0];
 
 export default function RPGCharacterSheet() {

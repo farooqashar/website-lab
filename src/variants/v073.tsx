@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects } from '../data/profile';
+import { experience, profile, projectById, recentProjects } from '../data/profile';
 import './v073.css';
 
 const tabs = ['Posts', 'Projects', 'Experience', 'Likes'] as const;
@@ -30,7 +30,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
 const pinned: Post = {
   id: 'intro', title: 'Hey, I’m Ashar 👋',
   copy: <>I’m from {profile.facts.birthplace} and {profile.facts.location}. I build AI agents at {experience[0].company}, and I like making little tools that solve real annoyances. Start with my live train board, then tell me what you’re building.</>,
-  topic: 'Introduction', project: recentProjects[0],
+  topic: 'Introduction', project: projectById('lirr-live'),
 };
 const launches: Post[] = recentProjects.map((project) => ({
   id: project.id, title: `I built ${project.title}`, copy: project.description, topic: 'Project launch', project,

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, education, experience, profile, recentProjects, skills, type Project } from '../data/profile';
+import { earlierProjects, education, experience, profile, projectById, recentProjects, skills, type Project } from '../data/profile';
 import './v070.css';
 
 const layers = ['All Layers', 'Foundation', 'Structural', 'Delivered Works'] as const;
@@ -53,7 +53,7 @@ export default function ArchitecturalBlueprint() {
           </svg>
         </header>
         <nav className="blueprint-links" aria-label="Sheet references">
-          <GoalLink variantId={70} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Featured: {recentProjects[0].title} ↗</GoalLink>
+          <GoalLink variantId={70} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Featured: {projectById('lirr-live').title} ↗</GoalLink>
           <GoalLink variantId={70} goal="resume" href={profile.resumeUrl}>Résumé PDF ↗</GoalLink>
           {contactLinks.filter(({ label }) => label === 'Email' || label === 'Book a Meeting').map(({ label, href }) => (
             <GoalLink key={label} variantId={70} goal="contact" label={label} href={href}>{label} ↗</GoalLink>

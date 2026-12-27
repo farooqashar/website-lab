@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import './v026.css';
 
 const guide = [
@@ -25,7 +25,7 @@ function Program({ channel }: { channel: number }) {
 
 export default function VhsTvGuide() {
   const [channel, setChannel] = useState(0);
-  const project = recentProjects[0];
+  const project = projectById('lirr-live');
   const email = profile.contactLinks[0];
 
   function step(direction: -1 | 1) {

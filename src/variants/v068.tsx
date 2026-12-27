@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { earlierProjects, education, experience, profile, recentProjects, type Project } from '../data/profile';
+import { earlierProjects, education, experience, profile, projectById, recentProjects, type Project } from '../data/profile';
 import './v068.css';
 
 const lineups = ['All Stops', 'Headliners', 'Tour Dates', 'Opening Acts'] as const;
@@ -37,7 +37,7 @@ export default function ConcertTourPoster() {
         </header>
         <nav className="tour-pass" aria-label="Merch and VIP passes">
           <span>Merch · VIP passes</span>
-          <GoalLink variantId={68} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Featured: {recentProjects[0].title} ↗</GoalLink>
+          <GoalLink variantId={68} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Featured: {projectById('lirr-live').title} ↗</GoalLink>
           <GoalLink variantId={68} goal="resume" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           {contactLinks.filter(({ label }) => label === 'Email' || label === 'Book a Meeting').map(({ label, href }) => (
             <GoalLink key={label} variantId={68} goal="contact" label={label} href={href}>{label} ↗</GoalLink>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById } from '../data/profile';
 import './v092.css';
 
 const chapters = ['Introduction', experience[0].company, 'MIT EECS', 'Shipped projects', 'One more thing'] as const;
@@ -14,7 +14,7 @@ export default function KeynoteLaunch() {
       <header className="v092-mast">
         <span>● &nbsp; ASHAR PRESENTS</span>
         <nav aria-label="Quick links">
-          <GoalLink variantId={92} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Live project ↗</GoalLink>
+          <GoalLink variantId={92} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Live project ↗</GoalLink>
           <GoalLink variantId={92} goal="resume" label="View résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           <GoalLink variantId={92} goal="contact" label="Email Ashar" href={profile.contactLinks[0].href}>Contact ↗</GoalLink>
         </nav>
@@ -40,7 +40,7 @@ export default function KeynoteLaunch() {
           </>}
           {chapter === 3 && <>
             <h2>Shipped. <em>Live.</em></h2>
-            <div className="v092-projects">{recentProjects.slice(0, 3).map((project) => (
+            <div className="v092-projects">{[projectById('lirr-live'), projectById('decision-whiteboard'), projectById('reading-shelf')].map((project) => (
               <GoalLink key={project.id} variantId={92} goal="project" label={project.title} href={project.href}><b>{project.glyph}</b>{project.title} ↗</GoalLink>
             ))}</div>
           </>}

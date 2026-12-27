@@ -9,6 +9,7 @@ const id = 35;
 const symbols: Record<(typeof recentProjects)[number]['id'], string> = {
   'lirr-live': 'LIRR', 'reading-shelf': 'READ', 'tried-stack-tools': 'RADR', 'ashar-mcp': 'MCP', ashistant: 'ASHB',
   'ashar-cli': 'CLI', 'ashar-things': 'DONE', 'birthday-haul': 'BDAY', 'ashar-travel': 'TRVL.A',
+  'ai-evals': 'EVAL', otrace: 'OTRC', 'decision-whiteboard': 'WBRD', 'bifrost-gateway': 'GATE',
 };
 const securities = recentProjects.map((project) => ({ ...project, ticker: symbols[project.id] }));
 const tickers = securities.map(({ ticker }) => ticker);

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects } from '../data/profile';
+import { experience, profile, projectById, recentProjects } from '../data/profile';
 import './v006.css';
 
 const spreads = [
-  { title: 'Things I reach for', note: 'For the commute and the pile of things I meant to read.', projects: recentProjects.slice(0, 3) },
-  { title: 'Wires behind the wall', note: 'A bot, a server, and a few good shell commands.', projects: recentProjects.slice(3, 6) },
-  { title: 'Out of office', note: 'Things done, places visited, and a very good birthday.', projects: recentProjects.slice(6) },
+  { title: 'Things I reach for', note: 'For the commute and the pile of things I meant to read.', projects: [projectById('lirr-live'), projectById('reading-shelf'), projectById('tried-stack-tools')] },
+  { title: 'Wires behind the wall', note: 'Servers, a bot, a gateway, and a few good shell commands.', projects: recentProjects.slice(0, 7) },
+  { title: 'Out of office', note: 'Things done, places visited, and a very good birthday.', projects: recentProjects.slice(10) },
 ];
 
 export default function PunkZine() {

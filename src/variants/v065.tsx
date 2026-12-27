@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { activities, earlierProjects, education, experience, lifeHappenings, profile, recentProjects, skills } from '../data/profile';
+import { activities, earlierProjects, education, experience, lifeHappenings, profile, projectById, recentProjects, skills } from '../data/profile';
 import './v065.css';
 
 const sides = [
@@ -41,7 +41,7 @@ export default function VinylLinerNotes() {
         </header>
         <div className="vinyl-booklet">
           <nav className="vinyl-access" aria-label="From the sleeve">
-            <GoalLink variantId={65} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Lead single: {recentProjects[0].title} ↗</GoalLink>
+            <GoalLink variantId={65} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Lead single: {projectById('lirr-live').title} ↗</GoalLink>
             <GoalLink variantId={65} goal="resume" href={profile.resumeUrl}>Résumé PDF ↗</GoalLink>
             <GoalLink variantId={65} goal="contact" label={profile.contactLinks[0].label} href={profile.contactLinks[0].href}>Email ↗</GoalLink>
           </nav>

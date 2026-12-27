@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById, recentProjects } from '../data/profile';
 import './v091.css';
 
 const audiences = [
-  { label: 'Teams', heading: 'Make the hard parts run better.', detail: experience[0].highlights[0], project: recentProjects[0] },
-  { label: 'Founders', heading: 'Build for the people who need it.', detail: experience[0].highlights[1], project: recentProjects[1] },
-  { label: 'Recruiters', heading: 'Bring in someone who can own the stack.', detail: experience[1].highlights[1], project: recentProjects[2] },
+  { label: 'Teams', heading: 'Make the hard parts run better.', detail: experience[0].highlights[0], project: projectById('lirr-live') },
+  { label: 'Founders', heading: 'Build for the people who need it.', detail: experience[0].highlights[1], project: projectById('reading-shelf') },
+  { label: 'Recruiters', heading: 'Bring in someone who can own the stack.', detail: experience[1].highlights[1], project: projectById('tried-stack-tools') },
 ];
 
 export default function SaaSLandingPage() {
@@ -18,7 +18,7 @@ export default function SaaSLandingPage() {
       <header className="v091-nav">
         <span className="v091-brand"><b>af.</b> {profile.name}</span>
         <nav aria-label="Portfolio">
-          <GoalLink variantId={91} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>Live demo ↗</GoalLink>
+          <GoalLink variantId={91} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>Live demo ↗</GoalLink>
           <GoalLink variantId={91} goal="resume" label="View résumé" href={profile.resumeUrl}>Résumé ↗</GoalLink>
           <GoalLink className="v091-cta" variantId={91} goal="contact" label="Email Ashar" href={profile.contactLinks[0].href}>Get in touch ↗</GoalLink>
         </nav>

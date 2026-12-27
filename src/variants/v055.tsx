@@ -1,10 +1,11 @@
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById } from '../data/profile';
 import './v055.css';
 
 const variantId = 55;
-const [train, shelf] = recentProjects;
-const travel = recentProjects[8];
+const train = projectById('lirr-live');
+const shelf = projectById('reading-shelf');
+const travel = projectById('ashar-travel');
 const works = [
   { project: train, plate: 'rail', caption: 'Transit / New York' },
   { project: shelf, plate: 'shelf', caption: 'Publishing / Personal archive' },

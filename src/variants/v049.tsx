@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, lifeHappenings, profile, recentProjects, skills } from '../data/profile';
+import { education, experience, lifeHappenings, profile, projectById, recentProjects } from '../data/profile';
 import './v049.css';
 
 const variantId = 49;
 const email = profile.contactLinks[0];
-const train = recentProjects[0];
+const train = projectById('lirr-live');
 const travel = recentProjects.find(({ id }) => id === 'ashar-travel');
 const evidence = [
   { label: 'SantAI', kind: 'Role', detail: `${experience[0].title} in ${experience[0].location}. Look for the card about retrieving information for AI agents.` },
@@ -13,14 +13,14 @@ const evidence = [
   { label: 'MIT EECS', kind: 'Education', detail: `${education[0].degree}. Look for the lab where Ashar studied text.` },
   { label: 'Passport stamps', kind: 'Life', detail: `${profile.facts.countriesTraveled} countries visited. Which project puts that history on a map?` },
   { label: 'Ashar Travel', kind: 'Project', detail: `${travel?.description ?? 'Travel map and country list.'} Find the evidence about countries visited.` },
-  { label: 'Retrieval', kind: 'Skill', detail: `${skills[3].tags.slice(0, 3).join(' · ')}. Which role mentions agents and retrieval?` },
+  { label: 'Retrieval', kind: 'Skill', detail: `RAG · Vector search · Knowledge bases. Which role mentions agents and retrieval?` },
   { label: train.title, kind: 'Project', detail: 'Live departures and track numbers for the Long Island Rail Road. Look for the place card for the home end of that commute.' },
   { label: 'Digital Humanities', kind: 'Research', detail: `${experience[5].title}. Match this lab to the university where Ashar studied.` },
 ] as const;
 const files = [
-  { ends: [0, 5], title: 'The retrieval trail', note: experience[0].highlights[6] + '.' },
+  { ends: [0, 5], title: 'The retrieval trail', note: experience[0].highlights[8] + '.' },
   { ends: [1, 6], title: 'The commuter’s tool', note: train.description, project: train },
-  { ends: [2, 7], title: 'The lab notebook', note: experience[5].highlights[2] + '.' },
+  { ends: [2, 7], title: 'The lab notebook', note: experience[5].highlights[0] + '.' },
   { ends: [3, 4], title: 'The annotated atlas', note: `The travel map records a personal tally across ${profile.facts.countriesTraveled} countries and ${profile.facts.usStatesAndTerritoriesVisited} U.S. states and territories.`, project: travel },
 ] as const;
 const initialMessage = 'Pick any evidence card to start a link.';

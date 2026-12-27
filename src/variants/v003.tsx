@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById, recentProjects } from '../data/profile';
 import './v003.css';
 
 function Chapter({ number, title, noteTitle, note, children }: {
@@ -27,7 +27,8 @@ function Chapter({ number, title, noteTitle, note, children }: {
 
 export default function LiteraryEssay() {
   const { facts, nowUpdate } = profile;
-  const [rail, shelf] = recentProjects;
+  const rail = projectById('lirr-live');
+  const shelf = projectById('reading-shelf');
   const travel = recentProjects.find(({ id }) => id === 'ashar-travel');
 
   return (
@@ -50,7 +51,7 @@ export default function LiteraryEssay() {
         <Chapter number="I" title="Two answers to one question" noteTitle="Places of origin" note={
           <p>Born in {facts.birthplace}; raised in {facts.hometown} after moving to Long Island in 2009.</p>
         }>
-          <p>When someone asks where I’m from, I have two answers: Karachi, Pakistan, and Long Island, New York. I’ve spent much of my life in the United States as a Muslim immigrant, and I came to understand why people say that education is something you can fall back on.</p>
+          <p>When someone asks where I’m from, I have two answers: Karachi, Pakistan, and Long Island, New York. I was born in one and raised in the other, and I’ve been to {facts.countriesTraveled} countries so far.</p>
           <p>I went to MIT for computer science and engineering and returned for a master’s in electrical engineering and computer science. What interested me most was what happened when the work left the classroom: when a program or a product reached someone with a problem they needed to solve.</p>
         </Chapter>
 

@@ -1,11 +1,11 @@
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects } from '../data/profile';
+import { experience, profile, projectById } from '../data/profile';
 import './v053.css';
 
 const variantId = 53;
 const [email] = profile.contactLinks;
-const [, shelf] = recentProjects;
-const travel = recentProjects[8];
+const shelf = projectById('reading-shelf');
+const travel = projectById('ashar-travel');
 const [current, previous] = experience;
 
 export default function WabiSabiNotebook() {
@@ -38,7 +38,7 @@ export default function WabiSabiNotebook() {
             <h2>Things made by hand</h2>
             <p>Tools for the commute, a shelf for what’s being read, and notes on the work in between.</p>
             <ul className="v053-projects">
-              {recentProjects.slice(0, 2).map((item) => (
+              {[projectById('lirr-live'), shelf].map((item) => (
                 <li key={item.id}><GoalLink variantId={variantId} goal="project" label={item.title} href={item.href}>{item.title} ↗</GoalLink></li>
               ))}
             </ul>

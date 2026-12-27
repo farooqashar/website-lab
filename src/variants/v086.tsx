@@ -16,10 +16,10 @@ const variantId = 86;
 type DeskObject = 'laptop' | 'folder' | 'diploma' | 'passport' | 'note' | 'phone';
 
 const OBJECTS: readonly { id: DeskObject; name: string; hint: string }[] = [
-  { id: 'laptop', name: 'Laptop', hint: '9 Shipped Projects' },
+  { id: 'laptop', name: 'Laptop', hint: `${recentProjects.length} Shipped Projects` },
   { id: 'folder', name: 'Résumé Folder', hint: 'Experience & PDF' },
   { id: 'diploma', name: 'MIT Frame', hint: 'Degrees & Skills' },
-  { id: 'passport', name: 'Passport', hint: '60 Countries & Story' },
+  { id: 'passport', name: 'Passport', hint: `${profile.facts.countriesTraveled} Countries & Story` },
   { id: 'note', name: 'Sticky Note', hint: 'About & /now' },
   { id: 'phone', name: 'Desk Phone', hint: 'Contact & Booking' },
 ];

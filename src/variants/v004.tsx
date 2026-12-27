@@ -1,8 +1,8 @@
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, recentProjects } from '../data/profile';
+import { education, experience, profile, projectById } from '../data/profile';
 import './v004.css';
 
-const studies = recentProjects.slice(0, 4);
+const studies = [projectById('lirr-live'), projectById('reading-shelf'), projectById('ashar-mcp'), projectById('otrace')];
 const resumeNumber = studies.length + 1;
 const email = profile.contactLinks.find(({ label }) => label === 'Email');
 

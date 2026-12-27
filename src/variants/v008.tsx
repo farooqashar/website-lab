@@ -1,25 +1,25 @@
 import { useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects } from '../data/profile';
+import { experience, profile, projectById } from '../data/profile';
 import './v008.css';
 
 const plates = [
   {
-    project: recentProjects[0], use: 'Public transit / real-time information',
+    project: projectById('lirr-live'), use: 'Public transit / real-time information',
     elevation: 'M65 240H625 M100 240V146H205V240 M205 146L290 95H505L590 146V240 M205 146H590 M225 240V184H570V240 M260 184V240 M340 184V240 M420 184V240 M500 184V240 M100 165H205 M285 120H515',
     plan: 'M80 82H610V228H80Z M80 120H610 M80 190H610 M115 140H575V170H115Z M155 82V120 M225 82V120 M295 82V120 M365 190V228 M435 190V228 M505 190V228 M315 140V170 M375 140V170',
     elevationNote: 'A station canopy turns the live departure board into a building elevation.',
     planNote: 'Parallel tracks and a central island diagram the flow from station to platform.',
   },
   {
-    project: recentProjects[1], use: 'Personal archive / searchable periodicals',
+    project: projectById('reading-shelf'), use: 'Personal archive / searchable periodicals',
     elevation: 'M75 240H615 M115 240V75H575V240 M115 106H575 M115 158H575 M115 209H575 M153 158V118H176V158 M192 158V128H220V158 M234 158V115H250V158 M277 209V177H302V209 M323 209V165H350V209 M377 158V122H403V158 M428 158V115H450V158 M475 209V174H522V209',
     plan: 'M115 68H575V252H115Z M149 91H239V225H149Z M305 91H386V225H305Z M451 91H541V225H451Z M149 123H239 M149 163H239 M149 194H239 M305 123H386 M305 163H386 M305 194H386 M451 123H541 M451 163H541 M451 194H541',
     elevationNote: 'The archive is drawn as shelving, with one upright spine for each saved article.',
     planNote: 'Three rows of stacks leave long, unobstructed aisles for browsing.',
   },
   {
-    project: recentProjects[3], use: 'Assistant interface / personal records',
+    project: projectById('ashar-mcp'), use: 'Assistant interface / personal records',
     elevation: 'M80 240H610 M125 240V175H245V240 M245 240V92H445V240 M445 240V175H565V240 M125 175H565 M265 122H425 M265 149H425 M265 175H425 M285 240V196H405V240 M146 196H222 M468 196H544',
     plan: 'M275 113H415V215H275Z M96 75H221V137H96Z M469 75H594V137H469Z M96 188H221V250H96Z M469 188H594V250H469Z M221 106H246V135H275 M415 135H442V106H469 M221 219H246V194H275 M415 194H442V219H469 M297 132H393V196H297Z',
     elevationNote: 'A central service core stands in for the assistant interface and its adjoining records.',

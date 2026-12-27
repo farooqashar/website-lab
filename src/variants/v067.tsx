@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { coursework, earlierProjects, education, experience, profile, recentProjects, skills, type Project } from '../data/profile';
+import { coursework, earlierProjects, education, experience, profile, projectById, recentProjects, skills, type Project } from '../data/profile';
 import './v067.css';
 
 const drawers = ['Projects', 'Experience', 'Skills & Coursework', 'Biography'] as const;
@@ -71,7 +71,7 @@ export default function LibraryCheckout() {
         </header>
         <div className="library-pocket">
           <nav className="library-links" aria-label="Circulation desk">
-            <GoalLink variantId={67} goal="project" label={recentProjects[0].title} href={recentProjects[0].href}>{recentProjects[0].title} ↗</GoalLink>
+            <GoalLink variantId={67} goal="project" label={projectById('lirr-live').title} href={projectById('lirr-live').href}>{projectById('lirr-live').title} ↗</GoalLink>
             <GoalLink variantId={67} goal="resume" href={profile.resumeUrl}>Résumé PDF ↗</GoalLink>
             {profile.contactLinks.filter(({ label }) => label === 'Email' || label === 'Book a Meeting').map(({ label, href }) => (
               <GoalLink key={label} variantId={67} goal="contact" label={label} href={href}>{label} ↗</GoalLink>

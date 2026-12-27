@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { experience, profile, recentProjects } from '../data/profile';
+import { experience, profile, projectById } from '../data/profile';
 import './v057.css';
 
 const variantId = 57;
 const [email, , linkedin] = profile.contactLinks;
-const [featured, shelf] = recentProjects;
+const featured = projectById('lirr-live');
+const shelf = projectById('reading-shelf');
 
 export default function ModularBentoGrid() {
   return (
