@@ -6,6 +6,7 @@ import './v010.css';
 type Listing = { title: string; description: string; response?: ReactNode };
 
 const [featured] = recentProjects;
+const personal: readonly string[] = ['ashar-travel', 'ashar-things', 'birthday-haul'];
 const { facts, nowUpdate } = profile;
 const email = profile.contactLinks.find(({ label }) => label === 'Email');
 const meeting = profile.contactLinks.find(({ label }) => label === 'Book a Meeting');
@@ -22,7 +23,7 @@ const departments: { id: string; name: string; tab: string; listings: Listing[] 
   },
   {
     id: 'projects', name: 'PROJECTS & BUILDS', tab: 'Projects',
-    listings: recentProjects.slice(0, 6).map(({ title, description, linkLabel, href }) => ({
+    listings: recentProjects.filter(({ id }) => !personal.includes(id)).map(({ title, description, linkLabel, href }) => ({
       title, description,
       response: <GoalLink variantId={10} goal="project" label={title} href={href}>{linkLabel} ↗</GoalLink>,
     })),
@@ -41,7 +42,7 @@ const departments: { id: string; name: string; tab: string; listings: Listing[] 
     id: 'personal', name: 'PERSONAL & TRAVEL', tab: 'Personal',
     listings: [
       { title: 'From Karachi to Long Island', description: `Born in ${facts.birthplace}; hometown ${facts.hometown}. ${facts.countriesTraveled} countries and ${facts.usStatesAndTerritoriesVisited} U.S. states and territories visited.` },
-      ...recentProjects.slice(6).map(({ title, description, href }) => ({
+      ...recentProjects.filter(({ id }) => personal.includes(id)).map(({ title, description, href }) => ({
         title, description,
         response: <GoalLink variantId={10} goal="project" label={title} href={href}>See listing ↗</GoalLink>,
       })),

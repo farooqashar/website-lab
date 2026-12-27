@@ -41,7 +41,7 @@ const signals: readonly Signal[] = [
   { key: 'teaching', sector: 'Life', range: 0.65, title: 'Teaching and mentoring', detail: 'Hazen Award-winning TA for MIT’s intro Python classes, physics mentor, tour guide and advisor.' },
   { key: 'countries', sector: 'Travel', range: 0.55, title: `${profile.facts.countriesTraveled} countries`, detail: `Plus ${profile.facts.usStatesAndTerritoriesVisited} US states and territories.` },
   ...recentProjects.map((project, index): Signal => ({
-    key: project.id, sector: projectSector[project.id], range: 0.3 + (index % 3) * 0.2, title: project.title, detail: project.description, href: project.href,
+    key: project.id, sector: projectSector[project.id], range: 0.35 + (recentProjects.slice(0, index).filter(({ id }) => projectSector[id] === projectSector[project.id]).length % 3) * 0.25, title: project.title, detail: project.description, href: project.href,
   })),
 ];
 

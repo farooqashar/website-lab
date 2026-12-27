@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { GoalLink } from '../components/GoalLink';
-import { education, experience, profile, projectById, recentProjects, skillGroup } from '../data/profile';
+import { education, experience, profile, projectById, skillGroup } from '../data/profile';
 import './v093.css';
 
 const slides = ['The pitch', 'Traction', 'What shipped', 'The stack', 'The backstory', 'The ask'];
@@ -87,7 +87,7 @@ export default function DemoDayDeck() {
           </>}
           {slide === 2 && <>
             <h2>Working demos.</h2>
-            <ol className="v093-projects">{recentProjects.slice(0, 3).map((project) => <li key={project.id}>
+            <ol className="v093-projects">{[projectById('lirr-live'), projectById('decision-whiteboard'), projectById('reading-shelf')].map((project) => <li key={project.id}>
               <GoalLink variantId={93} goal="project" label={project.title} href={project.href}>{project.title} ↗</GoalLink>
               <p>{project.description}</p>
             </li>)}</ol>
