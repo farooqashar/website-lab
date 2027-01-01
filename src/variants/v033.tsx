@@ -29,7 +29,8 @@ function commit(branch: Branch, month: number, date: string, message: string, di
 }
 
 const commits: readonly Commit[] = [
-  commit('main', monthIndex(2000, 8), 'Sep 2000', 'init: born in Karachi, Pakistan', ['Aga Khan University Hospital']),
+  // Month 0 only sorts this commit last; the date shown has no year.
+  commit('main', 0, profile.facts.birthday, 'init: born in Karachi, Pakistan', ['Aga Khan University Hospital']),
   commit('main', monthIndex(2009, 0), 'Jan 2009', 'refactor!: move to Long Island, New York', ['Huntington Station, NY', 'Started 3rd grade at Birchwood Intermediate School']),
   ...education.map(({ degree, school, dates }) => {
     const { end } = parseDateRange(dates, present);

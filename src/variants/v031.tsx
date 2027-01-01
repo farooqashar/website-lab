@@ -32,7 +32,7 @@ const roleNote = (company: string) => {
 };
 
 const stations: readonly Station[] = [
-  { key: 'karachi', name: 'Karachi', x: 70, y: 400, lines: ['H'], notes: ['Born September 27, 2000', 'Studied at Programmer’s School'] },
+  { key: 'karachi', name: 'Karachi', x: 70, y: 400, lines: ['H'], notes: ['Born September 27', 'Studied at Programmer’s School'] },
   { key: 'huntington', name: 'Huntington Station', x: 230, y: 400, lines: ['H', 'S'], notes: ['Moved to Long Island in January 2009', 'Walt Whitman High School, valedictorian speech'] },
   { key: 'mit', name: 'MIT', x: 390, y: 240, lines: ['H', 'S', 'W'], notes: [...education.slice(0, 2).map(({ degree, dates }) => `${degree} (${dates})`), roleNote('MIT Digital Humanities Lab'), 'Teaching assistant for 6.100A, 6.100B and 6.100L; 2025 Harold L. Hazen Award'], projects: ['otrace'] },
   { key: 'memorang', name: 'Memorang · elphi', x: 470, y: 130, lines: ['W'], notes: [roleNote('Memorang'), roleNote('elphi')] },

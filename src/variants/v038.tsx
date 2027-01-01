@@ -8,6 +8,9 @@ const id = 38;
 const [year, month] = profile.nowUpdate.date.split('-').map(Number);
 const NOW = monthIndex(year, month - 1);
 
+/** Where the longest view begins: just before the move to Long Island, not a birth date. */
+const CHART_START = monthIndex(2008, 0);
+
 interface Span {
   key: string;
   lane: 'School' | 'Work' | 'Research' | 'Places';
@@ -21,13 +24,13 @@ interface Span {
 const spans: readonly Span[] = [
   ...education.map((item, index): Span => ({ key: item.degree, lane: 'School', label: ['MEng', 'B.S.', 'High school'][index], detail: `${item.degree}, ${item.school} (${item.dates})`, ...parseDateRange(item.dates, NOW) })),
   ...experience.map((job): Span => ({ key: job.company, lane: job.company === 'MIT Digital Humanities Lab' ? 'Research' : 'Work', label: job.company, detail: `${job.title}, ${job.company} (${job.dates}). ${job.highlights[0]}.`, ...parseDateRange(job.dates, NOW) })),
-  { key: 'karachi', lane: 'Places', label: 'Karachi', detail: 'Born in Karachi, Pakistan in September 2000.', start: monthIndex(2000, 8), end: monthIndex(2009, 0) - 1 },
+  { key: 'karachi', lane: 'Places', label: 'Karachi', detail: `Born in Karachi, Pakistan on ${profile.facts.birthday}; lived there until January 2009.`, start: CHART_START, end: monthIndex(2009, 0) - 1 },
   { key: 'li', lane: 'Places', label: 'Long Island', detail: 'Moved to Long Island in January 2009; lives there today.', start: monthIndex(2009, 0), end: NOW },
 ];
 
 const lanes = ['School', 'Work', 'Research', 'Places'] as const;
 const zooms = [
-  { name: 'Whole life', from: monthIndex(2000, 0) },
+  { name: 'All years', from: CHART_START },
   { name: 'Since high school', from: monthIndex(2015, 0) },
   { name: 'Career', from: monthIndex(2020, 6) },
 ];
@@ -74,7 +77,7 @@ export default function GanttTimeline() {
     <main className="v38">
       <header className="v38-head">
         <div>
-          <p>Project: Ashar, v{year - 2000}.{month}</p>
+          <p>Project: Ashar, v{year % 100}.{month}</p>
           <h1>{profile.name}</h1>
           <p>{profile.subtitle}</p>
         </div>
