@@ -33,7 +33,7 @@ export default function Biography() {
             <strong>{profile.name}</strong>
             <figure><img src={profile.photos.portrait} alt={profile.name} /><figcaption>{profile.name}</figcaption></figure>
             <dl>
-              <dt>Born</dt><dd><time dateTime={profile.facts.birthDate}>{profile.facts.birthday}, {profile.facts.birthDate.slice(0, 4)}</time></dd>
+              <dt>Born</dt><dd>{profile.facts.birthday}</dd>
               <dt>Birthplace</dt><dd>{profile.facts.birthplace}</dd>
               <dt>Alma mater</dt><dd>Massachusetts Institute of Technology (BS, MEng)</dd>
               <dt>Occupation</dt><dd>AI software engineer</dd>

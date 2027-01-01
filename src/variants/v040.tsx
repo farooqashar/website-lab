@@ -12,7 +12,7 @@ const spans = [
   ...experience.map((job) => ({ label: `${job.title} at ${job.company}`, place: job.location, ...parseDateRange(job.dates, present) })),
   ...education.map((item) => ({ label: item.degree, place: item.school, ...parseDateRange(item.dates, present) })),
 ];
-const events: Record<number, string> = { 2000: 'Born in Karachi on September 27', 2009: 'Moved to Long Island on January 15' };
+const events: Record<number, string> = { 2009: 'Moved to Long Island on January 15' };
 
 const dials = [
   { label: 'MCP servers listed', value: '560+', fill: 0.66, note: 'in the directory at SantAI' },
@@ -97,7 +97,7 @@ export default function WeatherStation() {
         <h2 id="v40-history">Historical observations</h2>
         <label>
           Year <b>{selected}</b>
-          <input type="range" min="2000" max={year} value={selected} onChange={(event) => setSelected(Number(event.target.value))} />
+          <input type="range" min="2008" max={year} value={selected} onChange={(event) => setSelected(Number(event.target.value))} />
         </label>
         <div className="v40-strip" role="group" aria-label="Recent years">
           {Array.from({ length: year - 2018 }, (_, index) => 2019 + index).map((value) => (
@@ -109,7 +109,7 @@ export default function WeatherStation() {
           <ul>
             {events[selected] && <li>{events[selected]}</li>}
             {reading.overlapping.map((span) => <li key={span.label}>{span.label} <small>{span.place}</small></li>)}
-            {!events[selected] && !reading.overlapping.length && <li>No dated observations on file for {selected}. {selected < 2009 ? 'Growing up in Karachi.' : 'Growing up on Long Island.'}</li>}
+            {!events[selected] && !reading.overlapping.length && <li>No dated observations on file for {selected}. {selected < 2009 ? `Growing up in Karachi. Birthday: ${profile.facts.birthday}.` : 'Growing up on Long Island.'}</li>}
           </ul>
         </div>
       </section>

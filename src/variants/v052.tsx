@@ -8,7 +8,7 @@ const sections = [
   ['skills', 'Skills'], ['projects', 'Projects'], ['life', 'Life happenings'], ['contact', 'Contact & links'],
 ];
 const facts = [
-  ['Birthday', profile.facts.birthday], ['Birth date', profile.facts.birthDate],
+  ['Birthday', profile.facts.birthday],
   ['Birthplace', profile.facts.birthplace], ['Hometown', profile.facts.hometown],
   ['Location', profile.facts.location], ['Highest degree', profile.facts.highestDegree],
   ['Countries traveled', profile.facts.countriesTraveled],

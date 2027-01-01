@@ -74,7 +74,7 @@ export default function AcademicPaper() {
             <section aria-labelledby="v004-timeline">
               <h2 id="v004-timeline">4. Biographical Timeline</h2>
               <dl className="timeline">
-                <div><dt>2000</dt><dd>Born in {facts.birthplace}.</dd></div>
+                <div><dt>{facts.birthday}</dt><dd>Born in {facts.birthplace}.</dd></div>
                 <div><dt>2009</dt><dd>Moved to Long Island, New York.</dd></div>
                 {education.slice(0, 2).reverse().map(({ degree, dates, school }) => (
                   <div key={degree}><dt>{dates}</dt><dd>{degree} · {school}.</dd></div>

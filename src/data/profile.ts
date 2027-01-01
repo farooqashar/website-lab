@@ -41,7 +41,6 @@ export const profile = {
   "about": "I'm Ashar Farooq, an AI software engineer at SantAI, where I build infrastructure for AI agents. I studied computer science at MIT (BS '23, MEng '25). I was born in Karachi and raised on Long Island. I like building useful things, teaching, and traveling to new places.",
   "facts": {
     "birthday": "September 27",
-    "birthDate": "2000-09-27",
     "birthplace": "Karachi, Pakistan",
     "hometown": "Huntington Station, NY",
     "location": "Long Island, NY",
@@ -923,7 +922,7 @@ export const lifeHappenings = [
   {
     "chapter": "Karachi",
     "events": [
-      "Born September 27th, 2000 at Aga Khan University Hospital in Karachi, Pakistan",
+      "Born September 27th at Aga Khan University Hospital in Karachi, Pakistan",
       "Studied at Programmer’s School"
     ]
   },

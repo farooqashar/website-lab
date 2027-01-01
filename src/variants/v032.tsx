@@ -46,7 +46,7 @@ interface Place {
 const project = (projectId: (typeof recentProjects)[number]['id']) => recentProjects.find((item) => item.id === projectId)!;
 
 const places: readonly Place[] = [
-  { key: 'karachi', name: 'Karachi, Pakistan', lat: 24.86, lon: 67.01, chapter: 'Origin', stories: ['Born at Aga Khan University Hospital on September 27, 2000.', 'Studied at Programmer’s School.', 'Returned to Pakistan after 8 years for a sister’s and a brother’s weddings.'] },
+  { key: 'karachi', name: 'Karachi, Pakistan', lat: 24.86, lon: 67.01, chapter: 'Origin', stories: ['Born at Aga Khan University Hospital on September 27.', 'Studied at Programmer’s School.', 'Returned to Pakistan after 8 years for a sister’s and a brother’s weddings.'] },
   { key: 'huntington', name: 'Huntington Station, NY', lat: 40.85, lon: -73.41, nudge: [28, 6], chapter: 'The move, January 2009', stories: ['Started 3rd grade, passed the ESL achievement test in 4th.', 'Walt Whitman High School, where he gave the valedictorian speech.', 'Became a United States citizen.'], link: { title: 'LIRR Live', href: project('lirr-live').href } },
   { key: 'cambridge', name: 'Cambridge, MA', lat: 42.36, lon: -71.09, nudge: [16, -22], chapter: 'MIT, 2019 to 2025', stories: ['B.S. in Computer Science and Engineering, then MEng in EECS.', 'Research at the MIT Digital Humanities Lab.', 'Teaching assistant (2025 Harold L. Hazen Award), tour guide and advisor.'] },
   { key: 'capetown', name: 'Cape Town, South Africa', lat: -33.92, lon: 18.42, chapter: 'Summer 2023', stories: ['Software engineering intern at Uliza.', 'Built language-detection models for local African languages, including work to preserve N|uu.'] },

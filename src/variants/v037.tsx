@@ -43,7 +43,7 @@ const elements: readonly Element[] = [
   ...recentProjects.map((project): Element => ({ symbol: projectSymbols[project.id], name: project.title, family: 'proj', detail: project.description, href: project.href })),
   ...[...experience].reverse().map((job): Element => ({ symbol: companySymbols[job.company], name: job.company, family: 'work', detail: `${job.title}, ${job.dates}. ${job.highlights[0]}.` })),
   ...[...education].reverse().map((item, index): Element => ({ symbol: ['Hs', 'Sb', 'Mg'][index], name: ['High school', 'MIT B.S.', 'MIT MEng'][index], family: 'edu', detail: `${item.degree}. ${item.school} (${item.dates}).` })),
-  { symbol: 'Kh', name: 'Karachi', family: 'life', detail: 'Born September 27, 2000 in Karachi, Pakistan.' },
+  { symbol: 'Kh', name: 'Karachi', family: 'life', detail: 'Born September 27 in Karachi, Pakistan.' },
   { symbol: 'Li', name: 'Long Island', family: 'life', detail: 'Moved to Huntington Station, NY in January 2009.' },
   { symbol: 'Us', name: 'Citizen', family: 'life', detail: 'Became a United States citizen.' },
   { symbol: 'Va', name: 'Valedictorian', family: 'life', detail: 'Delivered the high school valedictorian speech.' },
